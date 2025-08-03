@@ -296,7 +296,39 @@ namespace TermPlanner.Services
 			// Returns the list of terms to the caller.
             return lst_term;
         }
-        
+
+
+        /// <summary>
+        /// Returns the date that's the furthest in the future in the terms table.  If the terms 
+        /// table is empty it returns today's date. 
+        /// </summary>
+        public static async Task<DateTime> TermMaxDate()
+        {
+        	// Stores the date furthest in the future in the terms table.  
+        	DateTime? dt_max;
+
+            // Makes sure the database is open and the requisite tables exist.
+            await Open();
+            
+            // If there aren't any terms currently in the terms table then...
+            if (await TermCount() == 0)
+            {
+            	// Returns today as the maximum date.  
+            	dt_max = DateTime.Now();
+            	
+        	}
+        	
+        	// If there are terms in the terms table then...
+        	else
+        	{
+        		// Stores the maximum date in the terms table.  
+            	dt_max = await conn.ExecuteScalarAsync<DateTime>("Select max(EndDate) from terms;");
+        	}
+	
+            // Returns the date further into the future to the caller.  
+            return dt_max;
+        }
+
 
         /// <summary>
         /// Returns the Term object from the "terms" SQLite table with the requested ID.  
