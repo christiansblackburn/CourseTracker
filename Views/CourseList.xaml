@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TermPlanner.Views.CourseList"
+             xmlns:models="clr-namespace:TermPlanner.Models">
+             
+    <NavigationPage.TitleView>
+        <Label x:Name="lbl_page_title" Text="Course Name" FontSize="Large"/>
+    </NavigationPage.TitleView>
+
+    <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="*,50">
+        <CollectionView x:Name="cv_courses" Grid.ColumnSpan="4" Grid.Row="0"
+                        SelectionMode="Single"
+                        SelectionChanged="cv_courses_SelectionChanged"
+                        EmptyView="No courses to display.">
+
+            <CollectionView.Header>
+                <Grid ColumnDefinitions="0.23*,0.23*,0.54*">
+                    <Border Stroke="Gray" StrokeThickness="1" Grid.Column="0" BackgroundColor="Navy">
+                        <Label Text="Start" FontAttributes="Bold" TextColor="White"  />
+                    </Border>
+                    <Border Stroke="Gray" StrokeThickness="1" Grid.Column="1" BackgroundColor="Navy">
+                        <Label Text="End" FontAttributes="Bold" TextColor="White" />
+                    </Border>
+                    <Border Stroke="Gray" StrokeThickness="1" Grid.Column="2" BackgroundColor="Navy">
+                        <Label Text="Title" FontAttributes="Bold" TextColor="White"/>
+                    </Border>
+                </Grid>
+
+            </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:Course">
+
+                    <Grid ColumnDefinitions="0.23*,0.23*,0.54*">
+                        <Border Stroke="Gray" StrokeThickness="1" Grid.Column="0">
+                            <Label Text="{Binding StartDate, StringFormat='{0:d}'}"/>
+                        </Border>
+                        <Border Stroke="Gray" StrokeThickness="1" Grid.Column="1">
+                            <Label Text="{Binding EndDate, StringFormat='{0:d}'}"/>
+                        </Border>
+                        <Border Stroke="Gray" StrokeThickness="1" Grid.Column="2">
+                            <Label Text="{Binding Title}"/>
+                        </Border>
+
+                    </Grid>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button x:Name="btn_courses" Text="Courses" Grid.Column="0" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#FF2056" Clicked="btn_courses_Clicked"/>
+        <Button x:Name="btn_add" Text="Add" Grid.Column="1" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#615FFF" Clicked="btn_add_Clicked"/>
+        <Button x:Name="btn_edit" Text="Edit" Grid.Column="2" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#37BC7D" Clicked="btn_edit_Clicked"/>
+        <Button x:Name="btn_delete" Text="Delete" Grid.Column="3" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#FF692A" Clicked="btn_delete_Clicked"/>
+    </Grid>
+
+</ContentPage>
