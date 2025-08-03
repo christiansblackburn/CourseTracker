@@ -59,11 +59,14 @@ public partial class TermEdit : ContentPage
             int_last_day = DateTime.DaysInMonth(dt_end.Year, dt_end.Month);
             
             // Adjusts the end of term to be the last day in that month.  
-            dt_end = DateTime(dt_end.Year, dt_end.Month, int_last_day);
+            dt_end = new DateTime(dt_end.Year, dt_end.Month, int_last_day);
 
             // Sets the ending date for creating a new term to this unobstructed date.
             dtp_end.Date = dt_end.Date;
         }
+        
+        // Places focus on the top and left-most control.
+        ent_title.Focus();
     }
 
 
@@ -72,8 +75,9 @@ public partial class TermEdit : ContentPage
         // Stores any error message returned by the save process.
         string str_error = "";
 
-        // If the user is adding a new term then...
-        if (trm_page.ID == 0)
+        // If the user is adding a new term (the term will be null if the user has never saved 
+        // before otherwise it'll have an ID of zero) then...
+        if (trm_page == null || trm_page.ID == 0)
         {
             // Creates a new term object using the data the user entered.  
             trm_page = new(
