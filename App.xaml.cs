@@ -4,17 +4,18 @@ namespace TermPlanner
     public partial class App : Application
     {
         public App()
-        {
+        {	
+        	// Loads the project's settings like the app's icon and such.  
             InitializeComponent();
 			
-			// Creates a new instance of the main page.  
-            MainPage main_page = new();
+			// Creates a new instance of the Term List page.  
+            TermList term_list = new();
             
-            // Creates a navigable page out of the main page.  
-            NavigationPage np_main = new(main_page);
+            // Creates a navigable page out of the Term List page.  
+            NavigationPage np_term_list = new(term_list);
 
-			// Sets the application's MainPage to Term View page.  
-            MainPage = np_main;
+			// Sets the application's MainPage to the Term List page.  
+            MainPage = np_term_list;
         }
     }
 }
