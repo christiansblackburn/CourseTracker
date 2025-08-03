@@ -32,7 +32,8 @@ public partial class TermList : ContentPage
 
     private async void btn_courses_Clicked(object sender, EventArgs e)
     {
-
+        // TODO redirect the user over to the Course List page.  
+        throw new NotImplementedException();
     }
 
 
