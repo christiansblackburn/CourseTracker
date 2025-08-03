@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TermPlanner.Views.EditTerm"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             Title="Add-Edit Term">
+             
+    <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="*,*,*,0.25*">
+        <Label x:Name="lbl_title" Text="Title:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="0"/>
+        <Entry x:Name="ent_title" FontSize="Medium" VerticalOptions="StartAndExpand" Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="3"/>
+
+        <Label x:Name="lbl_start_date" Text="Start Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="1"/>
+        <DatePicker x:Name="dtp_start" VerticalOptions="StartAndExpand" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="3" >
+            <DatePicker.Format>yyyy-MM-dd</DatePicker.Format>
+            <DatePicker.MinimumDate>
+                <sys:DateTime x:FactoryMethod="Parse">
+                    <x:Arguments>
+                        <x:String>Jan 1 2020</x:String>
+                    </x:Arguments>
+                </sys:DateTime>
+            </DatePicker.MinimumDate>
+        </DatePicker>
+
+        <Label x:Name="lbl_end_date" Text="End Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="2"/>
+        <DatePicker x:Name="dtp_end" VerticalOptions="StartAndExpand" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="2" Grid.ColumnSpan="3">
+            <DatePicker.Format>yyyy-MM-dd</DatePicker.Format>
+            <DatePicker.MinimumDate>
+                <sys:DateTime x:FactoryMethod="Parse">
+                    <x:Arguments>
+                        <x:String>Jan 1 2020</x:String>
+                    </x:Arguments>
+                </sys:DateTime>
+            </DatePicker.MinimumDate>
+        </DatePicker>
+
+        <Button x:Name="btn_save" Text="Save" BackgroundColor="ForestGreen" Grid.Column="2" Grid.Row="3" Clicked="btn_save_clicked" />
+        <Button x:Name="btn_cancel" Text="Cancel" BackgroundColor="Red" Grid.Column="3" Grid.Row="3" Clicked="btn_cancel_clicked" />
+    </Grid>
+</ContentPage>
