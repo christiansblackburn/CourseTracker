@@ -68,11 +68,9 @@ namespace TermPlanner.Services
         /// Receives the proposed starting and ending dates and lets the caller know if they're 
         /// available.
         /// </summary>
-        /// <param name="dt_start">The start date.</param>
-        /// <param name="dt_end">The end date.</param>
-        /// <param name="ID">(int=0) The ID of the term being modified.</param>
+        /// <param name="term">(Term) The proposed term to check for conflicts against.</param>
         /// <returns>True if the dates are available.</returns>
-        public static async Task<bool> TermDatesAvailable(DateTime dt_start, DateTime dt_end, int ID=0)
+        public static async Task<bool> TermDatesAvailable(Term term)
         {
         	// Determines how many records conflict with the proposed start and end dates.
             int int_count = await conn.ExecuteScalarAsync<int>(
@@ -82,7 +80,11 @@ namespace TermPlanner.Services
                     "OR (? < StartDate AND ? > StartDate) " +
                     "OR (? < EndDate AND ? > EndDate) " +
                     "OR (? > StartDate AND ? < EndDate));", 
-                ID, dt_start, dt_end, dt_start, dt_end, dt_start, dt_end, dt_start, dt_end
+                term.ID, 
+                term.StartDate, term.EndDate, 
+                term.StartDate, term.EndDate, 
+                term.StartDate, term.EndDate, 
+                term.StartDate, term.EndDate
             );
            
             // Only reports that the dates are available if there are no conflicting timeframes.
@@ -451,7 +453,7 @@ namespace TermPlanner.Services
                 await Open();
 
                 // If a conflicting record exists in the Terms table then...
-                if (await TermDatesAvailable(term.StartDate, term.EndDate) == false)
+                if (await TermDatesAvailable(term) == false)
                 {
                     // Describes the reason saving isn't possible (:d below makes sure only the
                     // date is displayed from the DateTime property).   
