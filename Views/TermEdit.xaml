@@ -4,7 +4,10 @@
              x:Class="TermPlanner.Views.TermEdit"
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
              Title="Add-Edit Term">
-             
+    <NavigationPage.TitleView>
+        <Label x:Name="lbl_page_title" Text="Academic Calendar: Add/Edit Term" FontSize="Large"/>
+    </NavigationPage.TitleView>
+
     <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="*,*,*,0.25*">
         <Label x:Name="lbl_title" Text="Title:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="0"/>
         <Entry x:Name="ent_title" FontSize="Medium" VerticalOptions="StartAndExpand" Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="3"/>

@@ -28,6 +28,9 @@ public partial class TermEdit : ContentPage
         // If the user is editing a record then...
         if (trm_page != null)
         {
+            // Sets the page's title.
+            lbl_page_title.Text = "Academic Calendar: Edit Term";
+
         	// Updates the onscreen controls with the values form the term being edited.
             ent_title.Text = trm_page.Title.ToString();
             dtp_start.Date = trm_page.StartDate;
@@ -37,6 +40,9 @@ public partial class TermEdit : ContentPage
         // If the user is creating a new record then...
         else
         {
+            // Sets the page's title.
+            lbl_page_title.Text = "Academic Calendar: Add Term";
+
             // Determines the end of the futuremost term in the terms table.  
             DateTime dt_start = await DB.TermMaxDate();
 
