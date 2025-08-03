@@ -305,7 +305,7 @@ namespace TermPlanner.Services
         public static async Task<DateTime> TermMaxDate()
         {
         	// Stores the date furthest in the future in the terms table.  
-        	DateTime? dt_max;
+        	DateTime dt_max;
 
             // Makes sure the database is open and the requisite tables exist.
             await Open();
@@ -314,7 +314,7 @@ namespace TermPlanner.Services
             if (await TermCount() == 0)
             {
             	// Returns today as the maximum date.  
-            	dt_max = DateTime.Now();
+            	dt_max = DateTime.Now;
             	
         	}
         	
