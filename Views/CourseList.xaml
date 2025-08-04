@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TermPlanner.Views.CourseList"
              xmlns:models="clr-namespace:TermPlanner.Models">
+    
     <NavigationPage.HasBackButton>False</NavigationPage.HasBackButton>
     <NavigationPage.TitleView>
         <Label x:Name="lbl_page_title" Text="Course Name" FontSize="Large" HorizontalTextAlignment="Center"/>
