@@ -39,7 +39,7 @@ public partial class CourseList : ContentPage
         cv_courses.ClearLogicalChildren();
         
 		// Repopulates it with the current course list.          
-        cv_courses.ItemsSource = await DB.CourseFullList(trm_page.ID);
+        cv_courses.ItemsSource = await DB.CoursesInTerm(trm_page.ID);
         
     }
 	
@@ -75,7 +75,7 @@ public partial class CourseList : ContentPage
         // If there aren't any courses to delete then...
         // (This must occur before checking if SelectedCourse is null, because it's also null
         // when no courses exist to delete.)
-        if (await DB.CourseCount() == 0)
+        if (await DB.CoursesInTermCount(trm_page.ID) == 0)
         {
 
             // Let the user know why they can't proceed in a MessageBox.
