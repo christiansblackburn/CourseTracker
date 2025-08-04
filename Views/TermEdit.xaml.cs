@@ -8,7 +8,7 @@ public partial class TermEdit : ContentPage
 {
 	// Stores the term the page is interacting with.
 	private Term? trm_page;
-	
+
 	public TermEdit(Term? _term)
 	{
 		InitializeComponent();
@@ -29,7 +29,7 @@ public partial class TermEdit : ContentPage
         if (trm_page != null)
         {
             // Sets the page's title.
-            lbl_page_title.Text = "Academic Calendar: Edit Term";
+            lbl_page_title.Text = "Edit Term";
 
         	// Updates the onscreen controls with the values form the term being edited.
             ent_title.Text = trm_page.Title.ToString();
@@ -41,7 +41,7 @@ public partial class TermEdit : ContentPage
         else
         {
             // Sets the page's title.
-            lbl_page_title.Text = "Academic Calendar: Add Term";
+            lbl_page_title.Text = "Add Term";
 
             // Determines the end of the futuremost term in the terms table.  
             DateTime dt_start = await DB.TermMaxDate();
