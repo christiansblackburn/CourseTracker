@@ -29,11 +29,25 @@ public partial class TermList : ContentPage
     }
 
 
-
     private async void btn_courses_Clicked(object sender, EventArgs e)
     {
-        // TODO redirect the user over to the Course List page.  
-        throw new NotImplementedException();
+        // if no term is currently selected then...
+        if (SelectedTerm == null)
+        {
+
+            // Let the user know why they can't proceed in a MessageBox.
+            await DisplayAlert(
+                 title: "No term selected",
+                 message: "Please select a term before trying to view its courses.",
+                 cancel: "OK"
+             );
+
+            // Avoids further processing.
+            return;
+        }
+
+        // Navigates to the Course List page for the selected term.
+        await Navigation.PushAsync(new CourseList(SelectedTerm));
     }
 
 
