@@ -37,6 +37,9 @@ namespace TermPlanner.Services
                     // Opens and or creates the Terms table (see Term.cs for definition).
                     await conn.CreateTableAsync<Term>();
 
+                    // Opens and or creates the Courses table (see Course.cs for definition).
+                    await conn.CreateTableAsync<Course>();
+
                     // Let's the caller know the database opened successfully.
                     db_open = true;
 
@@ -45,7 +48,7 @@ namespace TermPlanner.Services
                     // await ResetFirstRun();
 
                     // Creates demo data if it's needed.  
-                    await ConsiderDemoData(ExtraTerms: false, CollisionTest: false);
+                    await ConsiderDemoData(ExtraData: true, CollisionTest: false);
 
                 }
 
@@ -113,12 +116,12 @@ namespace TermPlanner.Services
         /// Makes sure the program starts with some demo data, providing conflicting data 
         /// doesn't already exist. 
         /// </summary>
-        /// <param name="ExtraTerms">(bool=false) Creates 15 fake terms that are only 2 days long.
+        /// <param name="ExtraData">(bool=false) Creates additional terms and courses.
         /// </param>
         /// <param name="CollisionTest">(bool=false) Tests 6 possible types of term date 
         /// collisions.</param>
         /// <returns>This only returns True if the demo data was utilized.</returns>
-        public static async Task<bool> ConsiderDemoData(bool ExtraTerms = false, bool CollisionTest = false)
+        public static async Task<bool> ConsiderDemoData(bool ExtraData = false, bool CollisionTest = false)
         {
             // Used to make extra terms if needed.
             Term t_fake;
@@ -126,141 +129,106 @@ namespace TermPlanner.Services
             // Used to store the number of each fake 2 day term. 
             int int_fake;
 
+            // This is called from inside of Open() so there's no need to re-open.
+            // await Open();  
+
             // If this is the first time running the program then...
             if (Preferences.Get("first_run", true))
             {
                 // Record that the program has been run previously for next time.
                 Preferences.Set("first_run", false);
             }
+
             // If this isn't the first time running the program then...
             else
             {
                 // Avoids recreating data that the user might have deliberately deleted.  Let's the
                 // caller know the demo data wasn't utilized.  
                 return false;
-            }
+            } 
 
-            // This is called from inside of Open() so there's no need to re-open.
-            // await Open();   
-
-            // Creates hypothetical term objects:
+            // Creates hypothetical term for requirement C6.  
             Term t_gen = new(
                 Title: "General Education", 
                 StartDate: new DateTime(2025, 7, 1), 
                 EndDate: new DateTime(2025, 12, 31)
             );
 
-            Term t_web = new(
-                Title: "Web & Database", 
-                StartDate: new DateTime(2026, 1, 1), 
-                EndDate: new DateTime(2026, 6, 30 )
-            );
-            
-            Term t_cs = new(
-                Title: "C#", 
-                StartDate: new DateTime(2026, 7, 1), 
-                EndDate: new DateTime(2026, 12, 31)
-            );
-
-            Term t_mob = new(
-                Title: "Mobile Apps",
-                StartDate: new DateTime(2027, 1, 1),
-                EndDate: new DateTime(2027, 6, 30)
-            );
-
-            Term t_cs2 = new(
-                Title: "C# 2",
-                StartDate: new DateTime(2027, 7, 1),
-                EndDate: new DateTime(2027, 12, 31)
-            );
-
-            Term t_cap = new(
-                Title: "Capstone",
-                StartDate: new DateTime(2028, 1, 1),
-                EndDate: new DateTime(2028, 6, 30)
-            );
-
             // Creates a "General Education" term.
             await TermSaveIssue(t_gen);
- 
-            // Creates a "Web & Database" term.
-            await TermSaveIssue(t_web);
 
-            // Creates a "C#" term.
-            await TermSaveIssue(t_cs);
+            // Creates the required class required by C6.  
+            Course c_hist = new(
+                TermID: t_gen.ID,
+                StartDate: new DateTime(2025, 7, 1),
+                EndDate: new DateTime(2025, 7, 31),
+                Title: "US History",
+                Status: "not yet started",
+                Teacher: "Anika Patel",
+                Phone: "555-123-4567",
+                Email: "anika.patel@strimeuniversity.edu",
+                OATitle: "12-page paper on the Civil War",
+                OAStartDate: new DateTime(2025, 7, 7),
+                OAEndDate: new DateTime(2025, 7, 15),
+                PATitle: "Final Exam",
+                PAStartDate: new DateTime(2025, 7, 27),
+                PAEndDate: new DateTime(2025, 7, 31)
+            );
 
-            // Creates a "C# 2" term.
-            await TermSaveIssue(t_cs2);
+            // Saves the course to the database.
+            await DB.CourseSaveIssue(c_hist);
 
-            // Creates a "Mobile Apps" term.
-            await TermSaveIssue(t_mob);
-
-            // Creates a "Capstone" term.
-            await TermSaveIssue(t_cap);
-
-            /**********************************************************************************************/
-            // Collision tests for terms
-            /**********************************************************************************************/
-
-            // If it's supposed to test for colliding term dates.
-            if (CollisionTest)
-            {
-                // Creates a term with a start and end date inside of another term.
-                Term t_collide1 = new(
-                    Title: "Collide 1",
-                    StartDate: new DateTime(2028, 2, 3),
-                    EndDate: new DateTime(2028, 5, 20)
+            // If it's supposed to make additional terms and courses then...	
+            if (ExtraData)
+           	{
+                // Defines a series of plausable terms.  
+                Term t_web = new(
+                    Title: "Web & Database",
+                    StartDate: new DateTime(2026, 1, 1),
+                    EndDate: new DateTime(2026, 6, 30)
                 );
 
-                // Creates a term with the same start date as another term.
-                Term t_collide2 = new(
-                    Title: "Collide 2",
+                Term t_cs = new(
+                    Title: "C#",
+                    StartDate: new DateTime(2026, 7, 1),
+                    EndDate: new DateTime(2026, 12, 31)
+                );
+
+                Term t_mob = new(
+                    Title: "Mobile Apps",
+                    StartDate: new DateTime(2027, 1, 1),
+                    EndDate: new DateTime(2027, 6, 30)
+                );
+
+                Term t_cs2 = new(
+                    Title: "C# 2",
+                    StartDate: new DateTime(2027, 7, 1),
+                    EndDate: new DateTime(2027, 12, 31)
+                );
+
+                Term t_cap = new(
+                    Title: "Capstone",
                     StartDate: new DateTime(2028, 1, 1),
-                    EndDate: new DateTime(2028, 5, 20)
-                );
-
-                // Creates a term with the same end date as another term.
-                Term t_collide3 = new(
-                    Title: "Collide 3",
-                    StartDate: new DateTime(2028, 2, 3),
                     EndDate: new DateTime(2028, 6, 30)
                 );
 
-                // Creates a term that starts before and ends within another term.
-                Term t_collide4 = new(
-                    Title: "Collide 4",
-                    StartDate: new DateTime(2027, 12, 30),
-                    EndDate: new DateTime(2028, 5, 20)
-                );
+                // Creates a "Web & Database" term.
+                await TermSaveIssue(t_web);
 
-                // Creates a term that starts during and ends after another term.
-                Term t_collide5 = new(
-                    Title: "Collide 5",
-                    StartDate: new DateTime(2028, 3, 30),
-                    EndDate: new DateTime(2028, 7, 20)
-                );
+                // Creates a "C#" term.
+                await TermSaveIssue(t_cs);
 
-                // Creates a term that starts before and ends after another term.
-                Term t_collide6 = new(
-                    Title: "Collide 6",
-                    StartDate: new DateTime(2027, 9, 30),
-                    EndDate: new DateTime(2028, 9, 30)
-                );
+                // Creates a "C# 2" term.
+                await TermSaveIssue(t_cs2);
 
-                // Tries to save each of these terms and each should fail:
-                await TermSaveIssue(t_collide1);
-                await TermSaveIssue(t_collide2);
-                await TermSaveIssue(t_collide3);
-                await TermSaveIssue(t_collide4);
-                await TermSaveIssue(t_collide5);
-                await TermSaveIssue(t_collide6);
-            }
+                // Creates a "Mobile Apps" term.
+                await TermSaveIssue(t_mob);
 
-            // If it's supposed to make another 15 terms then...	
-            if (ExtraTerms)
-           	{
-           		// Loops through every other day in the month from 2 to 30.  
-	            for (int int_day = 2; int_day < 31; int_day +=2)
+                // Creates a "Capstone" term.
+                await TermSaveIssue(t_cap);
+
+                // Loops through every other day in the month from 2 to 30.  
+                for (int int_day = 2; int_day < 31; int_day +=2)
 	            {
                     // Converts int_day back to a number from 1-15.  
                     int_fake = int_day / 2;
@@ -275,11 +243,163 @@ namespace TermPlanner.Services
                     // Saves the fake term.
                     await TermSaveIssue(t_fake);
             	}
-        	}
+            	       	
+            	// Creates 5 additional classes for the given term.
+            	Course c_pcalc1 = new(
+	                TermID: t_gen.ID,
+	                StartDate: new DateTime(2025, 8, 1),
+	                EndDate: new DateTime(2025, 8, 31),
+	                Title: "Precalculus I",
+	                Status: "not yet started",
+	                Teacher: "Alex Brackett",
+	                Phone: "555-892-4307",
+	                Email: "alex.brackett@strimeuniversity.edu",
+	                OATitle: "Mid-term exam",
+	                OAStartDate: new DateTime(2025, 8, 12),
+	                OAEndDate: new DateTime(2025, 8, 15),
+	                PATitle: "Final Exam",
+	                PAStartDate: new DateTime(2025, 8, 28),
+	                PAEndDate: new DateTime(2025, 8, 31)
+	            );
+
+            	Course c_spa1 = new(
+	                TermID: t_gen.ID,
+	                StartDate: new DateTime(2025, 9, 1),
+	                EndDate: new DateTime(2025, 9, 30),
+	                Title: "Spanish I",
+	                Status: "not yet started",
+	                Teacher: "Eduardo Montoya",
+	                Phone: "555-331-8912",
+	                Email: "eduardo.montoya@strimeuniversity.edu",
+	                OATitle: "Mid-term exam",
+	                OAStartDate: new DateTime(2025, 9, 12),
+	                OAEndDate: new DateTime(2025, 9, 15),
+	                PATitle: "Final Exam",
+	                PAStartDate: new DateTime(2025, 9, 25),
+	                PAEndDate: new DateTime(2025, 9, 30)
+	            );
+	            
+            	Course c_spa2 = new(
+	                TermID: t_gen.ID,
+	                StartDate: new DateTime(2025, 10, 1),
+	                EndDate: new DateTime(2025, 10, 31),
+	                Title: "Spanish II",
+	                Status: "not yet started",
+	                Teacher: "Eduardo Montoya",
+	                Phone: "555-331-8912",
+	                Email: "eduardo.montoya@strimeuniversity.edu",
+	                OATitle: "2-page short story",
+	                OAStartDate: new DateTime(2025, 10, 15),
+	                OAEndDate: new DateTime(2025, 10, 18),
+	                PATitle: "Final Exam",
+	                PAStartDate: new DateTime(2025, 10, 28),
+	                PAEndDate: new DateTime(2025, 10, 31)
+	            );
+
+            	Course c_spa3 = new(
+	                TermID: t_gen.ID,
+	                StartDate: new DateTime(2025, 11, 1),
+	                EndDate: new DateTime(2025, 11, 30),
+	                Title: "Spanish III",
+	                Status: "not yet started",
+	                Teacher: "Eduardo Montoya",
+	                Phone: "555-331-8912",
+	                Email: "eduardo.montoya@strimeuniversity.edu",
+	                OATitle: "4-page biography",
+	                OAStartDate: new DateTime(2025, 11, 8),
+	                OAEndDate: new DateTime(2025, 11, 13),
+	                PATitle: "Final Exam",
+	                PAStartDate: new DateTime(2025, 11, 28),
+	                PAEndDate: new DateTime(2025, 11, 30)
+	            );
+	             
+            	Course c_pcalc2 = new(
+	                TermID: t_gen.ID,
+	                StartDate: new DateTime(2025, 12, 1),
+	                EndDate: new DateTime(2025, 12, 31),
+	                Title: "Precalculus II",
+	                Status: "not yet started",
+	                Teacher: "Alex Brackett",
+	                Phone: "555-892-4307",
+	                Email: "alex.brackett@strimeuniversity.edu",
+	                OATitle: "Mid-term exam",
+	                OAStartDate: new DateTime(2025, 12, 12),
+	                OAEndDate: new DateTime(2025, 12, 15),
+	                PATitle: "Final Exam",
+	                PAStartDate: new DateTime(2025, 12, 28),
+	                PAEndDate: new DateTime(2025, 12, 31)
+	            );
+
+	            // Saves the 5 additional courses to the database.
+	            await DB.CourseSaveIssue(c_pcalc1);
+	            await DB.CourseSaveIssue(c_spa1);
+	            await DB.CourseSaveIssue(c_spa2);
+	            await DB.CourseSaveIssue(c_spa3);
+	            await DB.CourseSaveIssue(c_pcalc2);
+
+                /**********************************************************************************************/
+                // Collision tests for terms
+                /**********************************************************************************************/
+
+                // If it's supposed to test for colliding term dates.
+                if (CollisionTest)
+                {
+                    // Creates a term with a start and end date inside of another term.
+                    Term t_collide1 = new(
+                        Title: "Collide 1",
+                        StartDate: new DateTime(2028, 2, 3),
+                        EndDate: new DateTime(2028, 5, 20)
+                    );
+
+                    // Creates a term with the same start date as another term.
+                    Term t_collide2 = new(
+                        Title: "Collide 2",
+                        StartDate: new DateTime(2028, 1, 1),
+                        EndDate: new DateTime(2028, 5, 20)
+                    );
+
+                    // Creates a term with the same end date as another term.
+                    Term t_collide3 = new(
+                        Title: "Collide 3",
+                        StartDate: new DateTime(2028, 2, 3),
+                        EndDate: new DateTime(2028, 6, 30)
+                    );
+
+                    // Creates a term that starts before and ends within another term.
+                    Term t_collide4 = new(
+                        Title: "Collide 4",
+                        StartDate: new DateTime(2027, 12, 30),
+                        EndDate: new DateTime(2028, 5, 20)
+                    );
+
+                    // Creates a term that starts during and ends after another term.
+                    Term t_collide5 = new(
+                        Title: "Collide 5",
+                        StartDate: new DateTime(2028, 3, 30),
+                        EndDate: new DateTime(2028, 7, 20)
+                    );
+
+                    // Creates a term that starts before and ends after another term.
+                    Term t_collide6 = new(
+                        Title: "Collide 6",
+                        StartDate: new DateTime(2027, 9, 30),
+                        EndDate: new DateTime(2028, 9, 30)
+                    );
+
+                    // Tries to save each of these terms and each should fail:
+                    await TermSaveIssue(t_collide1);
+                    await TermSaveIssue(t_collide2);
+                    await TermSaveIssue(t_collide3);
+                    await TermSaveIssue(t_collide4);
+                    await TermSaveIssue(t_collide5);
+                    await TermSaveIssue(t_collide6);
+                }
+            }
 
             // Let's the caller know the demo data was utilized.
             return true;
         }
+
         
         /// <summary>
         /// Returns a list of Term objects from the "terms" SQLite table.  
@@ -289,8 +409,8 @@ namespace TermPlanner.Services
             // Makes sure the database is open and the requisite tables exist.
             await Open();
 
-            // Creates a List of term objects.
-            List<Term> lst_term;
+            // Creates an empty list of term objects.
+            List<Term> lst_term = [];
 
             // Reads out the entire table sorted by date and stores it in a list.
             lst_term = await conn.Table<Term>().OrderBy(t => t.StartDate).ToListAsync();
@@ -355,7 +475,7 @@ namespace TermPlanner.Services
             {
                 // Describes the issue in the debug console.  
                 System.Diagnostics.Debug.WriteLine(
-                    $"Failed to locate the requested Term: {ex.Message}"
+                    $"Failed to locate the requested term: {ex.Message}"
                 );
             }
 
@@ -365,13 +485,13 @@ namespace TermPlanner.Services
 
 
         /// <summary>
-        /// Returns either all the terms or a a term with a specific ID as an IEnumerable.  
+        /// Returns either all the terms or a term with a specific ID as an IEnumerable.  
         /// </summary>
         /// <param name="ID">(int ID=0) if specified only the term with that ID is returned.</param>
         public static async Task<IEnumerable<Term>> TermGetEnum(int ID = 0)
         {
             // Declares the return type and initializes it to an empty list.
-            IEnumerable<Term> term_find = Enumerable.Empty<Term>();
+            IEnumerable<Term> term_find = [];
 
             // Initiates error handling.
             try
@@ -411,7 +531,7 @@ namespace TermPlanner.Services
         /// <summary>
         /// Deletes the term with the requested ID.  
         /// </summary>
-        /// <param name="ID">The ID of the term to delete from the "Terms" table.</param>
+        /// <param name="ID">The ID of the term to delete from the "terms" table.</param>
         public static async Task TermDelete(int ID)
         {
             // Initiates error handling.
@@ -436,10 +556,10 @@ namespace TermPlanner.Services
 
 
         /// <summary>
-        /// Saves the term object in the "Terms" table and returns a string with any issues 
+        /// Saves the term object in the "terms" table and returns a string with any issues 
         /// encountered.
         /// </summary>
-        /// <param name="term">The term object to save in the "Terms" table.</param>
+        /// <param name="term">The term object to save in the "terms" table.</param>
         /// <returns>An empty string if successfull, otherwise the reason for the failure.</returns>
         public static async Task<string> TermSaveIssue(Term term)
         {
@@ -506,6 +626,181 @@ namespace TermPlanner.Services
 
 			// Returns the number of rows/records to the caller.
             return int_terms;
+        }
+        
+        
+        ///<summary>Returns the total number of courses already assigned to the input term.  This 
+        /// is needed so the GUI can prevent the user from adding more than 6 courses in a given 
+        /// term.  It's also helpful if the user clicks the [Delete] button and there aren't any 
+        /// courses for them to select.  This information prevents the program from still telling 
+        /// them to select something.
+        ///</summary>
+        public static async Task<int> CoursesInTermCount(int int_term_id)
+        {
+            // Makes sure the database is open and the requisite tables exist.
+            await Open();
+
+            // Calculates and stores the number of course rows in the table.  
+            int int_courses = await conn.ExecuteScalarAsync<int>(
+            	"Select count(*) " +
+            	"from courses " +
+            	"where TermID = ?;",
+            	int_term_id
+            );
+
+            // Returns the number of courses in the current term to the caller.
+            return int_courses;
+        }
+
+
+        /// <summary>
+        /// Returns all courses from the selected term sorted by the start date and title in a 
+        /// list.
+        /// </summary>
+        /// <param name="TermID">(int) The ID of the term all the desired courses should belong to.
+        /// </param>
+        /// <returns>Returns an IEnumerable of courses objects.</returns>
+        public static async Task<IEnumerable<Course>> CoursesInTerm(int int_term_id)
+        {
+            // Stores all the courses in the table.
+            List<Course> lst_courses;
+
+            // Makes sure the database is open and the requisite tables exist.
+            await Open();
+
+            // Stores courses from the selected term sorted by the start date and title in a list.
+            lst_courses = await conn.Table<Course>().Where(x => x.TermID == int_term_id)
+                                                .OrderBy(x => x.StartDate)
+                                                .ThenBy(x => x.Title)
+                                                .ToListAsync();
+
+            // Returns the list of courses to the caller.
+            return lst_courses;
+        }
+
+
+        /// <summary>
+        /// Deletes the course with the requested ID.  
+        /// </summary>
+        /// <param name="ID">The ID of the course to delete from the "courses" table.</param>
+        public static async Task CourseDelete(int ID)
+        {
+            // Initiates error handling.
+            try
+            {
+                // Makes sure the database is open and the requisite tables exist.
+                await Open();
+
+                // Deletes the requested course
+                await conn.DeleteAsync<Course>(ID);
+            }
+
+            // If something went wrong then...
+            catch (Exception ex)
+            {
+                // Describes the issue in the debug console.  
+                System.Diagnostics.Debug.WriteLine(
+                    $"Failed to delete the requested course: {ex.Message}"
+                );
+            }
+        }
+
+
+        /// <summary>
+        /// Saves the course object in the "courses" table and returns a string with any issues 
+        /// encountered.
+        /// </summary>
+        /// <param name="course">The course object to save in the "courses" table.</param>
+        /// <returns>An empty string if successfull, otherwise the reason for the failure.</returns>
+        public static async Task<string> CourseSaveIssue(Course course)
+        {
+            // Stores error messages that are displayed and logged.  
+            string str_issue = "";
+
+            // Locates the term associated with the course about to be saved.
+            Term trm_now = await TermByID(course.TermID);
+
+            // Initiates error handling.
+            try
+            {
+                // Makes sure the database is open and the requisite tables exist.
+                await Open();
+
+                // If a conflicting record exists in the Courses table then...
+                if (await CourseDatePossible(course) == false)
+                {
+                    // Describes the reason saving isn't possible (the ":d" below makes sure only 
+                    // the date is displayed from the DateTime property).   
+                    str_issue = "The course you're trying to save isn't within the start " +
+                        $"({trm_now.StartDate:d}) and end dates ({trm_now.EndDate:d}) of the " +
+                        $"current term or the start date is after the end date.  Please adjust " +
+                        $"your start ({course.StartDate:d}) or end dates ({course.EndDate:d}) " +
+                        "and try again.";
+
+                    // Passes the issue down the exception handler below.  
+                    throw new Exception(str_issue);
+                }
+
+                // If this is a new record then...
+                if (course.ID == 0)
+                {
+                    // Adds the record to the table.
+                    await conn.InsertAsync(course);
+                }
+
+                // If this is an old record then...
+                else
+                {
+                    // Modifies the record in the table.
+                    await conn.UpdateAsync(course);
+                }
+            }
+
+            // If something went wrong then...
+            catch (Exception ex)
+            {
+                // Generates the error message that is both logged and returned to the caller.
+                str_issue = $"Failed to save the requested Course: {ex.Message}";
+
+                // Describes the issue in the debug console.  
+                System.Diagnostics.Debug.WriteLine(str_issue);
+            }
+
+            // Let's the caller know whether or not the course was saved.
+            return str_issue;
+        }
+
+
+        /// <summary>
+        /// Returns true if and only if the course's start and end dates are within the date range
+        /// of the associated term.
+        /// </summary>
+        /// <param name="course">The course object to check the dates of.</param>
+        public static async Task<bool> CourseDatePossible(Course course)
+        {
+            // Locates the term associated with the course about to be saved.
+            Term trm_now = await TermByID(course.TermID);
+			
+			// If the course start date is before the term starts or the end date is after the term 
+			// ends then...
+            if (course.StartDate < trm_now.StartDate || course.EndDate > trm_now.EndDate)
+            {
+            	// Let's the caller know the class's timeframe isn't possible.  
+                return false;
+            }
+
+			// If the course's start date is after the end date then...
+            if (course.StartDate > course.EndDate)
+            {
+            	// Let's the caller know the class's timeframe isn't possible.
+                return false;
+            }
+            
+			// I've taken a 1-day course in Gerontology at a junior college so I'm not preventing
+			// that possibility.
+			
+			// Let's the caller know the course's timeframe is acceptable.  
+            return true;
         }
     }
 }
