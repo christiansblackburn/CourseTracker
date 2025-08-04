@@ -4,6 +4,7 @@
              x:Class="TermPlanner.Views.TermEdit"
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
              Title="Add-Edit Term">
+    
     <NavigationPage.HasBackButton>False</NavigationPage.HasBackButton>
     <NavigationPage.TitleView>
         <Label x:Name="lbl_page_title" Text="Add/Edit Term" FontSize="Large" HorizontalTextAlignment="Center"/>
