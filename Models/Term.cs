@@ -1,16 +1,11 @@
 ﻿using SQLite;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Net.Mime.MediaTypeNames;
+
 
 namespace TermPlanner.Models
 {
 
     /// <summary>
-    /// This defines both the Term class and all the columns it'll occupy in the SQLite Terms 
+    /// This defines both the Term class and all the columns it'll occupy in the SQLite terms 
     /// table.
     /// </summary>  
     [Table("terms")]
