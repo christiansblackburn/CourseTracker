@@ -5,10 +5,16 @@ using TermPlanner.Services;
 public partial class CourseList : ContentPage
 {
     private Course? SelectedCourse { get; set; }
+    
+    // Stores the term this page will list the classes of.  
+    private Term trm_page;
 
-    public CourseList()
+    public CourseList(Term term)
     {
         InitializeComponent();
+
+        // Records the term to display.
+        trm_page = term;
     }
 
 
@@ -16,9 +22,12 @@ public partial class CourseList : ContentPage
     {
         // Runs everything that would normally occur in OnAppearing
         base.OnAppearing();
-        
-        // TODO replace this with the name of the actual course:
-        lbl_page_title.Text = "Course name";
+		
+		// Sets the page's title to the term's title.  
+        lbl_page_title.Text = trm_page.Title;
+
+		// Sets the page's subtitle to the date range of the term.  
+        lbl_term_timeframe.Text = $"{trm_page.StartDate:d}-{trm_page.EndDate:d}";
 
         await RefreshCourses();
     }
@@ -26,21 +35,38 @@ public partial class CourseList : ContentPage
 
     private async Task RefreshCourses()
     {
+    	// Empties the collection view.  
         cv_courses.ClearLogicalChildren();
-        cv_courses.ItemsSource = await DB.CourseFullList();
         
+		// Repopulates it with the current course list.          
+        cv_courses.ItemsSource = await DB.CourseFullList(trm_page.ID);
+        
+    }
+	
+	/// <summary> Sends the user back to the main Term list page without any confirmation.
+	/// </summary>
+    private async void btn_back_Clicked(object sender, EventArgs e)
+    {
+        // Goes back to the Terms List page (main page).
+        await Navigation.PopAsync();
     }
 
 
     private async void btn_add_Clicked(object sender, EventArgs e)
     {
         //await Navigation.PushAsync(new CourseEdit(null));
+        throw new NotImplementedException();
+
+        // TODO write the event handler for the [Add] button.
     }
 
 
     private async void btn_edit_Clicked(object sender, EventArgs e)
     {
-       // await Navigation.PushAsync(new CourseEdit(SelectedCourse));
+        // await Navigation.PushAsync(new CourseEdit(SelectedCourse));
+        throw new NotImplementedException();
+
+        // TODO write the event handler for the [Edit] button.
     }
 
 
@@ -105,4 +131,5 @@ public partial class CourseList : ContentPage
     {
         SelectedCourse = (Course)cv_courses.SelectedItem;
     }
+
 }
