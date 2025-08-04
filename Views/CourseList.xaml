@@ -3,13 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TermPlanner.Views.CourseList"
              xmlns:models="clr-namespace:TermPlanner.Models">
-             
+    <NavigationPage.HasBackButton>False</NavigationPage.HasBackButton>
     <NavigationPage.TitleView>
-        <Label x:Name="lbl_page_title" Text="Course Name" FontSize="Large"/>
+        <Label x:Name="lbl_page_title" Text="Course Name" FontSize="Large" HorizontalTextAlignment="Center"/>
     </NavigationPage.TitleView>
-
-    <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="*,50">
-        <CollectionView x:Name="cv_courses" Grid.ColumnSpan="4" Grid.Row="0"
+    
+    <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="30,*,50" Padding="0">
+        <Label x:Name="lbl_term_timeframe" Text="1/1/2025 - 6/30/2025" FontSize="Medium" HorizontalTextAlignment="Center" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="4"/>
+        <CollectionView x:Name="cv_courses" Grid.ColumnSpan="4" Grid.Row="1"
                         SelectionMode="Single"
                         SelectionChanged="cv_courses_SelectionChanged"
                         EmptyView="No courses to display.">
@@ -49,10 +50,10 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-        <Button x:Name="btn_courses" Text="Courses" Grid.Column="0" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#FF2056" Clicked="btn_courses_Clicked"/>
-        <Button x:Name="btn_add" Text="Add" Grid.Column="1" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#615FFF" Clicked="btn_add_Clicked"/>
-        <Button x:Name="btn_edit" Text="Edit" Grid.Column="2" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#37BC7D" Clicked="btn_edit_Clicked"/>
-        <Button x:Name="btn_delete" Text="Delete" Grid.Column="3" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#FF692A" Clicked="btn_delete_Clicked"/>
+        <Button x:Name="btn_back" Text="Back" Grid.Column="0" Grid.Row="2" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#FF2056" Clicked="btn_back_Clicked"/>
+        <Button x:Name="btn_add" Text="Add" Grid.Column="1" Grid.Row="2" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#615FFF" Clicked="btn_add_Clicked"/>
+        <Button x:Name="btn_edit" Text="Edit" Grid.Column="2" Grid.Row="2" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#37BC7D" Clicked="btn_edit_Clicked"/>
+        <Button x:Name="btn_delete" Text="Delete" Grid.Column="3" Grid.Row="2" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#FF692A" Clicked="btn_delete_Clicked"/>
     </Grid>
 
 </ContentPage>
