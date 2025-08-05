@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TermPlanner.Views.CourseEdit"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             Title="Add-Edit Course">
+    
+    <NavigationPage.HasBackButton>False</NavigationPage.HasBackButton>
+    <NavigationPage.TitleView>
+        <Label x:Name="lbl_page_title" Text="Add/Edit Course" FontSize="Large" HorizontalTextAlignment="Center"/>
+    </NavigationPage.TitleView>
+
+    <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*">
+        
+        <Label x:Name="lbl_title" Text="Title:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="0"/>
+        <Entry x:Name="ent_title" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="3"/>
+
+        <Label x:Name="lbl_start_date" Text="Start Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="1"/>
+        <DatePicker x:Name="dtp_start" VerticalOptions="Start" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="3" >
+            <DatePicker.Format>yyyy-MM-dd</DatePicker.Format>
+            <DatePicker.MinimumDate>
+                <sys:DateTime x:FactoryMethod="Parse">
+                    <x:Arguments>
+                        <x:String>Jan 1 2020</x:String>
+                    </x:Arguments>
+                </sys:DateTime>
+            </DatePicker.MinimumDate>
+        </DatePicker>
+
+        <Label x:Name="lbl_end_date" Text="End Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="2"/>
+        <DatePicker x:Name="dtp_end" VerticalOptions="Start" Grid.Column="1" Grid.Row="2" Grid.ColumnSpan="3">
+            <DatePicker.Format>yyyy-MM-dd</DatePicker.Format>
+            <DatePicker.MinimumDate>
+                <sys:DateTime x:FactoryMethod="Parse">
+                    <x:Arguments>
+                        <x:String>Jan 1 2020</x:String>
+                    </x:Arguments>
+                </sys:DateTime>
+            </DatePicker.MinimumDate>
+        </DatePicker>
+
+        <Label x:Name="lbl_status" Text="Status:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="3"/>
+        <Picker x:Name="p_status" Grid.Column="1" Grid.Row="3" Grid.ColumnSpan="3"/>
+
+        <Label x:Name="lbl_teacher_info" Text="Instructor Information" FontSize="Medium" FontAttributes="Bold" HorizontalTextAlignment="Center" Grid.Column="0" Grid.Row="4" Grid.ColumnSpan="4"/>
+
+        <Label x:Name="lbl_teacher" Text="Name:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="5"/>
+        <Entry x:Name="ent_teacher" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="5" Grid.ColumnSpan="3"/>
+
+        <Label x:Name="lbl_phone" Text="Phone:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="6"/>
+        <Entry x:Name="ent_phone" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="6" Grid.ColumnSpan="3"/>
+
+        <Label x:Name="lbl_email" Text="Email:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="7"/>
+        <Entry x:Name="ent_email" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="7" Grid.ColumnSpan="3"/>
+
+        <Label x:Name="lbl_oa" Text="Objective Assessment" FontSize="Medium" FontAttributes="Bold" HorizontalTextAlignment="Center" Grid.Column="0" Grid.Row="8" Grid.ColumnSpan="4"/>
+
+        <Label x:Name="lbl_oa_title" Text="Title:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="9"/>
+        <Entry x:Name="ent_oa_title" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="9" Grid.ColumnSpan="3"/>
+
+        <Label x:Name="lbl_oa_start_date" Text="Start Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="10"/>
+        <DatePicker x:Name="dtp_oa_start" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="10" Grid.ColumnSpan="3" >
+            <DatePicker.Format>yyyy-MM-dd</DatePicker.Format>
+            <DatePicker.MinimumDate>
+                <sys:DateTime x:FactoryMethod="Parse">
+                    <x:Arguments>
+                        <x:String>Jan 1 2020</x:String>
+                    </x:Arguments>
+                </sys:DateTime>
+            </DatePicker.MinimumDate>
+        </DatePicker>
+
+        <Label x:Name="lbl_oa_end_date" Text="End Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="11"/>
+        <DatePicker x:Name="dtp_oa_end" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="11" Grid.ColumnSpan="3">
+            <DatePicker.Format>yyyy-MM-dd</DatePicker.Format>
+            <DatePicker.MinimumDate>
+                <sys:DateTime x:FactoryMethod="Parse">
+                    <x:Arguments>
+                        <x:String>Jan 1 2020</x:String>
+                    </x:Arguments>
+                </sys:DateTime>
+            </DatePicker.MinimumDate>
+        </DatePicker>
+
+        <Label x:Name="lbl_pa" Text="Performance Assessment" FontSize="Medium" FontAttributes="Bold" HorizontalTextAlignment="Center" Grid.Column="0" Grid.Row="12" Grid.ColumnSpan="4"/>
+
+        <Label x:Name="lbl_pa_title" Text="Title:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="13"/>
+        <Entry x:Name="ent_pa_title" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="13" Grid.ColumnSpan="3"/>
+
+        <Label x:Name="lbl_pa_start_date" Text="Start Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="14"/>
+        <DatePicker x:Name="dtp_pa_start" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="14" Grid.ColumnSpan="3" >
+            <DatePicker.Format>yyyy-MM-dd</DatePicker.Format>
+            <DatePicker.MinimumDate>
+                <sys:DateTime x:FactoryMethod="Parse">
+                    <x:Arguments>
+                        <x:String>Jan 1 2020</x:String>
+                    </x:Arguments>
+                </sys:DateTime>
+            </DatePicker.MinimumDate>
+        </DatePicker>
+
+        <Label x:Name="lbl_pa_end_date" Text="End Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="15"/>
+        <DatePicker x:Name="dtp_pa_end" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="15" Grid.ColumnSpan="3">
+            <DatePicker.Format>yyyy-MM-dd</DatePicker.Format>
+            <DatePicker.MinimumDate>
+                <sys:DateTime x:FactoryMethod="Parse">
+                    <x:Arguments>
+                        <x:String>Jan 1 2020</x:String>
+                    </x:Arguments>
+                </sys:DateTime>
+            </DatePicker.MinimumDate>
+        </DatePicker>
+
+        <Button x:Name="btn_notes" Text="Notes" BackgroundColor="#1e90ff" Grid.Column="0" Grid.Row="16" Clicked="btn_notes_clicked"/>
+
+        <Button x:Name="btn_save" Text="Save" BackgroundColor="ForestGreen" Grid.Column="2" Grid.Row="16" Clicked="btn_save_clicked" />
+        <Button x:Name="btn_cancel" Text="Cancel" BackgroundColor="Red" Grid.Column="3" Grid.Row="16" Clicked="btn_cancel_clicked" />
+        
+    </Grid>
+</ContentPage>
