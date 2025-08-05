@@ -717,14 +717,16 @@ namespace TermPlanner.Services
             // Stores error messages that are displayed and logged.  
             string str_issue = "";
 
-            // Locates the term associated with the course about to be saved.
-            Term trm_now = await TermByID(course.TermID);
-
             // Initiates error handling.
             try
             {
+            	
+				// Locates the term associated with the course about to be saved.
+				Term trm_now = await TermByID(course.TermID);
+            
+                // TermByID() would have already made sure the DB was open.
                 // Makes sure the database is open and the requisite tables exist.
-                await Open();
+                // await Open();
 
                 // If a conflicting record exists in the Courses table then...
                 if (await CourseDatePossible(course) == false)
