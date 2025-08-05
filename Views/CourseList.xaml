@@ -51,10 +51,10 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-        <Button x:Name="btn_back" Text="Back" Grid.Column="0" Grid.Row="2" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#FF2056" Clicked="btn_back_Clicked"/>
-        <Button x:Name="btn_add" Text="Add" Grid.Column="1" Grid.Row="2" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#615FFF" Clicked="btn_add_Clicked"/>
-        <Button x:Name="btn_edit" Text="Edit" Grid.Column="2" Grid.Row="2" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#37BC7D" Clicked="btn_edit_Clicked"/>
-        <Button x:Name="btn_delete" Text="Delete" Grid.Column="3" Grid.Row="2" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#FF692A" Clicked="btn_delete_Clicked"/>
+        <Button x:Name="btn_back" Text="Back" Grid.Column="0" Grid.Row="2" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#615FFF" Clicked="btn_back_Clicked"/>
+        <Button x:Name="btn_add" Text="Add" Grid.Column="1" Grid.Row="2" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#37BC7D" Clicked="btn_add_Clicked"/>
+        <Button x:Name="btn_edit" Text="Edit" Grid.Column="2" Grid.Row="2" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#FF692A" Clicked="btn_edit_Clicked"/>
+        <Button x:Name="btn_delete" Text="Delete" Grid.Column="3" Grid.Row="2" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#FF2056" Clicked="btn_delete_Clicked"/>
     </Grid>
 
 </ContentPage>
