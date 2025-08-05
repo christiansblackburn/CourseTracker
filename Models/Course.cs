@@ -73,6 +73,7 @@ namespace TermPlanner.Models
         public DateTime PAEndDate { get; set; }
 
 
+        ///<summary>This constructor is specifically for SQLite.</summary>
         public Course()
         {
             ID = 0;
@@ -94,6 +95,52 @@ namespace TermPlanner.Models
         }
 
 
+        ///<summary>This constructor is for a new course.  It's not possible to create a course 
+        ///object in the application without already knowing the TermID.  
+        ///</summary>
+        ///<param name="TermID">(int) Specifies which Term this course will be a part of.
+        ///</param>
+        public Course(int TermID)
+        {
+            ID = 0;
+            this.TermID = TermID;
+            StartDate = DateTime.Now;
+            EndDate = DateTime.Now;
+            Title = "";
+            Status = "plan to take";
+            Teacher = "";
+            Phone = "";
+            Email = "";
+            OATitle = "";
+            OAStartDate = DateTime.Now;
+            OAEndDate = DateTime.Now;
+            PATitle = "";
+            PAStartDate = DateTime.Now;
+            PAEndDate = DateTime.Now;
+
+        }
+
+
+        ///<summary>This constructor is specifically for creating synthetic records in
+        /// DB.ConsiderDemoData().  
+        ///</summary>
+        ///<param name="TermID">(int) Specifies which Term this course will be a part of.
+        ///</param>
+        ///<param name="StartDate">(DateTime) The date the course starts.</param>
+        ///<param name="EndDate">(DateTime) The date the course ends.</param>
+        ///<param name="Title">(String) The course's title.</param>
+        ///<param name="Status">(String) One of these values: "plan to take", "in progress", 
+        ///"completed", "dropped"
+        ///</param>
+        ///<param name="Teacher">(String) The name of the instructor.</param>
+        ///<param name="Phone">(String) The phone number of the instructor.</param>
+        ///<param name="Email">(String) The email address of the instructor.</param>
+        ///<param name="OATitle">(String) The title of the course's objective assessment.</param>
+        ///<param name="OAStartDate">(DateTime) The date the objective assessment starts.</param>
+        ///<param name="OAEndDate">(DateTime) The date the objective assessment ends.</param>
+        ///<param name="PATitle">(String) The title of the course's performance assessment.</param>
+        ///<param name="PAStartDate">(DateTime) The date the performance assessment starts.</param>
+        ///<param name="PAEndDate">(DateTime) The date the performance assessment ends.</param>
         public Course(int TermID, DateTime StartDate, DateTime EndDate, String Title, string Status, 
                       string Teacher, string Phone, string Email, string OATitle, 
                       DateTime OAStartDate, DateTime OAEndDate, string PATitle, 
