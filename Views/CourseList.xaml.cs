@@ -6,8 +6,12 @@ public partial class CourseList : ContentPage
 {
     private Course? SelectedCourse { get; set; }
     
-    // Stores the term this page will list the classes of.  
-    private Term trm_page;
+    // Specifies the maximum number of courses the user is allowed to take in a term.
+    private const int int_max_courses = 6;
+    
+    // Stores the term this page will list the classes of.  The linter wanted this to be read-only, 
+    // because this is only ever set in the constructor.  
+    private readonly Term trm_page;
 
     public CourseList(Term term)
     {
@@ -54,16 +58,36 @@ public partial class CourseList : ContentPage
 
     private async void btn_add_Clicked(object sender, EventArgs e)
     {
-        //await Navigation.PushAsync(new CourseEdit(null));
-        throw new NotImplementedException();
+        // If user is already taking the maximum allowed number of courses then...
+        if (await DB.CoursesInTermCount(trm_page.ID) == int_max_courses)
+        {
+            // Let the user know why they can't proceed in a MessageBox.
+            await DisplayAlert(
+                 title: "Maximum workload",
+                 message: 	$"You are not allowed to take more than {int_max_courses} classes per " +
+                 	      	$"term and you already have {int_max_courses} classes in this term.",
+                 cancel: "OK"
+             );
 
-        // TODO write the event handler for the [Add] button.
+            // Avoids further processing.
+            return;
+        }
+
+        // Creates a nearly empty course object that knows which Term it's associated with.
+        Course crs_page = new(trm_page.ID);
+
+        // Passes the course object onto the CourseEdit page to fill in the rest of the 
+        // information.
+        await Navigation.PushAsync(new CourseEdit(crs_page));
+
     }
 
 
     private async void btn_edit_Clicked(object sender, EventArgs e)
     {
+        // Passes the course onto the CourseEdit page to edit the course.
         // await Navigation.PushAsync(new CourseEdit(SelectedCourse));
+
         throw new NotImplementedException();
 
         // TODO write the event handler for the [Edit] button.
@@ -78,7 +102,7 @@ public partial class CourseList : ContentPage
         if (await DB.CoursesInTermCount(trm_page.ID) == 0)
         {
 
-            // Let the user know why they can't proceed in a MessageBox.
+           // Let the user know why they can't proceed in a MessageBox.
            await DisplayAlert(
                 title: "No data",
                 message: "There aren't any more courses to delete.",
@@ -92,7 +116,7 @@ public partial class CourseList : ContentPage
         // If no course is selected to delete then...
         else if (SelectedCourse == null)
         {
-            // Let the user know why they can't proceed in a MessageBox.
+           // Let the user know why they can't proceed in a MessageBox.
            await DisplayAlert(
                 title: "No selection",
                 message: "Please click on the course you'd like to delete and try again.",
