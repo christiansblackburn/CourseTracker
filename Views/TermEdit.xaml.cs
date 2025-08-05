@@ -31,7 +31,7 @@ public partial class TermEdit : ContentPage
             // Sets the page's title.
             lbl_page_title.Text = "Edit Term";
 
-        	// Updates the onscreen controls with the values form the term being edited.
+        	// Updates the onscreen controls with the values for the term being edited.
             ent_title.Text = trm_page.Title.ToString();
             dtp_start.Date = trm_page.StartDate;
             dtp_end.Date = trm_page.EndDate;
