@@ -59,6 +59,38 @@ public partial class TermList : ContentPage
 
     private async void btn_edit_Clicked(object sender, EventArgs e)
     {
+        // If there aren't any terms to edit then...
+        // (This must occur before checking if Selectedterm is null, because it's also null
+        // when no terms exist to edit.)
+        if (await DB.TermCount() == 0)
+        {
+
+            // Let the user know why they can't proceed in a MessageBox.
+            await DisplayAlert(
+                 title: "No data",
+                 message: "There aren't any more terms to edit.",
+                 cancel: "OK"
+             );
+
+            // Avoids further processing.
+            return;
+        }
+
+        // If nothing is selected to edit then...
+        if (SelectedTerm == null)
+        {
+            // Let the user know why they can't proceed in a MessageBox.
+            await DisplayAlert(
+                 title: "Nothing to Edit",
+                 message: "Please select the term you'd like to edit and try again.",
+                 cancel: "OK"
+             );
+
+            // Avoids further processing.
+            return;
+        }
+
+        // Edits the selected term in a new page.
         await Navigation.PushAsync(new TermEdit(SelectedTerm));
     }
 
