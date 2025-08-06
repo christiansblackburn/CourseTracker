@@ -84,13 +84,40 @@ public partial class CourseList : ContentPage
 
 
     private async void btn_edit_Clicked(object sender, EventArgs e)
-    {
+    {	
+    	// If there aren't any courses to edit then...
+        // (This must occur before checking if SelectedCourse is null, because it's also null
+        // when no courses exist to edit.)
+        if (await DB.CoursesInTermCount(trm_page.ID) == 0)
+        {
+
+           // Let the user know why they can't proceed in a MessageBox.
+           await DisplayAlert(
+                title: "No data",
+                message: "There aren't any more courses to edit.",
+                cancel: "OK"
+            );
+
+            // Avoids further processing.
+            return;
+        }
+        
+		// If nothing is selected to edit then...
+    	if (SelectedCourse == null)
+        {
+           // Let the user know why they can't proceed in a MessageBox.
+           await DisplayAlert(
+                title: "Nothing to Edit",
+                message: "Please select the course you'd like to edit and try again.",
+                cancel: "OK"
+            );
+
+            // Avoids further processing.
+            return;
+        }
+        
         // Passes the course onto the CourseEdit page to edit the course.
-        // await Navigation.PushAsync(new CourseEdit(SelectedCourse));
-
-        throw new NotImplementedException();
-
-        // TODO write the event handler for the [Edit] button.
+        await Navigation.PushAsync(new CourseEdit(SelectedCourse));
     }
 
 
