@@ -37,12 +37,12 @@ namespace TermPlanner
                 // Capitalizes the first letter of the word and makes sure the remainder of the
                 // word is in lowercase. Then it appends the modified word to the return string 
                 // along with a trailing space, so there's a space between words in the output. 
-                str_return += $"{str_word.Substring(0, 1).ToUpper()}" +
-                              $"{str_word.Substring(1).ToLower()} ";
+                str_return += $"{str_word[..1].ToUpper()}" +
+                              $"{str_word[1..].ToLower()} ";
             }
 
             // Trims off the last character of the string which is an extraneous space.  
-            str_return = str_return.Substring(0, str_return.Length - 1);
+            str_return = str_return[..^1];
 
             // Returns the likely modified string to the caller.
             return str_return;
