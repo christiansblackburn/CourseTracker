@@ -728,21 +728,6 @@ namespace TermPlanner.Services
                 // Makes sure the database is open and the requisite tables exist.
                 // await Open();
 
-                // If a conflicting record exists in the Courses table then...
-                if (await CourseDatePossible(course) == false)
-                {
-                    // Describes the reason saving isn't possible (the ":d" below makes sure only 
-                    // the date is displayed from the DateTime property).   
-                    str_issue = "The course you're trying to save isn't within the start " +
-                        $"({trm_now.StartDate:d}) and end dates ({trm_now.EndDate:d}) of the " +
-                        $"current term or the start date is after the end date.  Please adjust " +
-                        $"your start ({course.StartDate:d}) or end dates ({course.EndDate:d}) " +
-                        "and try again.";
-
-                    // Passes the issue down the exception handler below.  
-                    throw new Exception(str_issue);
-                }
-
                 // If this is a new record then...
                 if (course.ID == 0)
                 {
@@ -770,39 +755,6 @@ namespace TermPlanner.Services
 
             // Let's the caller know whether or not the course was saved.
             return str_issue;
-        }
-
-
-        /// <summary>
-        /// Returns true if and only if the course's start and end dates are within the date range
-        /// of the associated term.
-        /// </summary>
-        /// <param name="course">The course object to check the dates of.</param>
-        public static async Task<bool> CourseDatePossible(Course course)
-        {
-            // Locates the term associated with the course about to be saved.
-            Term trm_now = await TermByID(course.TermID);
-			
-			// If the course start date is before the term starts or the end date is after the term 
-			// ends then...
-            if (course.StartDate < trm_now.StartDate || course.EndDate > trm_now.EndDate)
-            {
-            	// Let's the caller know the class's timeframe isn't possible.  
-                return false;
-            }
-
-			// If the course's start date is after the end date then...
-            if (course.StartDate > course.EndDate)
-            {
-            	// Let's the caller know the class's timeframe isn't possible.
-                return false;
-            }
-            
-			// I've taken a 1-day course in Gerontology at a junior college so I'm not preventing
-			// that possibility.
-			
-			// Let's the caller know the course's timeframe is acceptable.  
-            return true;
         }
     }
 }
