@@ -84,82 +84,42 @@ public partial class CourseList : ContentPage
 
 
     private async void btn_edit_Clicked(object sender, EventArgs e)
-    {	
-    	// If there aren't any courses to edit then...
-        // (This must occur before checking if SelectedCourse is null, because it's also null
-        // when no courses exist to edit.)
-        if (await DB.CoursesInTermCount(trm_page.ID) == 0)
+    {
+        /*
+         * Makes sure an operation is possible by making sure there are elements to operate on and 
+         * that an element is selected.  If either of those scenarios aren't true an error message
+         * is displayed.  If the operation is possible, then the user sees a Yes/No dialog.  If the 
+         * user answers [Yes] then...
+         */
+        if (await App.OperationPossible(
+            str_operation: "edit",
+            str_item_type: "course",
+            int_count: await DB.CoursesInTermCount(trm_page.ID),
+            str_selected_title: SelectedCourse?.Title.ToString(),
+            cp_input: this
+            ))
         {
 
-           // Let the user know why they can't proceed in a MessageBox.
-           await DisplayAlert(
-                title: "No data",
-                message: "There aren't any more courses to edit.",
-                cancel: "OK"
-            );
-
-            // Avoids further processing.
-            return;
+            // Passes the course onto the CourseEdit page to edit the course.
+            await Navigation.PushAsync(new CourseEdit(SelectedCourse));
         }
-        
-		// If nothing is selected to edit then...
-    	if (SelectedCourse == null)
-        {
-           // Let the user know why they can't proceed in a MessageBox.
-           await DisplayAlert(
-                title: "Nothing to Edit",
-                message: "Please select the course you'd like to edit and try again.",
-                cancel: "OK"
-            );
-
-            // Avoids further processing.
-            return;
-        }
-        
-        // Passes the course onto the CourseEdit page to edit the course.
-        await Navigation.PushAsync(new CourseEdit(SelectedCourse));
     }
 
 
     private async void btn_delete_Clicked(object sender, EventArgs e)
     {
-        // If there aren't any courses to delete then...
-        // (This must occur before checking if SelectedCourse is null, because it's also null
-        // when no courses exist to delete.)
-        if (await DB.CoursesInTermCount(trm_page.ID) == 0)
-        {
-
-           // Let the user know why they can't proceed in a MessageBox.
-           await DisplayAlert(
-                title: "No data",
-                message: "There aren't any more courses to delete.",
-                cancel: "OK"
-            );
-
-            // Avoids further processing.
-            return;
-        }
-
-        // If no course is selected to delete then...
-        else if (SelectedCourse == null)
-        {
-           // Let the user know why they can't proceed in a MessageBox.
-           await DisplayAlert(
-                title: "No selection",
-                message: "Please click on the course you'd like to delete and try again.",
-                cancel: "OK"
-            );
-
-            // Avoids further processing.
-            return;
-        }
-
-        // Asks the user to confirm the deletion and if they click [Yes] then...
-        if (await DisplayAlert(
-            title: "Delete?",
-            message: $"Would you like to delete the \"{SelectedCourse.Title}\" course?",
-            accept: "Yes",
-            cancel: "No"
+        /*
+         * Makes sure an operation is possible by making sure there are elements to operate on and 
+         * that an element is selected.  If either of those scenarios aren't true an error message
+         * is displayed.  If the operation is possible, then the user sees a Yes/No dialog.  If the
+         * user answers [Yes] then...
+         */
+        if (await App.OperationPossible(
+            str_operation: "delete",
+            str_item_type: "course",
+            int_count: await DB.CoursesInTermCount(trm_page.ID),
+            str_selected_title: SelectedCourse?.Title.ToString(),
+            cp_input: this
             ))
         {
 
