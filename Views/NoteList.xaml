@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TermPlanner.Views.NoteList"
+             xmlns:models="clr-namespace:TermPlanner.Models">
+    
+    <NavigationPage.HasBackButton>False</NavigationPage.HasBackButton>
+    <NavigationPage.TitleView>
+        <Label x:Name="lbl_page_title" Text="Course Name Notes" FontSize="Large" HorizontalTextAlignment="Center"/>
+    </NavigationPage.TitleView>
+
+    <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="*,50" Padding="0">
+        <CollectionView x:Name="cv_notes" Grid.ColumnSpan="4" Grid.Row="0"
+                        SelectionMode="Single"
+                        SelectionChanged="cv_notes_SelectionChanged"
+                        EmptyView="No notes to display.">
+
+            <CollectionView.Header>
+                <Grid ColumnDefinitions="0.23*,0.77*">
+                    <Border Stroke="Gray" StrokeThickness="1" Grid.Column="0" BackgroundColor="Navy">
+                        <Label Text="Modified" FontAttributes="Bold" TextColor="White"  />
+                    </Border>
+                    <Border Stroke="Gray" StrokeThickness="1" Grid.Column="1" BackgroundColor="Navy">
+                        <Label Text="Title" FontAttributes="Bold" TextColor="White" />
+                    </Border>
+                </Grid>
+
+            </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:Note">
+
+                    <Grid ColumnDefinitions="0.23*,0.77*">
+                        <Border Stroke="Gray" StrokeThickness="1" Grid.Column="0">
+                            <Label Text="{Binding DateModified, StringFormat='{0:d}'}"/>
+                        </Border>
+                        <Border Stroke="Gray" StrokeThickness="1" Grid.Column="1">
+                            <Label Text="{Binding Title}"/>
+                        </Border>
+                    </Grid>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button x:Name="btn_back" Text="Back" Grid.Column="0" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#615FFF" Clicked="btn_back_Clicked"/>
+        <Button x:Name="btn_add" Text="Add" Grid.Column="1" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#37BC7D" Clicked="btn_add_Clicked"/>
+        <Button x:Name="btn_edit" Text="Edit" Grid.Column="2" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#FF692A" Clicked="btn_edit_Clicked"/>
+        <Button x:Name="btn_delete" Text="Delete" Grid.Column="3" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#FF2056" Clicked="btn_delete_Clicked"/>
+    </Grid>
+
+</ContentPage>
