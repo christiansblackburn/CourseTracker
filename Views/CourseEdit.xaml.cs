@@ -113,10 +113,42 @@ public partial class CourseEdit : ContentPage
     }
 
 
-    private void btn_notes_clicked(object sender, EventArgs e)
+    private async void btn_notes_clicked(object sender, EventArgs e)
     {
-        // TODO write code to pass the selected course on to the notes page.  
-        throw new NotImplementedException();
+        // If the active course has never been saved then...
+        if (crs_page.ID == 0)
+        {
+            // Let's the user know they need to save the course first.  If they want to save the course then...
+           if (await DisplayAlert(
+                title: "Save First?",
+                message: "You must save the course before creating any notes.  Are you ready to " +
+                        "save this course?",
+                accept: "Yes",
+                cancel: "No"
+            ))
+            {
+                // Tries to save the course, but if there was an issue saving then...
+                if (await save_course() == false)
+                {
+                    // Avoids showing the notes.
+                    return;
+                }
+            }
+            
+           // if the user doesn't want to save the course yet then...
+           else
+            {
+                // Avoids saving and showing the notes.
+                return;
+            }
+        }
+        
+        // At this point this course is saved and has an ID which is necessary to associate the 
+        // course's notes.
+
+        // Navigates to the Notes List page for the current course.
+        await Navigation.PushAsync(new NoteList(crs_page));
+      
     }
 
 
@@ -303,6 +335,25 @@ public partial class CourseEdit : ContentPage
 
     private async void btn_save_clicked(object sender, EventArgs e)
     {
+        // If the course was saved successfully then...
+        if (await save_course())
+        { 
+            // Goes back to the Course List page.
+            await Navigation.PopAsync();
+        }
+    }
+
+
+    /// <summary>
+    ///  This attempts to save the course. However, if there are any issues with the user's input 
+    ///  the user is notified and the process ends prematurely.  If there are no observable issues
+    ///  with the data then it tries to save the record. 
+    /// </summary>
+    /// <returns>
+    /// Returns true only if there were no issues with the user's input and it saved successfully.
+    /// </returns>
+    private async Task<bool> save_course()
+    {
         // Stores any error message returned by the save process.
         string str_error;
 
@@ -317,8 +368,9 @@ public partial class CourseEdit : ContentPage
             || await FieldEmpty(ent_pa_title, ent_pa_title.Text, "performance assessment title")
         )
         {
-            // Avoids saving an incomplete course record.
-            return;
+            // Avoids saving an incomplete course record.  Let's the caller know the save process
+            // didn't complete sucessfully.
+            return false;
         }
 
         // Stores the updated course object's properties from the controls.  
@@ -343,8 +395,9 @@ public partial class CourseEdit : ContentPage
             || await StartAfterEnd(dpr_pa_start, dpr_pa_end, "performance assessment")
             )
         {
-            // Avoids saving an incomplete course record.
-            return;
+            // Avoids saving an incomplete course record.  Let's the caller know the save process
+            // didn't complete sucessfully.
+            return false;
         }
 
         // If either the of the assessment timeframes are outside of the course's timeframe then...
@@ -353,16 +406,18 @@ public partial class CourseEdit : ContentPage
             || await AssessmentDateInvalid(crs_page, dpr_pa_start,
                                         dpr_pa_end, "performance assessment"))
         {
-            // Avoids saving a course with an invalid assessment timeframe.
-            return;
+            // Avoids saving a course with an invalid assessment timeframe.  Let's the caller know
+            // the save process didn't complete sucessfully.
+            return false;
         }
 
         // Displays an error message if the course's scheduled outside of the term's timeframe and 
         // then...
         if (await CourseDatesInvalid(crs_page, dpr_start))
         {
-            // Avoids saving an invalid course record. 
-            return;
+            // Avoids saving an invalid course record. Let's the caller know the save process 
+            // didn't complete sucessfully.
+            return false;
         }
 
 		// I was making sure that the objective assessment occurred before on the start date of the 
@@ -382,15 +437,18 @@ public partial class CourseEdit : ContentPage
                 message: str_error,
                 cancel: "OK"
             );
+
+            // Let's the caller know the save process didn't complete sucessfully.
+            return false;
         }
 
-        // If the save operation completed successfully then...
+        // If save process was successful then...
         else
         { 
-            // TODO queue notifications for the revised assessement.  
-
-            // Goes back to the Terms List page (main page).
-            await Navigation.PopAsync();
+        	// TODO queue notifications for the revised assessement.  
+        	
+            // Let's the caller know the save operation completed successfully.
+            return true;
         }
     }
 
