@@ -5,9 +5,13 @@ namespace TermPlanner.Views;
 
 public partial class CourseEdit : ContentPage
 {
+// If I made the crs_page property read-only then it wouldn't be able to save your changes.
+#pragma warning disable IDE0044
 
     // Stores the course the page is interacting with.
     private Course crs_page;
+
+#pragma warning restore IDE0044
 
     // Stores the course the page is interacting with.
     private Term? trm_course;
@@ -91,6 +95,17 @@ public partial class CourseEdit : ContentPage
 
             // Sets the ending date for creating a new course to this unobstructed date.
             dpr_end.Date = dt_end.Date;
+
+            // Sets the default start and end dates for the objective assessment to the date the
+            // class starts.  
+            dpr_oa_start.Date = dt_start.Date;
+            dpr_oa_end.Date = dt_start.Date;
+
+            // Sets the default start and end dates for the performance assessment to the date the
+            // class ends.  
+            dpr_pa_start.Date = dt_end.Date;
+            dpr_pa_end.Date = dt_end.Date;
+
         }
         
         // Places focus on the top and left-most control.
@@ -170,7 +185,8 @@ public partial class CourseEdit : ContentPage
     /// <param name="dpr_end">The ending date picker control.</param>
     /// <param name="str_desc">A user friendly name for the timeframe being evaluated.</param>
     /// <returns>Returns true if the start date is after the end date.</returns>
-    private async Task<bool> StartAfterEnd(DatePicker dpr_start, DatePicker dpr_end, string str_desc)
+    private async Task<bool> StartAfterEnd(DatePicker dpr_start, DatePicker dpr_end, 
+                                           string str_desc)
     {
         // If the Term starts after it ends then...
         if (dpr_start.Date > dpr_end.Date)
@@ -223,9 +239,9 @@ public partial class CourseEdit : ContentPage
                 title: $"{App.TitleCase(str_desc)} Timeframe Invalid",
                 message: $"The {str_desc}'s timeframe is invalid.  Either its start date " +
                          $"({dpr_start.Date:d}) is before the course's start date " +
-                         $"({course.StartDate:d}) or the end date ({dpr_end.Date:d}) is after the " +
-                         $"course's end date ({course.EndDate:d}).  Would you please confirm " +
-                         "the start and end dates and try again?",
+                         $"({course.StartDate:d}) or the end date ({dpr_end.Date:d}) is after " +
+                         $"the course's end date ({course.EndDate:d}).  Would you please " +
+                         "confirm the start and end dates and try again?",
                 cancel: "OK"
             );
 
