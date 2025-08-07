@@ -453,8 +453,9 @@ namespace TermPlanner.Services
 
 
         /// <summary>
-        /// Returns the Term object from the "terms" SQLite table with the requested ID.  
+        /// Returns the Term object from the "terms" SQLite table with the requested ID.
         /// </summary>
+        /// <param name="ID">The ID of the term to return.</param>
         public static async Task<Term> TermByID(int ID)
         {
             // Initializes the return value as an empty term.  
@@ -635,6 +636,7 @@ namespace TermPlanner.Services
         /// courses for them to select.  This information prevents the program from still telling 
         /// them to select something.
         ///</summary>
+        ///<param name="int_term_id">Courses associated with this term ID are counted.</param>
         public static async Task<int> CoursesInTermCount(int int_term_id)
         {
             // Makes sure the database is open and the requisite tables exist.
