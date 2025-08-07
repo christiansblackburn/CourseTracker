@@ -34,11 +34,14 @@ namespace TermPlanner.Services
                     // SQLite opens and or creates the database file.
                     conn = new SQLiteAsyncConnection(dbPath);
 
-                    // Opens and or creates the Terms table (see Term.cs for definition).
+                    // Opens and or creates the "terms" table (see Term.cs for definition).
                     await conn.CreateTableAsync<Term>();
 
-                    // Opens and or creates the Courses table (see Course.cs for definition).
+                    // Opens and or creates the "courses" table (see Course.cs for definition).
                     await conn.CreateTableAsync<Course>();
+
+                    // Opens and or creates the "notes" table (see Note.cs for definition).
+                    await conn.CreateTableAsync<Note>();
 
                     // Let's the caller know the database opened successfully.
                     db_open = true;
@@ -107,8 +110,14 @@ namespace TermPlanner.Services
             // Clears the preference record that the application was run previously
             Preferences.Clear();
 
-            // Removes all the rows from the Terms table.
+            // Removes all the rows from the terms table.
             await conn.ExecuteAsync("delete from terms;");
+
+            // Removes all the rows from the courses table.
+            await conn.ExecuteAsync("delete from courses;");
+
+            // Removes all the rows from the notes table.
+            await conn.ExecuteAsync("delete from notes;");
         }
 
 
@@ -181,6 +190,53 @@ namespace TermPlanner.Services
             // If it's supposed to make additional terms and courses then...	
             if (ExtraData)
            	{
+
+                // Creates a sample note about Mr.s Lincoln.
+                Note n_linc = new(
+                    CourseID: c_hist.ID,
+                    Title:"Abe Lincoln's wife didn't enjoy the play.",
+                    Message: "It's difficult to follow the plot while your husband is bleeding " +
+                    		"out."
+                );
+
+                // Creates a sample note about MLK.
+                Note n_jese = new(
+                    CourseID: c_hist.ID,
+                    Title: "Reverend Jesse Jackson helped assassinate MLK.",
+                    Message: "It was customary to keep MLK in a room without any windows to " +
+                            "avoid anyone following through on the many assassination threats.  " +
+                            "However, Jesse Jackson changed MLK's hotel room to give him a " +
+                            "window.  It's believed he was working for the FBI at the time.  " +
+                            "Jackson has since promoted himself as a supporter of minorities " +
+                            "and the poor while secretly sharing responsibility for the death " +
+                            "of one of the common man's greatest advocates."
+                );
+
+                // Creates a sample note about WWII.
+                Note n_wwii = new(
+                    CourseID: c_hist.ID,
+                    Title: "Japan was bombed to one-up Russia, not to end the war.",
+                    Message: "Students have long been taught that the two bombs dropped on " +
+                            "Japan were necessary to end World War II.  However, Japan and " +
+                            "Germany had both already started negotiating their surrenders.  " +
+                            "Japan was bombed to make sure the world, and especially Russia, " +
+                            "knew the US was top dog.  Everyone learns about the ~8 million " +
+                            "Jews that were needlessly exterminated.  However, ~27 million " +
+                            "Russians died fighting Germany, who only lost ~5 million.  The " +
+                            "other Allies fought the Axis on three fronts, while Russia fought " +
+                            "on at least 5 (was it 8? check with Anika) fronts alone.  Russia " +
+                            "almost single-handedly won the war, suffered an incredible loss of " +
+                            "infrastructure, and paid the greatest price in loss of population." +
+                            "  The US then proceeded to collect the reparations owed to Russia " +
+                            "from the Axis powers, thereby initiating the Cold War."
+
+                );
+
+                // Saves the afforementioned notes:
+                await NoteSaveIssue(n_linc);
+                await NoteSaveIssue(n_jese);
+                await NoteSaveIssue(n_wwii);
+
                 // Defines a series of plausable terms.  
                 Term t_web = new(
                     Title: "Web & Database",
@@ -723,12 +779,8 @@ namespace TermPlanner.Services
             try
             {
             	
-				// Locates the term associated with the course about to be saved.
-				Term trm_now = await TermByID(course.TermID);
-            
-                // TermByID() would have already made sure the DB was open.
-                // Makes sure the database is open and the requisite tables exist.
-                // await Open();
+				// Makes sure the database is open and the requisite tables exist.
+                await Open();
 
                 // If this is a new record then...
                 if (course.ID == 0)
@@ -756,6 +808,163 @@ namespace TermPlanner.Services
             }
 
             // Let's the caller know whether or not the course was saved.
+            return str_issue;
+        }
+
+
+        /// <summary>
+        /// Returns the Course object from the "courses" SQLite table with the requested ID.
+        /// </summary>
+        /// <param name="ID">The ID of the course to return.</param>
+        public static async Task<Course> CourseByID(int ID)
+        {
+            // Initializes the return value as an empty course.  
+            Course course_find = new();
+
+            // Initiates error handling.
+            try
+            {
+                // Makes sure the database is open and the requisite tables exist.
+                await Open();
+
+                // Populates the course object with the row data containing the correct ID.
+                course_find = await conn.Table<Course>().FirstAsync(x => x.ID == ID);
+            }
+
+            // If something went wrong then...
+            catch (Exception ex)
+            {
+                // Describes the issue in the debug console.  
+                System.Diagnostics.Debug.WriteLine(
+                    $"Failed to locate the requested course: {ex.Message}"
+                );
+            }
+
+            // Returns either the located course record or an empty record.
+            return course_find;
+        }
+
+
+        /// <summary>
+        /// Returns all notes for the selected course sorted by the start date and title in a 
+        /// list.
+        /// </summary>
+        /// <param name="int_course_id">(int) The ID of the course all the notes should belong to.
+        /// </param>
+        /// <returns>Returns an IEnumerable of notes objects.</returns>
+        public static async Task<IEnumerable<Note>> NotesInCourse(int int_course_id)
+        {
+            // Stores all the notes in the table.
+            List<Note> lst_notes;
+
+            // Makes sure the database is open and the requisite tables exist.
+            await Open();
+
+            // Stores notes from the selected note sorted by the start date and title in a list.
+            lst_notes = await conn.Table<Note>().Where(x => x.CourseID == int_course_id)
+                                                .OrderBy(x => x.DateModified)
+                                                .ThenBy(x => x.Title)
+                                                .ToListAsync();
+
+            // Returns the list of notes to the caller.
+            return lst_notes;
+        }
+
+
+        /// <summary>Returns the total number of notes already assigned to the input course.  This 
+        /// is helpful if the user clicks the [Share], [Edit] or [Delete] buttons and there aren't 
+        /// any notes for them to select.  This information prevents the program from still telling 
+        /// them to select something.
+        /// </summary>
+        /// <param name="int_course_id">Notes associated with this course ID are counted.</param>
+        public static async Task<int> NotesInCourseCount(int int_course_id)
+        {
+            // Makes sure the database is open and the requisite tables exist.
+            await Open();
+
+            // Calculates and stores the number of note rows in the table.  
+            int int_notes = await conn.ExecuteScalarAsync<int>(
+                "Select count(*) " +
+                "from notes " +
+                "where CourseID = ?;",
+                int_course_id
+            );
+
+            // Returns the number of notes in the current course to the caller.
+            return int_notes;
+        }
+
+
+        /// <summary>
+        /// Deletes the note with the requested ID.  
+        /// </summary>
+        /// <param name="ID">The ID of the note to delete from the "notes" table.</param>
+        public static async Task NoteDelete(int ID)
+        {
+            // Initiates error handling.
+            try
+            {
+                // Makes sure the database is open and the requisite tables exist.
+                await Open();
+
+                // Deletes the requested note
+                await conn.DeleteAsync<Note>(ID);
+            }
+
+            // If something went wrong then...
+            catch (Exception ex)
+            {
+                // Describes the issue in the debug console.  
+                System.Diagnostics.Debug.WriteLine(
+                    $"Failed to delete the requested note: {ex.Message}"
+                );
+            }
+        }
+
+
+        /// <summary>
+        /// Saves the note object in the "notes" table and returns a string with any issues 
+        /// encountered.
+        /// </summary>
+        /// <param name="note">The note object to save in the "notes" table.</param>
+        /// <returns>An empty string if successfull, otherwise the reason for the failure.</returns>
+        public static async Task<string> NoteSaveIssue(Note note)
+        {
+            // Stores error messages that are displayed and logged.  
+            string str_issue = "";
+
+            // Initiates error handling.
+            try
+            {
+            	// Makes sure the database is open and the requisite tables exist.
+                await Open();
+
+                // If this is a new record then...
+                if (note.ID == 0)
+                {
+                    // Adds the record to the table.
+                    await conn.InsertAsync(note);
+                }
+
+                // If this is an old record then...
+                else
+                {
+                    // Modifies the record in the table.
+                    await conn.UpdateAsync(note);
+                }
+            }
+
+            // If something went wrong then...
+            catch (Exception ex)
+            {
+                // Generates the error message that is both logged and returned to the caller.
+                str_issue = $"Failed to save the requested note: {ex.Message}";
+
+                // Describes the issue in the debug console.  
+                System.Diagnostics.Debug.WriteLine(str_issue);
+            }
+
+            // Let's the caller know whether or not the note was saved.
             return str_issue;
         }
     }
