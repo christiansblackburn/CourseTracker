@@ -33,8 +33,8 @@ public partial class TermEdit : ContentPage
 
         	// Updates the onscreen controls with the values for the term being edited.
             ent_title.Text = trm_page.Title.ToString();
-            dp_start.Date = trm_page.StartDate;
-            dp_end.Date = trm_page.EndDate;
+            dpr_start.Date = trm_page.StartDate;
+            dpr_end.Date = trm_page.EndDate;
         }
 
         // If the user is creating a new record then...
@@ -56,7 +56,7 @@ public partial class TermEdit : ContentPage
             dt_start = dt_start.AddDays(1);
 
             // Sets the starting date for creating a new term to this unobstructed date.
-            dp_start.Date = dt_start.Date;
+            dpr_start.Date = dt_start.Date;
 
             // Sets the ending date roughly 6 months after the starting date.  
             dt_end = dt_start.AddDays(180);
@@ -68,7 +68,7 @@ public partial class TermEdit : ContentPage
             dt_end = new DateTime(dt_end.Year, dt_end.Month, int_last_day);
 
             // Sets the ending date for creating a new term to this unobstructed date.
-            dp_end.Date = dt_end.Date;
+            dpr_end.Date = dt_end.Date;
         }
         
         // Places focus on the top and left-most control.
@@ -87,8 +87,8 @@ public partial class TermEdit : ContentPage
         {
             // Creates a new term object using the data the user entered.  
             trm_page = new(
-                StartDate: dp_start.Date,
-                EndDate: dp_end.Date,
+                StartDate: dpr_start.Date,
+                EndDate: dpr_end.Date,
                 Title: ent_title.Text
             );
         }
@@ -97,8 +97,8 @@ public partial class TermEdit : ContentPage
         else
         {
             // Stores the updated term object's properties from the controls.  
-            trm_page.StartDate = dp_start.Date;
-            trm_page.EndDate = dp_end.Date;
+            trm_page.StartDate = dpr_start.Date;
+            trm_page.EndDate = dpr_end.Date;
             trm_page.Title = ent_title.Text;
         }
 
@@ -131,7 +131,7 @@ public partial class TermEdit : ContentPage
             );
 
             // Places focus on the start DateTimePicker so the user can easily correct the date range.
-            dp_start.Focus();
+            dpr_start.Focus();
 
             // Avoids saving the invalid term.
             return;
@@ -149,7 +149,7 @@ public partial class TermEdit : ContentPage
             );
 
             // Places focus on the start DateTimePicker so the user can easily correct the date range.
-            dp_start.Focus();
+            dpr_start.Focus();
 
             // Avoids saving the invalid term.
             return;
