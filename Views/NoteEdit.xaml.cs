@@ -25,7 +25,7 @@ public partial class NoteEdit : ContentPage
 	/// <summary>This sets the default values for controls or loads in the current values if the 
 	/// user is editing a pre-existing note.
 	/// </summary>
-    protected async override void OnAppearing()
+    protected override void OnAppearing()
     {
         // Runs everything that would normally occur in OnAppearing
         base.OnAppearing();
