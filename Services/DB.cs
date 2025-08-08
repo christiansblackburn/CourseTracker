@@ -717,7 +717,7 @@ namespace TermPlanner.Services
         /// Returns all courses from the selected term sorted by the start date and title in a 
         /// list.
         /// </summary>
-        /// <param name="TermID">(int) The ID of the term all the desired courses should belong to.
+        /// <param name="int_term_id">(int) The ID of the term all the desired courses should belong to.
         /// </param>
         /// <returns>Returns an IEnumerable of courses objects.</returns>
         public static async Task<IEnumerable<Course>> CoursesInTerm(int int_term_id)
