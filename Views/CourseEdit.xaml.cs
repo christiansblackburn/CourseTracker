@@ -152,98 +152,6 @@ public partial class CourseEdit : ContentPage
     }
 
 
-    /// <summary>This displays an error message if the input field hasn't been populated by the 
-    /// user.  It also sets focus on that control.
-    /// </summary>
-    /// <param name="obj_control">The control to set focus on when empty.</param>
-    /// <param name="str_value">The text value the user entered or selected.</param>
-    /// <param name="str_field_name">A user-friendly name for the field.</param>
-    /// <returns>Returns true if a field hasn't been populated with a value.</returns>
-        private async Task<bool> FieldEmpty(object obj_control, string? str_value, 
-                                        string str_field_name)
-    {
-
-        // If the user failed to enter a value then...
-        if (String.IsNullOrEmpty(str_value))
-        {
-            // Let's the user know they need to correct their input.  
-            await DisplayAlert(
-                title: $"{App.TitleCase(str_field_name)} Unspecified",
-                message: $"The course's {str_field_name} is empty.  Would you please specify a " +
-                        $"{str_field_name} and try again?",
-                cancel: "OK"
-            );
-
-        // If the input control is an Entry (TextBox) then...
-            if (obj_control is Entry ent_input)
-        {
-			// Places focus on the field so the user can easily enter a value.
-			ent_input.Focus();
-
-        }
-
-        // If the input control is a Picker (DropDownListBox) then...
-            else if (obj_control is Picker pkr_input)
-        {
-
-			// Places focus on the field so the user can easily enter a value.
-			pkr_input.Focus();
-        }
-
-        // If the input control is unsupported then...
-        else
-        {
-            // Describes the issue so the developer can fix it.  
-            throw new Exception("Unsupported input control type:\n" +
-                $"obj_control: {obj_control}\n" +
-                $"str_value: {str_value}\n" +
-                $"{str_field_name}");
-        }
-
-            // Let's the caller know the field is empty.
-            return true;
-        }
-
-        // Let's the caller know the field was populated.
-        return false;
-    }
-
-
-    /// <summary>
-    /// This displays an error message and sets focus on the starting DatePicker control if the 
-    /// incoming start date is after the end date.
-    /// </summary>
-    /// <param name="dpr_start">The starting date picker control.</param>
-    /// <param name="dpr_end">The ending date picker control.</param>
-    /// <param name="str_desc">A user friendly name for the timeframe being evaluated.</param>
-    /// <returns>Returns true if the start date is after the end date.</returns>
-    private async Task<bool> StartAfterEnd(DatePicker dpr_start, DatePicker dpr_end, 
-                                           string str_desc)
-    {
-        // If the Term starts after it ends then...
-        if (dpr_start.Date > dpr_end.Date)
-        {
-            // Let's the user know they need to correct their input.
-            await DisplayAlert(
-                title: $"{App.TitleCase(str_desc)} Timeframe Invalid",
-                message: $"The {str_desc}'s start date is after its end date.  " + 
-                        "Would you please confirm the start and end dates and try again?",
-                cancel: "OK"
-            );
-
-            // Places focus on the starting DateTimePicker so the user can easily correct the date 
-            // range.
-            dpr_start.Focus();
-
-            // Let's the caller know the timeframe is invalid.
-            return true;
-        }
-
-        // Let's the caller know the timeframe is valid.
-        return false;
-    }
-
-
     /// <summary>
     /// This displays an error message if the assessment's start date is before the course's start 
     /// date or the end date is after the course's end date.  There is no need to ensure the start 
@@ -359,13 +267,13 @@ public partial class CourseEdit : ContentPage
 
         // If any of these fields haven't been populated, the user sees a warning message, focus is
         // placed on the offending field, and then...
-        if (await FieldEmpty(ent_title, ent_title.Text, "title")
-            || await FieldEmpty(pkr_status, pkr_status.SelectedItem?.ToString(), "status")
-            || await FieldEmpty(ent_teacher, ent_teacher.Text, "teacher")
-            || await FieldEmpty(ent_phone, ent_phone.Text, "phone")
-            || await FieldEmpty(ent_email, ent_email.Text, "email")
-            || await FieldEmpty(ent_oa_title, ent_oa_title.Text, "objective assessment title")
-            || await FieldEmpty(ent_pa_title, ent_pa_title.Text, "performance assessment title")
+        if (await App.FieldEmpty(ent_title, ent_title.Text, "title", "course", this)
+            || await App.FieldEmpty(pkr_status, pkr_status.SelectedItem?.ToString(), "status", "course", this)
+            || await App.FieldEmpty(ent_teacher, ent_teacher.Text, "teacher", "course", this)
+            || await App.FieldEmpty(ent_phone, ent_phone.Text, "phone", "course", this)
+            || await App.FieldEmpty(ent_email, ent_email.Text, "email", "course", this)
+            || await App.FieldEmpty(ent_oa_title, ent_oa_title.Text, "objective assessment title", "course", this)
+            || await App.FieldEmpty(ent_pa_title, ent_pa_title.Text, "performance assessment title", "course", this)
         )
         {
             // Avoids saving an incomplete course record.  Let's the caller know the save process
@@ -390,9 +298,9 @@ public partial class CourseEdit : ContentPage
 
         // If input timeframe starts after it ends, the user sees a warning message, focus is 
         // placed on the starting date picker control, and then...
-        if (await StartAfterEnd(dpr_start, dpr_end, "course")
-            || await StartAfterEnd(dpr_oa_start, dpr_oa_end, "objective assessment")
-            || await StartAfterEnd(dpr_pa_start, dpr_pa_end, "performance assessment")
+        if (await App.StartAfterEnd(dpr_start, dpr_end, "course", this)
+            || await App.StartAfterEnd(dpr_oa_start, dpr_oa_end, "objective assessment", this)
+            || await App.StartAfterEnd(dpr_pa_start, dpr_pa_end, "performance assessment", this)
             )
         {
             // Avoids saving an incomplete course record.  Let's the caller know the save process
@@ -455,18 +363,11 @@ public partial class CourseEdit : ContentPage
 
     private async void btn_cancel_clicked(object sender, EventArgs e)
     {
-        // Asks the user if they want to discard their changes storing the answer as a boolean
-        // (true = Yes).  
-        bool discard = await DisplayAlert(
-            title: "Discard course changes?", 
-            message: "Are you sure you want to discard any changes you made to the course?",
-            accept: "Yes",
-            cancel: "No"
-        );
-
-        // If the user wants to discard their changes then...
-        if (discard)
+        // Asks the user if they want to discard their changes in a Yes/ No dialog.  If they do
+        // then...
+        if (await App.DiscardChanges("course", this))
         {
+            
             // Goes back to the Terms List page (main page), discarding any changes.
             await Navigation.PopAsync();
         }
