@@ -597,6 +597,8 @@ namespace TermPlanner.Services
                 // Makes sure the database is open and the requisite tables exist.
                 await Open();
 
+                // TODO delete all the courses and course notes associated with the term.
+
                 // Deletes the requested term
                 await conn.DeleteAsync<Term>(ID);
             }
@@ -748,6 +750,8 @@ namespace TermPlanner.Services
             {
                 // Makes sure the database is open and the requisite tables exist.
                 await Open();
+
+                // TODO delete all the notes associated with the course.
 
                 // Deletes the requested course
                 await conn.DeleteAsync<Course>(ID);
@@ -938,6 +942,9 @@ namespace TermPlanner.Services
             {
             	// Makes sure the database is open and the requisite tables exist.
                 await Open();
+
+                // Revises the date modified to the current date and time.
+                note.DateModified = DateTime.Now;
 
                 // If this is a new record then...
                 if (note.ID == 0)
