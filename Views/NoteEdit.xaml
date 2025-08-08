@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TermPlanner.Views.NoteEdit"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             Title="Add-Edit Note">
+    
+    <NavigationPage.HasBackButton>False</NavigationPage.HasBackButton>
+    <NavigationPage.TitleView>
+        <Label x:Name="lbl_page_title" Text="Add/Edit Note" FontSize="Large" HorizontalTextAlignment="Center"/>
+    </NavigationPage.TitleView>
+
+    <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="0.25*,*,50">
+        <Label x:Name="lbl_title" Text="Title:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="0"/>
+        <Entry x:Name="ent_title" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="3"/>
+
+        <Label x:Name="lbl_message" Text="Message:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="1"/>
+
+        <Editor x:Name="edt_message" FontSize="Medium" MaxLength="8192" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="3"
+              
+                HorizontalTextAlignment="Start" VerticalTextAlignment="Start" 
+                VerticalOptions="Fill" HorizontalOptions="Fill" 
+                IsSpellCheckEnabled="True"
+        />
+        <!-- HeightRequest="250"-->
+
+        <Button x:Name="btn_share" Text="Share" BackgroundColor="#615FFF" Grid.Column="0" Grid.Row="3" Clicked="btn_share_clicked" />
+        <!-- Empty column/button space -->
+        <Button x:Name="btn_save" Text="Save" BackgroundColor="ForestGreen" Grid.Column="2" Grid.Row="3" Clicked="btn_save_clicked" />
+        <Button x:Name="btn_cancel" Text="Cancel" BackgroundColor="Red" Grid.Column="3" Grid.Row="3" Clicked="btn_cancel_clicked" />
+    </Grid>
+</ContentPage>
