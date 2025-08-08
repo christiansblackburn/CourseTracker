@@ -122,7 +122,7 @@ public partial class NoteList : ContentPage
     }
 
 
-    private async void cv_notes_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void cv_notes_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         // Stores the selected note in a page-wide variable.
         SelectedNote = (Note)cv_notes.SelectedItem;
