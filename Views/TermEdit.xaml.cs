@@ -11,7 +11,8 @@ public partial class TermEdit : ContentPage
 
 	public TermEdit(Term? _term)
 	{
-		InitializeComponent();
+        // Draws the ContentPage's controls. 
+        InitializeComponent();
 
 		// Records the input term in a document-wide variable so other blocks can view it.  
         trm_page = _term;
@@ -81,6 +82,21 @@ public partial class TermEdit : ContentPage
         // Stores any error message returned by the save process.
         string str_error = "";
 
+        // If the title field is empty then...
+        if (await App.FieldEmpty(ent_title, ent_title.Text, "title", "term", this))
+        {
+            // Avoids saving the invalid term.
+            return;
+        }
+
+        // If input timeframe starts after it ends, the user sees a warning message, focus is 
+        // placed on the starting date picker control, and then...
+        if (await App.StartAfterEnd(dpr_start, dpr_end, "course", this))
+        {
+            // Avoids saving an incomplete term record. 
+            return;
+        }
+
         // If the user is adding a new term (the term will be null if the user has never saved 
         // before otherwise it'll have an ID of zero) then...
         if (trm_page == null || trm_page.ID == 0)
@@ -100,41 +116,6 @@ public partial class TermEdit : ContentPage
             trm_page.StartDate = dpr_start.Date;
             trm_page.EndDate = dpr_end.Date;
             trm_page.Title = ent_title.Text;
-        }
-
-        // If the user failed to enter a title then...
-        if (String.IsNullOrEmpty(trm_page.Title.ToString()))
-        {
-            // Let's the user know they need to correct their input.
-            await DisplayAlert(
-                title: "Invalid Title",
-                message: "The term's title is empty.  Would you please specify a title and try again?",
-                cancel: "OK"
-            );
-
-            // Places focus on the title field so the user can easily enter a title.
-            ent_title.Focus();
-
-            // Avoids saving the invalid term.
-            return;
-        }
-
-        // If the Term starts after it ends then...
-        if (trm_page.StartDate > trm_page.EndDate)
-        {
-            // Let's the user know they need to correct their input.
-            await DisplayAlert(
-                title: "Invalid Timeframe",
-                message: "The term's start date is after the term's end date.  Would you please " +
-                         "confirm the start and end dates and try again?",
-                cancel: "OK"
-            );
-
-            // Places focus on the start DateTimePicker so the user can easily correct the date range.
-            dpr_start.Focus();
-
-            // Avoids saving the invalid term.
-            return;
         }
 
         // If the Term is 1 day long then...
@@ -182,18 +163,11 @@ public partial class TermEdit : ContentPage
 
     private async void btn_cancel_clicked(object sender, EventArgs e)
     {
-        // Asks the user if they want to discard their changes storing the answer as a boolean
-        // (true = Yes).  
-        bool discard = await DisplayAlert(
-            title: "Discard term changes?", 
-            message: "Are you sure you want to discard any changes you made to the term?",
-            accept: "Yes",
-            cancel: "No"
-        );
-
-        // If the user wants to discard their changes then...
-        if (discard)
+        // Asks the user if they want to discard their changes in a Yes/ No dialog.  If they do
+        // then...
+        if (await App.DiscardChanges("term", this))
         {
+            
             // Goes back to the Terms List page (main page), discarding any changes.
             await Navigation.PopAsync();
         }
