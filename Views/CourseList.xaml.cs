@@ -15,6 +15,7 @@ public partial class CourseList : ContentPage
 
     public CourseList(Term term)
     {
+        // Draws the ContentPage's controls. 
         InitializeComponent();
 
         // Records the term to display.
@@ -33,6 +34,7 @@ public partial class CourseList : ContentPage
 		// Sets the page's subtitle to the date range of the term.  
         lbl_term_timeframe.Text = $"{trm_page.StartDate:d}-{trm_page.EndDate:d}";
 
+        // Redraws the CollectionView and clears the selected course.
         await RefreshCourses();
     }
 
@@ -44,6 +46,11 @@ public partial class CourseList : ContentPage
         
 		// Repopulates it with the current course list.          
         cv_courses.ItemsSource = await DB.CoursesInTerm(trm_page.ID);
+
+        // Clears the course selection, otherwise clicking an action without having selected a 
+        // course will use whichever course was interacted with the last time this page was 
+        // visible.
+        SelectedCourse = null;
         
     }
 	
@@ -96,6 +103,7 @@ public partial class CourseList : ContentPage
             str_item_type: "course",
             int_count: await DB.CoursesInTermCount(trm_page.ID),
             str_selected_title: SelectedCourse?.Title.ToString(),
+            bol_confirm: false,
             cp_input: this
             ))
         {
@@ -119,6 +127,7 @@ public partial class CourseList : ContentPage
             str_item_type: "course",
             int_count: await DB.CoursesInTermCount(trm_page.ID),
             str_selected_title: SelectedCourse?.Title.ToString(),
+            bol_confirm: true,
             cp_input: this
             ))
         {
@@ -140,6 +149,7 @@ public partial class CourseList : ContentPage
 
     private async void cv_courses_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        // Stores the selected course in a page-wide variable.
         SelectedCourse = (Course)cv_courses.SelectedItem;
     }
 
