@@ -352,9 +352,57 @@ public partial class CourseEdit : ContentPage
 
         // If save process was successful then...
         else
-        { 
+        {      
         	// TODO queue notifications for the revised assessement.  
+        	/*  
         	
+            // Schedules a notification for the course's start date.  
+            App.SendNotification(
+                title: "Course Starting",
+                message: $"Your {crs_page.Title} course starts today ({crs_page.StartDate:d}).",
+                notifyTime: crs_page.StartDate
+            );
+
+            // Schedules a notification for the course's end date.  
+            App.SendNotification(
+                title: "Course Ending",
+                message: $"Your {crs_page.Title} course is due today ({crs_page.StartDate:d}).",
+                notifyTime: crs_page.EndDate
+            );
+
+            // Schedules a notification for the objective assessment's start date.  
+            App.SendNotification(
+                title: "Objective Assessment Starting",
+                message:    $"Your {crs_page.Title} objective assessment \"{crs_page.OATitle}\" " +
+                            $"starts today ({crs_page.OAStartDate:d}).",
+                notifyTime: crs_page.OAStartDate
+            );
+
+            // Schedules a notification for the objective assessment's start date.  
+            App.SendNotification(
+                title: "Objective Assessment Due",
+                message: $"Your {crs_page.Title} objective assessment \"{crs_page.OATitle}\" " +
+                            $"is due today ({crs_page.OAEndDate:d}).",
+                notifyTime: crs_page.OAEndDate
+            );
+
+            // Schedules a notification for the performance assessment's start date.  
+            App.SendNotification(
+                title: "Performance Assessment Starting",
+                message:    $"Your {crs_page.Title} performance assessment \"{crs_page.PATitle}\" " +
+                            $"starts today ({crs_page.PAStartDate:d}).",
+                notifyTime: crs_page.PAStartDate
+            );
+
+            // Schedules a notification for the performance assessment's start date.  
+            App.SendNotification(
+                title: "Performance Assessment Due",
+                message: $"Your {crs_page.Title} performance assessment \"{crs_page.PATitle}\" " +
+                            $"is due today ({crs_page.PAEndDate:d}).",
+                notifyTime: crs_page.PAEndDate
+            );
+            */
+
             // Let's the caller know the save operation completed successfully.
             return true;
         }
