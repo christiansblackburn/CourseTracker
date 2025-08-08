@@ -8,6 +8,7 @@ public partial class TermList : ContentPage
 
     public TermList()
     {
+        // Draws the ContentPage's controls.  
         InitializeComponent();
     }
 
@@ -17,6 +18,7 @@ public partial class TermList : ContentPage
         // Runs everything that would normally occur in OnAppearing
         base.OnAppearing();
 
+        // Redraws the CollectionView and clears the selected term.
         await RefreshTerms();
 
     }
@@ -24,36 +26,45 @@ public partial class TermList : ContentPage
 
     private async Task RefreshTerms()
     {
+        // Empties the collection view.
         cv_terms.ClearLogicalChildren();
+
+        // Reloads the collection view with data.  
         cv_terms.ItemsSource = await DB.TermFullList();
-        
+
+        // Clears the term selection; otherwise, clicking an action without having selected a term 
+        // will use whichever course was interacted with the last time this page was visible.
+        SelectedTerm = null;
     }
 
 
     private async void btn_courses_Clicked(object sender, EventArgs e)
     {
-        // if no term is currently selected then...
-        if (SelectedTerm == null)
+        /*
+         * Makes sure an operation is possible by making sure there are elements to operate on and 
+         * that an element is selected.  If either of those scenarios aren't true an error message
+         * is displayed.  If the operation is possible, then the user sees a Yes/No dialog.  If the 
+         * user answers [Yes] then...
+         */
+        if (await App.OperationPossible(
+            str_operation: "view the courses of",
+            str_item_type: "term",
+            int_count: await DB.TermCount(),
+            str_selected_title: SelectedTerm?.Title.ToString(),
+            bol_confirm: false,
+            cp_input: this
+            ))
         {
 
-            // Let the user know why they can't proceed in a MessageBox.
-            await DisplayAlert(
-                 title: "No term selected",
-                 message: "Please select a term before trying to view its courses.",
-                 cancel: "OK"
-             );
-
-            // Avoids further processing.
-            return;
+            // Navigates to the Course List page for the selected term.
+            await Navigation.PushAsync(new CourseList(SelectedTerm));
         }
-
-        // Navigates to the Course List page for the selected term.
-        await Navigation.PushAsync(new CourseList(SelectedTerm));
     }
 
 
     private async void btn_add_Clicked(object sender, EventArgs e)
     {
+    	// Moves the user over to the TermEdit ContentPage to make a new term.  
         await Navigation.PushAsync(new TermEdit(null));
     }
 
@@ -71,6 +82,7 @@ public partial class TermList : ContentPage
             str_item_type: "term",
             int_count: await DB.TermCount(),
             str_selected_title: SelectedTerm?.Title.ToString(),
+            bol_confirm: false,
             cp_input: this
             ))
         {
@@ -94,6 +106,7 @@ public partial class TermList : ContentPage
             str_item_type: "term",
             int_count: await DB.TermCount(), 
             str_selected_title: SelectedTerm?.Title.ToString(),
+            bol_confirm: true,
             cp_input: this
             ))
         { 
@@ -113,8 +126,9 @@ public partial class TermList : ContentPage
     }
 
 
-    private async void cv_terms_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void cv_terms_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        // Stores the selected Term in a page-wide variable.
         SelectedTerm = (Term)cv_terms.SelectedItem;
     }
 }
