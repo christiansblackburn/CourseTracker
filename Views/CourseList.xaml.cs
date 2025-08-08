@@ -147,7 +147,7 @@ public partial class CourseList : ContentPage
     }
 
 
-    private async void cv_courses_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void cv_courses_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         // Stores the selected course in a page-wide variable.
         SelectedCourse = (Course)cv_courses.SelectedItem;
