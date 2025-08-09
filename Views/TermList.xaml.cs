@@ -24,7 +24,7 @@ public partial class TermList : ContentPage
         // Runs everything that would normally occur in OnAppearing
         base.OnAppearing();
 
-# If the program is running on Android then...
+// If the program is running on Android then...
 #if ANDROID
 
 		// If the application doesn't already have notification permissions, this prompts to 
