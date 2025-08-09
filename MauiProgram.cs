@@ -19,6 +19,19 @@ namespace TermPlanner
     		builder.Logging.AddDebug();
 #endif
 
+#if ANDROID
+            builder.Services.AddSingleton<INotificationManagerService, TermPlanner.Platforms.Android.NotificationManagerService>();
+
+#endif
+
+
+            /*
+             * #elif IOS
+                        builder.Services.AddSingleton<INotificationManagerService, TermPlanner.Platforms.iOS.NotificationManagerService>();
+            #elif MACCATALYST
+                        builder.Services.AddSingleton<INotificationManagerService, TermPlanner.Platforms.MacCatalyst.NotificationManagerService>();
+            */
+
             return builder.Build();
         }
     }
