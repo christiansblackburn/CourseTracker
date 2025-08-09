@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using Plugin.LocalNotification;
 
 namespace TermPlanner
 {
@@ -9,6 +10,7 @@ namespace TermPlanner
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseLocalNotification()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -19,18 +21,6 @@ namespace TermPlanner
     		builder.Logging.AddDebug();
 #endif
 
-#if ANDROID
-            builder.Services.AddSingleton<INotificationManagerService, TermPlanner.Platforms.Android.NotificationManagerService>();
-
-#endif
-
-
-            /*
-             * #elif IOS
-                        builder.Services.AddSingleton<INotificationManagerService, TermPlanner.Platforms.iOS.NotificationManagerService>();
-            #elif MACCATALYST
-                        builder.Services.AddSingleton<INotificationManagerService, TermPlanner.Platforms.MacCatalyst.NotificationManagerService>();
-            */
 
             return builder.Build();
         }
