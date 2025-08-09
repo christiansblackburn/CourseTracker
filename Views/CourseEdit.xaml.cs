@@ -1,3 +1,11 @@
+// If the system is running on Android then...
+#if ANDROID
+
+// Gives the page access to Microsoft's Android Notification code.
+using TermPlanner.Platforms.Android;
+
+#endif
+
 using TermPlanner.Models;
 using TermPlanner.Services;
 
@@ -13,6 +21,15 @@ public partial class CourseEdit : ContentPage
 
 #pragma warning restore IDE0044
 
+// If the system is running on Android then...
+#if ANDROID
+
+    // Add a static property to hold the notification manager instance.
+    static NotificationManagerService? Notify;
+    
+#endif
+
+
     // Stores the course the page is interacting with.
     private Term? trm_course;
 
@@ -25,11 +42,20 @@ public partial class CourseEdit : ContentPage
         // Records the input course in a document-wide variable so other blocks can view it.  
         crs_page = course;
 
+// If the code is running on Android then...
+#if ANDROID
+
+		// Instantiates the notification class.
+        Notify = new();
+#endif
+
+
     }
 
-	/// <summary>This sets the default values for controls or loads in the current values if the 
-	/// user is editing a pre-existing course.
-	/// </summary>
+
+    /// <summary>This sets the default values for controls or loads in the current values if the 
+    /// user is editing a pre-existing course.
+    /// </summary>
     protected async override void OnAppearing()
     {
         // Runs everything that would normally occur in OnAppearing
@@ -354,52 +380,54 @@ public partial class CourseEdit : ContentPage
         else
         {      
         	// TODO queue notifications for the revised assessement.  
-        	/*  
         	
             // Schedules a notification for the course's start date.  
-            App.SendNotification(
-                title: "Course Starting",
-                message: $"Your {crs_page.Title} course starts today ({crs_page.StartDate:d}).",
-                notifyTime: crs_page.StartDate
+            PostNotification(
+                str_title: "Course Starting",
+                str_message: $"Your {crs_page.Title} course starts today ({crs_page.StartDate:d}).",
+                dt_input: crs_page.StartDate
             );
 
             // Schedules a notification for the course's end date.  
-            App.SendNotification(
-                title: "Course Ending",
-                message: $"Your {crs_page.Title} course is due today ({crs_page.StartDate:d}).",
-                notifyTime: crs_page.EndDate
+            PostNotification(
+                str_title: "Course Ending",
+                str_message: $"Your {crs_page.Title} course is due today ({crs_page.EndDate:d}).",
+                dt_input: crs_page.EndDate
             );
 
+            // TODO queue notifications for assessments for C5.  
+            /* 
+
             // Schedules a notification for the objective assessment's start date.  
-            App.SendNotification(
-                title: "Objective Assessment Starting",
-                message:    $"Your {crs_page.Title} objective assessment \"{crs_page.OATitle}\" " +
+            PostNotification(
+                str_title: "Objective Assessment Starting",
+                str_message:    $"Your {crs_page.Title} objective assessment \"{crs_page.OATitle}\" " +
                             $"starts today ({crs_page.OAStartDate:d}).",
-                notifyTime: crs_page.OAStartDate
+                dt_input: crs_page.OAStartDate
             );
 
             // Schedules a notification for the objective assessment's start date.  
-            App.SendNotification(
-                title: "Objective Assessment Due",
-                message: $"Your {crs_page.Title} objective assessment \"{crs_page.OATitle}\" " +
+            PostNotification(
+                str_title: "Objective Assessment Due",
+                str_message: $"Your {crs_page.Title} objective assessment \"{crs_page.OATitle}\" " +
                             $"is due today ({crs_page.OAEndDate:d}).",
-                notifyTime: crs_page.OAEndDate
+                dt_input: crs_page.OAEndDate
             );
 
             // Schedules a notification for the performance assessment's start date.  
-            App.SendNotification(
-                title: "Performance Assessment Starting",
-                message:    $"Your {crs_page.Title} performance assessment \"{crs_page.PATitle}\" " +
+            PostNotification(
+                str_title: "Performance Assessment Starting",
+                str_message:    $"Your {crs_page.Title} performance assessment \"{crs_page.PATitle}\" " +
                             $"starts today ({crs_page.PAStartDate:d}).",
-                notifyTime: crs_page.PAStartDate
+                dt_input: crs_page.PAStartDate
             );
 
             // Schedules a notification for the performance assessment's start date.  
-            App.SendNotification(
-                title: "Performance Assessment Due",
-                message: $"Your {crs_page.Title} performance assessment \"{crs_page.PATitle}\" " +
+            PostNotification(
+                str_title: "Performance Assessment Due",
+                str_message: $"Your {crs_page.Title} performance assessment \"{crs_page.PATitle}\" " +
                             $"is due today ({crs_page.PAEndDate:d}).",
-                notifyTime: crs_page.PAEndDate
+                dt_input: crs_page.PAEndDate
             );
             */
 
@@ -419,5 +447,46 @@ public partial class CourseEdit : ContentPage
             // Goes back to the Terms List page (main page), discarding any changes.
             await Navigation.PopAsync();
         }
+    }
+    
+
+    /// <summary>
+    /// Queues a notification on an Android device.  No other platforms are supported at this time.
+    /// </summary>
+    /// <param name="str_title">The notification's title.</param>
+    /// <param name="str_message">The notification's message body.</param>
+    /// <param name="dt_input">Determines when to display the notification.  Null or today are 
+    /// displayed immediately, dates in the past are never displayed, and future dates display on 
+    /// that date.</param>
+    private static void PostNotification(string str_title, string str_message, DateTime? dt_input)
+    {
+
+// If this code is running on Android then...    	
+#if ANDROID
+
+        // If the input date is null then...
+        if (dt_input != null)
+        {
+            // If the event is in the past then...
+            if (DateTime.Today > dt_input)
+            {
+                // If the date is in the past then don't post a notification, because it's 
+                // irrelevant.
+                return;
+            }
+
+            // If the event starts today then...
+            else if (DateTime.Today == dt_input)
+            {
+                // Removes the notification time parameter so the notification will appear
+                // immediately.
+                dt_input = null;
+            }
+        }
+
+        // Queues a notification.
+        Notify?.SendNotification(str_title, str_message, dt_input);
+
+#endif
     }
 }
