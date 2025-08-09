@@ -3,8 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TermPlanner.Views.NoteList"
              xmlns:models="clr-namespace:TermPlanner.Models">
-    
+
     <NavigationPage.HasBackButton>False</NavigationPage.HasBackButton>
+
     <NavigationPage.TitleView>
         <Label x:Name="lbl_page_title" Text="Course Name Notes" FontSize="Large" HorizontalTextAlignment="Center"/>
     </NavigationPage.TitleView>
