@@ -395,9 +395,6 @@ public partial class CourseEdit : ContentPage
                 dt_input: crs_page.EndDate
             );
 
-            // TODO queue notifications for assessments for C5.  
-            /* 
-
             // Schedules a notification for the objective assessment's start date.  
             PostNotification(
                 str_title: "Objective Assessment Starting",
@@ -429,7 +426,6 @@ public partial class CourseEdit : ContentPage
                             $"is due today ({crs_page.PAEndDate:d}).",
                 dt_input: crs_page.PAEndDate
             );
-            */
 
             // Let's the caller know the save operation completed successfully.
             return true;
