@@ -3,9 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TermPlanner.Views.NoteEdit"
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
-             Title="Add-Edit Note">
+             Title="Add-Edit Note"
+             HideSoftInputOnTapped="True">
     
     <NavigationPage.HasBackButton>False</NavigationPage.HasBackButton>
+
     <NavigationPage.TitleView>
         <Label x:Name="lbl_page_title" Text="Add/Edit Note" FontSize="Large" HorizontalTextAlignment="Center"/>
     </NavigationPage.TitleView>
