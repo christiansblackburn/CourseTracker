@@ -51,7 +51,7 @@ namespace TermPlanner.Services
                     // await ResetFirstRun();
 
                     // Creates demo data if it's needed.  
-                    await ConsiderDemoData(ExtraData: true, CollisionTest: false);
+                    await ConsiderDemoData(ExtraData: false, CollisionTest: false);
 
                 }
 
