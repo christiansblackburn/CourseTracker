@@ -90,8 +90,8 @@ public class NotificationManagerService : INotificationManagerService
             .SetContentIntent(pendingIntent)
             .SetContentTitle(title)
             .SetContentText(message)
-            .SetLargeIcon(BitmapFactory.DecodeResource(Platform.AppContext.Resources, Resource.Drawable.dotnet_logo))
-            .SetSmallIcon(Resource.Drawable.message_small);
+            .SetLargeIcon(BitmapFactory.DecodeResource(Platform.AppContext.Resources, Resource.Drawable.app_logo))
+            .SetSmallIcon(Resource.Drawable.app_logo_small);
 
         Notification notification = builder.Build();
         compatManager.Notify(messageId++, notification);  
