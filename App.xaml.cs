@@ -3,6 +3,9 @@ namespace TermPlanner
 {
     public partial class App : Application
     {
+        // Makes sure the notification ID is unique for each notification.  
+        public static int int_notification_id = 0;
+
         public App()
         {
             // Loads the project's settings like the app's icon and such.  
