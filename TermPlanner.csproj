@@ -130,5 +130,8 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>
+	<ItemGroup>
+		<TrimmerRootAssembly Include="Plugin.LocalNotification" RootMode="library"/>
+	</ItemGroup>
 
 </Project>
