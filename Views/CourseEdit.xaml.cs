@@ -467,9 +467,35 @@ public partial class CourseEdit : ContentPage
         // Creates a notification request to be sent to the user.
         NotificationRequest notification = new()
         {
+            // Specifies the notification's title and message body.
             Title = str_title,
             Description = str_message,
-            NotificationId = App.int_notification_id
+
+            // This value must be unique or subsequent notifications will not be displayed.
+            NotificationId = App.int_notification_id,
+
+            // This functionality is only supported on Android devices.
+            Android =
+            {
+                // Specifies a small black and white outline notification icon that appears at the 
+                // top of the android interface next to the clock (think Wi-Fi symbol or cellular 
+                // signal bars).
+                IconSmallName =
+                {
+                	// References this file: 
+                	// "\Platforms\Android\Resources\drawable\noto_graduation_cap.svg"
+                    ResourceName = "noto_graduation_cap",
+                },
+
+                // Specifies a large color icon that is displayed in the individual notifications.
+                IconLargeName =
+                {
+                	// References this file: 
+                	// "\Platforms\Android\Resources\drawable\noto_graduation_cap.svg"
+                    ResourceName = "noto_graduation_cap",
+                }
+            }
+
         };
 
         // If the notification is supposed to be displayed on a future date then...
