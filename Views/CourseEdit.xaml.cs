@@ -1,13 +1,6 @@
-// If the system is running on Android then...
-#if ANDROID
-
-// Gives the page access to Microsoft's Android Notification code.
-using TermPlanner.Platforms.Android;
-
-#endif
-
 using TermPlanner.Models;
 using TermPlanner.Services;
+using Plugin.LocalNotification;
 
 namespace TermPlanner.Views;
 
@@ -21,14 +14,6 @@ public partial class CourseEdit : ContentPage
 
 #pragma warning restore IDE0044
 
-// If the system is running on Android then...
-#if ANDROID
-
-    // Add a static property to hold the notification manager instance.
-    static NotificationManagerService? Notify;
-    
-#endif
-
 
     // Stores the course the page is interacting with.
     private Term? trm_course;
@@ -41,14 +26,6 @@ public partial class CourseEdit : ContentPage
 
         // Records the input course in a document-wide variable so other blocks can view it.  
         crs_page = course;
-
-// If the code is running on Android then...
-#if ANDROID
-
-		// Instantiates the notification class.
-        Notify = new();
-#endif
-
 
     }
 
@@ -382,21 +359,21 @@ public partial class CourseEdit : ContentPage
         	// TODO queue notifications for the revised assessement.  
         	
             // Schedules a notification for the course's start date.  
-            PostNotification(
+            await PostNotification(
                 str_title: "Course Starting",
                 str_message: $"Your {crs_page.Title} course starts today ({crs_page.StartDate:d}).",
                 dt_input: crs_page.StartDate
             );
 
             // Schedules a notification for the course's end date.  
-            PostNotification(
+            await PostNotification(
                 str_title: "Course Ending",
                 str_message: $"Your {crs_page.Title} course is due today ({crs_page.EndDate:d}).",
                 dt_input: crs_page.EndDate
             );
 
             // Schedules a notification for the objective assessment's start date.  
-            PostNotification(
+           await PostNotification(
                 str_title: "Objective Assessment Starting",
                 str_message:    $"Your {crs_page.Title} objective assessment \"{crs_page.OATitle}\" " +
                             $"starts today ({crs_page.OAStartDate:d}).",
@@ -404,7 +381,7 @@ public partial class CourseEdit : ContentPage
             );
 
             // Schedules a notification for the objective assessment's start date.  
-            PostNotification(
+            await PostNotification(
                 str_title: "Objective Assessment Due",
                 str_message: $"Your {crs_page.Title} objective assessment \"{crs_page.OATitle}\" " +
                             $"is due today ({crs_page.OAEndDate:d}).",
@@ -412,7 +389,7 @@ public partial class CourseEdit : ContentPage
             );
 
             // Schedules a notification for the performance assessment's start date.  
-            PostNotification(
+            await PostNotification(
                 str_title: "Performance Assessment Starting",
                 str_message:    $"Your {crs_page.Title} performance assessment \"{crs_page.PATitle}\" " +
                             $"starts today ({crs_page.PAStartDate:d}).",
@@ -420,7 +397,7 @@ public partial class CourseEdit : ContentPage
             );
 
             // Schedules a notification for the performance assessment's start date.  
-            PostNotification(
+            await PostNotification(
                 str_title: "Performance Assessment Due",
                 str_message: $"Your {crs_page.Title} performance assessment \"{crs_page.PATitle}\" " +
                             $"is due today ({crs_page.PAEndDate:d}).",
@@ -454,11 +431,14 @@ public partial class CourseEdit : ContentPage
     /// <param name="dt_input">Determines when to display the notification.  Null or today are 
     /// displayed immediately, dates in the past are never displayed, and future dates display on 
     /// that date.</param>
-    private static void PostNotification(string str_title, string str_message, DateTime? dt_input)
+    private static async Task PostNotification(string str_title, string str_message, DateTime? dt_input)
     {
-
-// If this code is running on Android then...    	
-#if ANDROID
+        // If this app doesn't have permission to post notifications then...
+        if (await LocalNotificationCenter.Current.AreNotificationsEnabled() == false)
+        {
+            // Requests permission to post notifications.
+            await LocalNotificationCenter.Current.RequestNotificationPermission();
+        }
 
         // If the input date is null then...
         if (dt_input != null)
@@ -480,9 +460,31 @@ public partial class CourseEdit : ContentPage
             }
         }
 
-        // Queues a notification.
-        Notify?.SendNotification(str_title, str_message, dt_input);
+        // Increments the notification ID so that each notification is unique.  If the ID's aren't 
+        // unique the user won't see subsequent notifications.  
+        App.int_notification_id++;
 
-#endif
+        // Creates a notification request to be sent to the user.
+        NotificationRequest notification = new()
+        {
+            Title = str_title,
+            Description = str_message,
+            NotificationId = App.int_notification_id
+        };
+
+        // If the notification is supposed to be displayed on a future date then...
+        if (dt_input != null)
+        {
+            // Updates the schedule property of the notification.
+            notification.Schedule = new NotificationRequestSchedule
+            {
+                // Sets the notification's delivery time to the future date.
+                NotifyTime = dt_input.Value
+            };
+        }
+
+        // Queues the notification, which may or may not be instantaneous.
+        await LocalNotificationCenter.Current.Show(notification);
+
     }
 }
