@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+
+// Needed to include the Plugin.LocalNotification package's code.  
 using Plugin.LocalNotification;
 
 namespace TermPlanner
@@ -10,7 +12,10 @@ namespace TermPlanner
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+
+                // This makes sure the Plugin.LocalNotification code is compiled into the app.
                 .UseLocalNotification()
+
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
