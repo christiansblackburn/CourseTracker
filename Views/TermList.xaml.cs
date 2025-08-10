@@ -3,11 +3,6 @@ using TermPlanner.Models;
 using TermPlanner.Services;
 
 
-#if ANDROID
-using TermPlanner.Platforms.Android;
-#endif
-
-
 public partial class TermList : ContentPage
 {
     private Term? SelectedTerm { get; set; }
@@ -23,15 +18,6 @@ public partial class TermList : ContentPage
     {
         // Runs everything that would normally occur in OnAppearing
         base.OnAppearing();
-
-// If the program is running on Android then...
-#if ANDROID
-
-		// If the application doesn't already have notification permissions, this prompts to 
-		// acquire them.
-        PermissionStatus status = await Permissions.RequestAsync<NotificationPermission>();
-
-#endif
 
         // Redraws the CollectionView and clears the selected term.
         await RefreshTerms();
