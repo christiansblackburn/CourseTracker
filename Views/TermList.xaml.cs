@@ -31,7 +31,7 @@ public partial class TermList : ContentPage
         cv_terms.ClearLogicalChildren();
 
         // Reloads the collection view with data.  
-        cv_terms.ItemsSource = await DB.TermFullList();
+        cv_terms.ItemsSource = await DB.TermList();
 
         // Clears the term selection; otherwise, clicking an action without having selected a term 
         // will use whichever course was interacted with the last time this page was visible.
@@ -56,9 +56,12 @@ public partial class TermList : ContentPage
             cp_input: this
             ))
         {
-
+// The SelectedTerm's isn't read in unless it's already populated per the if clause above.  So 
+// there's no need for Visual Studio to warn that SelectedTerm might be null here.
+#nullable disable
             // Navigates to the Course List page for the selected term.
             await Navigation.PushAsync(new CourseList(SelectedTerm));
+#nullable enable
         }
     }
 
@@ -110,10 +113,14 @@ public partial class TermList : ContentPage
             bol_confirm: true,
             cp_input: this
             ))
-        { 
+        {
 
+// The SelectedTerm isn't read in unless it's already populated per the if clause above.  
+// So there's no need for Visual Studio to warn that SelectedTerm might be null here.
+#nullable disable
             // Deletes the term from the database.  
             await DB.TermDelete(SelectedTerm.ID);
+#nullable enable
 
             // TODO Figure out how to get the CollectionView to just update this single record.
             // Deletes the term from the visible collection so the user sees immediate results.  
