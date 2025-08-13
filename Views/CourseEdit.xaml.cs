@@ -213,7 +213,12 @@ public partial class CourseEdit : ContentPage
         crs_page.StartDate = dpr_start.Date;
         crs_page.EndDate = dpr_end.Date;
         crs_page.Title = ent_title.Text;
+
+// The picker's value isn't read in unless it's already populated per the if clause above.  So 
+// there's no need for Visual Studio to warn that the picker's value might be null.  
+#nullable disable
         crs_page.Status = pkr_status.SelectedItem.ToString();
+#nullable enable
         crs_page.Teacher = ent_teacher.Text;
         crs_page.Phone = ent_phone.Text;
         crs_page.Email = ent_email.Text;
@@ -226,6 +231,9 @@ public partial class CourseEdit : ContentPage
         crs_page.PAStartDate = dpr_pa_start.Date;
         crs_page.PAEndDate = dpr_pa_end.Date;
 
+        // OnAppearing() already made sure that trm_course is populated.  So there's no need for 
+        // Visual Studio to warn that trm_course value might be null.  
+#nullable disable
         // Displays an error message if the course is scheduled outside of the term's timeframe and
         // then...
         if (await App.ChildTimeframeInvalid("term", trm_course.StartDate, trm_course.EndDate, 
@@ -235,6 +243,7 @@ public partial class CourseEdit : ContentPage
             // didn't complete sucessfully.
             return false;
         }
+#nullable enable
 
         // If either the of the assessment timeframes are enabled and their timeframe is outside
         // of the course's timeframe then...
