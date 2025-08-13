@@ -17,10 +17,8 @@ namespace TermPlanner.Models
         // Stores the term that this class belongs to.  
         public int TermID { get; set; }
 
-        // The StartDate column is unique, because a term can either start or end on that day.
+        // The start and end dates for this course.
         public DateTime StartDate { get; set; }
-
-        // The EndDate column is unique, because a term can either start or end on that day.
         public DateTime EndDate { get; set; }
 
         // Sets the maximum length of the Title column to 100 characters.
@@ -44,32 +42,26 @@ namespace TermPlanner.Models
         [MaxLength(200)]
         public string Email { get; set; }
 
+        // Determines whether or not the Objective Assessment is enabled for this course.
+        public bool OAEnabled { get; set; } = false;
+
         // Sets the maximum length of the Objective Assessment Title column to 100 characters.
         [MaxLength(100)]
         public string OATitle { get; set; }
 
-        // The Objective Assessment StartDate column is unique, because a term can either start or
-        // end on that day.
-        [Unique]
+        // The starting and ending dates for the objective assessment.
         public DateTime OAStartDate { get; set; }
-
-        // The Objective Assessment EndDate column is unique, because a term can either start or
-        // end on that day.
-        [Unique]
         public DateTime OAEndDate { get; set; }
+
+        // Determines whether or not the Performance Assessment is enabled for this course.
+        public bool PAEnabled { get; set; } = false;
 
         // Sets the maximum length of the Performanceive Assessment Title column to 100 characters.
         [MaxLength(100)]
         public string PATitle { get; set; }
 
-        // The Performanceive Assessment StartDate column is unique, because a term can either start or
-        // end on that day.
-        [Unique]
+        // The starting and ending dates for the objective assessment.
         public DateTime PAStartDate { get; set; }
-
-        // The Performanceive Assessment EndDate column is unique, because a term can either start or
-        // end on that day.
-        [Unique]
         public DateTime PAEndDate { get; set; }
 
 
@@ -85,9 +77,11 @@ namespace TermPlanner.Models
             Teacher = "";
             Phone = "";
             Email = "";
+            OAEnabled = false;
             OATitle = "";
             OAStartDate = DateTime.Now;
             OAEndDate = DateTime.Now;
+            PAEnabled = false;
             PATitle = "";
             PAStartDate = DateTime.Now;
             PAEndDate = DateTime.Now;
@@ -111,9 +105,11 @@ namespace TermPlanner.Models
             Teacher = "";
             Phone = "";
             Email = "";
+            OAEnabled = false;
             OATitle = "";
             OAStartDate = DateTime.Now;
             OAEndDate = DateTime.Now;
+            PAEnabled = false;  
             PATitle = "";
             PAStartDate = DateTime.Now;
             PAEndDate = DateTime.Now;
@@ -135,17 +131,20 @@ namespace TermPlanner.Models
         ///<param name="Teacher">(String) The name of the instructor.</param>
         ///<param name="Phone">(String) The phone number of the instructor.</param>
         ///<param name="Email">(String) The email address of the instructor.</param>
+        ///<param name="OAEnabled">(bool) True if this course has an objective assessment.</param>
         ///<param name="OATitle">(String) The title of the course's objective assessment.</param>
         ///<param name="OAStartDate">(DateTime) The date the objective assessment starts.</param>
         ///<param name="OAEndDate">(DateTime) The date the objective assessment ends.</param>
+        ///<param name="PAEnabled">(bool) True if this course has a performance assessment.</param>
         ///<param name="PATitle">(String) The title of the course's performance assessment.</param>
         ///<param name="PAStartDate">(DateTime) The date the performance assessment starts.</param>
         ///<param name="PAEndDate">(DateTime) The date the performance assessment ends.</param>
         public Course(int TermID, DateTime StartDate, DateTime EndDate, String Title, string Status, 
-                      string Teacher, string Phone, string Email, string OATitle, 
-                      DateTime OAStartDate, DateTime OAEndDate, string PATitle, 
+                      string Teacher, string Phone, string Email, bool OAEnabled, string OATitle, 
+                      DateTime OAStartDate, DateTime OAEndDate, bool PAEnabled, string PATitle, 
                       DateTime PAStartDate, DateTime PAEndDate)
         {
+            // Course related properties:
             ID = 0;
             this.TermID = TermID;
             this.StartDate = StartDate;
@@ -155,9 +154,19 @@ namespace TermPlanner.Models
             this.Teacher = Teacher;
             this.Phone = Phone;
             this.Email = Email;
+            
+            // Don't optimize this by only storing the assessment title and dates if the assessment 
+            // is enabled.  That way if the user later decides to enable and had already filled 
+            // things they won't have to enter any information over again.
+
+            // Objective Assessment related properties:
+            this.OAEnabled = OAEnabled;
             this.OATitle = OATitle;
             this.OAStartDate = OAStartDate;
             this.OAEndDate = OAEndDate;
+
+            // Performance Assessment related properties:
+            this.PAEnabled = PAEnabled;
             this.PATitle = PATitle;
             this.PAStartDate = PAStartDate;
             this.PAEndDate = PAEndDate;
