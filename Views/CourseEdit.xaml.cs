@@ -61,9 +61,15 @@ public partial class CourseEdit : ContentPage
             ent_teacher.Text = crs_page.Teacher.ToString();  
             ent_phone.Text = crs_page.Phone.ToString();
             ent_email.Text = crs_page.Email.ToString();
+
+			// Populates the objective assessment related controls.
+            chk_oa.IsChecked = crs_page.OAEnabled;
             ent_oa_title.Text = crs_page.OATitle.ToString();
             dpr_oa_start.Date = crs_page.OAStartDate;
             dpr_oa_end.Date = crs_page.OAEndDate;
+            
+            // Populates the performance assessment related controls.
+            chk_pa.IsChecked = crs_page.PAEnabled;
             ent_pa_title.Text = crs_page.PATitle.ToString();
             dpr_pa_start.Date = crs_page.PAStartDate;
             dpr_pa_end.Date = crs_page.PAEndDate;
@@ -121,7 +127,8 @@ public partial class CourseEdit : ContentPage
         // If the active course has never been saved then...
         if (crs_page.ID == 0)
         {
-            // Let's the user know they need to save the course first.  If they want to save the course then...
+            // Let's the user know they need to save the course first.  If they want to save the
+            // course then...
            if (await DisplayAlert(
                 title: "Save First?",
                 message: "You must save the course before creating any notes.  Are you ready to " +
@@ -155,95 +162,6 @@ public partial class CourseEdit : ContentPage
     }
 
 
-    /// <summary>
-    /// This displays an error message if the assessment's start date is before the course's start 
-    /// date or the end date is after the course's end date.  There is no need to ensure the start 
-    /// date is after the course ends, because StartAfterEnd() runs first and takes care of that 
-    /// possibility.  
-    /// </summary>
-    /// <param name="course">The course the assessment is part of.</param>
-    /// <param name="dpr_start">The starting date picker control.</param>
-    /// <param name="dpr_end">The ending date picker control.</param>
-    /// <param name="str_desc">A user friendly name for the timeframe being evaluated.</param>
-    /// <returns> 
-    /// Returns true if the start date is before the course starts or the end date is after the 
-    /// course ends.
-    /// </returns>
-    private async Task<bool> AssessmentDateInvalid(Course course, DatePicker dpr_start, 
-                                                   DatePicker dpr_end, string str_desc)
-    {
-
-        // If the assessement's start date is before the course's start date or the assessment's
-        // end date is after the course's end date then...
-        if ((dpr_start.Date < course.StartDate) || (dpr_end.Date > course.EndDate))
-        {
-            // Let's the user know they need to correct their input.
-            await DisplayAlert(
-                title: $"{App.TitleCase(str_desc)} Timeframe Invalid",
-                message: $"The {str_desc}'s timeframe is invalid.  Either its start date " +
-                         $"({dpr_start.Date:d}) is before the course's start date " +
-                         $"({course.StartDate:d}) or the end date ({dpr_end.Date:d}) is after " +
-                         $"the course's end date ({course.EndDate:d}).  Would you please " +
-                         "confirm the start and end dates and try again?",
-                cancel: "OK"
-            );
-
-            // Places focus on the starting DateTimePicker so the user can easily correct the date
-            // range.
-            dpr_start.Focus();
-
-            // Let's the caller know the assessment's timeframe is invalid.
-            return true;
-        }
-            
-        // Let's the caller know the assessment's timeframe is valid.
-        return false;
-    }
-
-
-    /// <summary>
-    /// If the course date range is outside of the term date range this will display an appropriate 
-    /// error message.  There is no need to prevent the start date from being after the term ends, 
-    /// or the end date from being before the term starts because StartAfterEnd() runs first and 
-    /// eliminates those possibilities.  
-    /// </summary>
-    /// <param name="course">The course object to check the dates of.</param>
-    /// <param name="dpr_focus">The DatePicker to set focus on if the timeframe is invalid.</param>
-    /// <returns>Returns true if the course's timeframe is invalid.</returns>
-    public async Task<bool> CourseDatesInvalid(Course course, DatePicker dpr_focus)
-    {
-
-        // If the course start date is before the term starts or the end date is after the term 
-        // ends then...
-        if (course.StartDate < trm_course.StartDate || course.EndDate > trm_course.EndDate)
-        {
-           
-            // Describes the reason saving isn't possible (the ":d" below makes sure only 
-            // the date is displayed from the DateTime properties).   
-            await DisplayAlert(
-                title: "Invalid Timeframe",
-                message: "The course you're trying to save isn't within the term's start " +
-                    $"({trm_course.StartDate:d}) and or end dates ({trm_course.EndDate:d}).  " +
-                    $"Would you please adjust your course's start ({course.StartDate:d}) and or " +
-                    $"end dates ({course.EndDate:d}) and try again?",
-                 cancel: "OK"
-            );
-
-            // Places focus on the DateTimePicker so the user can easily correct the date range.
-            dpr_focus.Focus();
-
-            // Let's the caller know the course's timeframe is invalid.
-            return true;
-        }
-
-        // I've taken a 1-day course in Gerontology at a junior college so I'm not preventing
-        // courses that start and end on the same day.  
-
-        // Let's the caller know the course's timeframe is acceptable.  
-        return false;
-    }
-
-
     private async void btn_save_clicked(object sender, EventArgs e)
     {
         // If the course was saved successfully then...
@@ -270,13 +188,20 @@ public partial class CourseEdit : ContentPage
 
         // If any of these fields haven't been populated, the user sees a warning message, focus is
         // placed on the offending field, and then...
+        // Please note the Assessment titles are only verified if they've been enabled via their
+        // checkboxes.
         if (await App.FieldEmpty(ent_title, ent_title.Text, "title", "course", this)
-            || await App.FieldEmpty(pkr_status, pkr_status.SelectedItem?.ToString(), "status", "course", this)
-            || await App.FieldEmpty(ent_teacher, ent_teacher.Text, "teacher", "course", this)
+            || await App.FieldEmpty(pkr_status, pkr_status.SelectedItem?.ToString(), "status", 
+                                    "course", this)
+            || await App.FieldEmpty(ent_teacher, ent_teacher.Text, "name", "course", this)
             || await App.FieldEmpty(ent_phone, ent_phone.Text, "phone", "course", this)
             || await App.FieldEmpty(ent_email, ent_email.Text, "email", "course", this)
-            || await App.FieldEmpty(ent_oa_title, ent_oa_title.Text, "objective assessment title", "course", this)
-            || await App.FieldEmpty(ent_pa_title, ent_pa_title.Text, "performance assessment title", "course", this)
+            || (chk_oa.IsChecked 
+                && await App.FieldEmpty(ent_oa_title, ent_oa_title.Text, 
+                                        "objective assessment title", "course", this))
+            || (chk_pa.IsChecked 
+                && await App.FieldEmpty(ent_pa_title, ent_pa_title.Text, 
+                                        "performance assessment title", "course", this))
         )
         {
             // Avoids saving an incomplete course record.  Let's the caller know the save process
@@ -292,42 +217,38 @@ public partial class CourseEdit : ContentPage
         crs_page.Teacher = ent_teacher.Text;
         crs_page.Phone = ent_phone.Text;
         crs_page.Email = ent_email.Text;
+        crs_page.OAEnabled = chk_oa.IsChecked;
         crs_page.OATitle = ent_oa_title.Text;
         crs_page.OAStartDate = dpr_oa_start.Date;
         crs_page.OAEndDate = dpr_oa_end.Date;
+        crs_page.PAEnabled = chk_pa.IsChecked;
         crs_page.PATitle = ent_pa_title.Text;
         crs_page.PAStartDate = dpr_pa_start.Date;
         crs_page.PAEndDate = dpr_pa_end.Date;
 
-        // If input timeframe starts after it ends, the user sees a warning message, focus is 
-        // placed on the starting date picker control, and then...
-        if (await App.StartAfterEnd(dpr_start, dpr_end, "course", this)
-            || await App.StartAfterEnd(dpr_oa_start, dpr_oa_end, "objective assessment", this)
-            || await App.StartAfterEnd(dpr_pa_start, dpr_pa_end, "performance assessment", this)
-            )
-        {
-            // Avoids saving an incomplete course record.  Let's the caller know the save process
-            // didn't complete sucessfully.
-            return false;
-        }
-
-        // If either the of the assessment timeframes are outside of the course's timeframe then...
-        if (await AssessmentDateInvalid(crs_page, dpr_oa_start,
-                                        dpr_oa_end, "objective assessment")
-            || await AssessmentDateInvalid(crs_page, dpr_pa_start,
-                                        dpr_pa_end, "performance assessment"))
-        {
-            // Avoids saving a course with an invalid assessment timeframe.  Let's the caller know
-            // the save process didn't complete sucessfully.
-            return false;
-        }
-
-        // Displays an error message if the course's scheduled outside of the term's timeframe and 
+        // Displays an error message if the course is scheduled outside of the term's timeframe and
         // then...
-        if (await CourseDatesInvalid(crs_page, dpr_start))
+        if (await App.ChildTimeframeInvalid("term", trm_course.StartDate, trm_course.EndDate, 
+                                                  "course", dpr_start, dpr_end, this))
         {
             // Avoids saving an invalid course record. Let's the caller know the save process 
             // didn't complete sucessfully.
+            return false;
+        }
+
+        // If either the of the assessment timeframes are enabled and their timeframe is outside
+        // of the course's timeframe then...
+        if ((chk_oa.IsChecked 
+                && await App.ChildTimeframeInvalid("course", crs_page.StartDate, crs_page.EndDate,
+                                                    "objective assessment", dpr_oa_start,
+                                                    dpr_oa_end, this))
+            || (chk_pa.IsChecked 
+                && await App.ChildTimeframeInvalid("course", crs_page.StartDate, crs_page.EndDate,
+                                                     "performance assessment", dpr_pa_start, 
+                                                     dpr_pa_end, this)))
+        {
+            // Avoids saving a course with an invalid assessment timeframe.  Let's the caller know
+            // the save process didn't complete sucessfully.
             return false;
         }
 
@@ -372,37 +293,51 @@ public partial class CourseEdit : ContentPage
                 dt_input: crs_page.EndDate
             );
 
-            // Schedules a notification for the objective assessment's start date.  
-           await PostNotification(
-                str_title: "Objective Assessment Starting",
-                str_message:    $"Your {crs_page.Title} objective assessment \"{crs_page.OATitle}\" " +
-                            $"starts today ({crs_page.OAStartDate:d}).",
-                dt_input: crs_page.OAStartDate
-            );
+            // If the objective assessment is enabled then...
+            if (chk_oa.IsChecked)
+            { 
 
-            // Schedules a notification for the objective assessment's start date.  
-            await PostNotification(
-                str_title: "Objective Assessment Due",
-                str_message: $"Your {crs_page.Title} objective assessment \"{crs_page.OATitle}\" " +
-                            $"is due today ({crs_page.OAEndDate:d}).",
-                dt_input: crs_page.OAEndDate
-            );
+               // Schedules a notification for the objective assessment's start date.  
+               await PostNotification(
+                    str_title: "Objective Assessment Starting",
+                    str_message:    $"Your {crs_page.Title} objective assessment " +
+                                    $"\"{crs_page.OATitle}\" starts today " +
+                                    $"({crs_page.OAStartDate:d}).",
+                    dt_input: crs_page.OAStartDate
+                );
 
-            // Schedules a notification for the performance assessment's start date.  
-            await PostNotification(
-                str_title: "Performance Assessment Starting",
-                str_message:    $"Your {crs_page.Title} performance assessment \"{crs_page.PATitle}\" " +
-                            $"starts today ({crs_page.PAStartDate:d}).",
-                dt_input: crs_page.PAStartDate
-            );
+                // Schedules a notification for the objective assessment's start date.  
+                await PostNotification(
+                    str_title: "Objective Assessment Due",
+                    str_message: $"Your {crs_page.Title} objective assessment " +
+                                 $"\"{crs_page.OATitle}\" is due today " +
+                                 $"({crs_page.OAEndDate:d}).",
+                    dt_input: crs_page.OAEndDate
+                );
+            }
 
-            // Schedules a notification for the performance assessment's start date.  
-            await PostNotification(
-                str_title: "Performance Assessment Due",
-                str_message: $"Your {crs_page.Title} performance assessment \"{crs_page.PATitle}\" " +
-                            $"is due today ({crs_page.PAEndDate:d}).",
-                dt_input: crs_page.PAEndDate
-            );
+            // If the performance assessment is enabled then...
+            if (chk_pa.IsChecked)
+            {
+
+                // Schedules a notification for the performance assessment's start date.  
+                await PostNotification(
+                    str_title: "Performance Assessment Starting",
+                    str_message: $"Your {crs_page.Title} performance assessment " +
+                                 $"\"{crs_page.PATitle}\" starts today " +
+                                 $"({crs_page.PAStartDate:d}).",
+                    dt_input: crs_page.PAStartDate
+                 );
+
+                // Schedules a notification for the performance assessment's start date.  
+                await PostNotification(
+                    str_title: "Performance Assessment Due",
+                    str_message: $"Your {crs_page.Title} performance assessment " +
+                                 $"\"{crs_page.PATitle}\" is due today " +
+                                 $"({crs_page.PAEndDate:d}).",
+                    dt_input: crs_page.PAEndDate
+                );
+            }
 
             // Let's the caller know the save operation completed successfully.
             return true;
@@ -431,15 +366,9 @@ public partial class CourseEdit : ContentPage
     /// <param name="dt_input">Determines when to display the notification.  Null or today are 
     /// displayed immediately, dates in the past are never displayed, and future dates display on 
     /// that date.</param>
-    private static async Task PostNotification(string str_title, string str_message, DateTime? dt_input)
+    private static async Task PostNotification(string str_title, string str_message, 
+                                                DateTime? dt_input)
     {
-        // If this app doesn't have permission to post notifications then...
-        if (await LocalNotificationCenter.Current.AreNotificationsEnabled() == false)
-        {
-            // Requests permission to post notifications.
-            await LocalNotificationCenter.Current.RequestNotificationPermission();
-        }
-
         // If the input date is null then...
         if (dt_input != null)
         {
@@ -460,8 +389,15 @@ public partial class CourseEdit : ContentPage
             }
         }
 
+        // If this app doesn't have permission to post notifications then...
+        if (await LocalNotificationCenter.Current.AreNotificationsEnabled() == false)
+        {
+            // Requests permission to post notifications.
+            await LocalNotificationCenter.Current.RequestNotificationPermission();
+        }
+
         // Increments the notification ID so that each notification is unique.  If the ID's aren't 
-        // unique the user won't see subsequent notifications.  
+        // unique the last notification will overwrite the previous one.  
         App.int_notification_id++;
 
         // Creates a notification request to be sent to the user.
@@ -471,7 +407,7 @@ public partial class CourseEdit : ContentPage
             Title = str_title,
             Description = str_message,
 
-            // This value must be unique or subsequent notifications will not be displayed.
+            // This value must be unique or new notifications will overwrite old ones.
             NotificationId = App.int_notification_id,
 
             // This functionality is only supported on Android devices.
@@ -512,5 +448,26 @@ public partial class CourseEdit : ContentPage
         // Queues the notification, which may or may not be instantaneous.
         await LocalNotificationCenter.Current.Show(notification);
 
+    }
+
+
+    private void chk_pa_checkedchanged(object sender, CheckedChangedEventArgs e)
+    {
+
+        // Enables or disables the performance assessment's controls based on its parent checkbox.
+        ent_pa_title.IsEnabled = chk_pa.IsChecked;
+        dpr_pa_start.IsEnabled = chk_pa.IsChecked;
+        dpr_pa_end.IsEnabled = chk_pa.IsChecked;
+        
+    }
+
+
+    private void chk_oa_checkedchanged(object sender, CheckedChangedEventArgs e)
+    {
+        // Enables or disables the objective assessment's controls based on its parent checkbox.
+        ent_oa_title.IsEnabled = chk_oa.IsChecked;
+        dpr_oa_start.IsEnabled = chk_oa.IsChecked;
+        dpr_oa_end.IsEnabled = chk_oa.IsChecked;
+        
     }
 }
