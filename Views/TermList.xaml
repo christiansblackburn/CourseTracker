@@ -35,15 +35,15 @@
 
                 <DataTemplate x:DataType="models:Term">
 
-                    <Grid ColumnDefinitions="0.23*,0.23*,0.54*">
+                    <Grid ColumnDefinitions="0.23*,0.23*,0.54*" HeightRequest="50">
                         <Border Stroke="Gray" StrokeThickness="1" Grid.Column="0">
-                            <Label Text="{Binding StartDate, StringFormat='{0:d}'}"/>
+                            <Label Text="{Binding StartDate, StringFormat='{0:d}'}" VerticalOptions="Center"/>
                         </Border>
                         <Border Stroke="Gray" StrokeThickness="1" Grid.Column="1">
-                            <Label Text="{Binding EndDate, StringFormat='{0:d}'}"/>
+                            <Label Text="{Binding EndDate, StringFormat='{0:d}'}" VerticalOptions="Center"/>
                         </Border>
                         <Border Stroke="Gray" StrokeThickness="1" Grid.Column="2">
-                            <Label Text="{Binding Title}"/>
+                            <Label Text="{Binding Title}" VerticalOptions="Center"/>
                         </Border>
 
                     </Grid>
