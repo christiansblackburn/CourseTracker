@@ -55,13 +55,15 @@
         <Label x:Name="lbl_email" Text="Email:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="7"/>
         <Entry x:Name="ent_email" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="7" Grid.ColumnSpan="3"/>
 
-        <Label x:Name="lbl_oa" Text="Objective Assessment" FontSize="Medium" FontAttributes="Bold" HorizontalTextAlignment="Center" Grid.Column="0" Grid.Row="8" Grid.ColumnSpan="4"/>
+        <CheckBox x:Name="chk_oa" HorizontalOptions="End" VerticalOptions ="Center" Grid.Column="0" Grid.Row="8" CheckedChanged="chk_oa_checkedchanged"/>
+        <Label x:Name="lbl_oa" Text="Objective Assessment" VerticalOptions="Center" FontSize="Medium" FontAttributes="Bold" HorizontalTextAlignment="Start" Grid.Column="1" Grid.Row="8" Grid.ColumnSpan="3"/>
+
 
         <Label x:Name="lbl_oa_title" Text="Title:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="9"/>
-        <Entry x:Name="ent_oa_title" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="9" Grid.ColumnSpan="3"/>
+        <Entry x:Name="ent_oa_title" IsEnabled="False" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="9" Grid.ColumnSpan="3"/>
 
         <Label x:Name="lbl_oa_start_date" Text="Start Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="10"/>
-        <DatePicker x:Name="dpr_oa_start" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="10" Grid.ColumnSpan="3" >
+        <DatePicker x:Name="dpr_oa_start" IsEnabled="False" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="10" Grid.ColumnSpan="3" >
             <DatePicker.Format>yyyy-MM-dd</DatePicker.Format>
             <DatePicker.MinimumDate>
                 <sys:DateTime x:FactoryMethod="Parse">
@@ -73,7 +75,7 @@
         </DatePicker>
 
         <Label x:Name="lbl_oa_end_date" Text="End Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="11"/>
-        <DatePicker x:Name="dpr_oa_end" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="11" Grid.ColumnSpan="3">
+        <DatePicker x:Name="dpr_oa_end" IsEnabled="False" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="11" Grid.ColumnSpan="3">
             <DatePicker.Format>yyyy-MM-dd</DatePicker.Format>
             <DatePicker.MinimumDate>
                 <sys:DateTime x:FactoryMethod="Parse">
@@ -84,13 +86,16 @@
             </DatePicker.MinimumDate>
         </DatePicker>
 
-        <Label x:Name="lbl_pa" Text="Performance Assessment" FontSize="Medium" FontAttributes="Bold" HorizontalTextAlignment="Center" Grid.Column="0" Grid.Row="12" Grid.ColumnSpan="4"/>
+        <CheckBox x:Name="chk_pa" HorizontalOptions="End" VerticalOptions ="Center" Grid.Column="0" Grid.Row="12" CheckedChanged="chk_pa_checkedchanged"/>
+        <Label x:Name="lbl_pa" Text="Performance Assessment" VerticalOptions ="Center" FontSize="Medium" FontAttributes="Bold" HorizontalTextAlignment="Start" Grid.Column="1" Grid.Row="12" Grid.ColumnSpan="3"/>
+
+        
 
         <Label x:Name="lbl_pa_title" Text="Title:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="13"/>
-        <Entry x:Name="ent_pa_title" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="13" Grid.ColumnSpan="3"/>
+        <Entry x:Name="ent_pa_title" IsEnabled="False" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="13" Grid.ColumnSpan="3"/>
 
         <Label x:Name="lbl_pa_start_date" Text="Start Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="14"/>
-        <DatePicker x:Name="dpr_pa_start" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="14" Grid.ColumnSpan="3" >
+        <DatePicker x:Name="dpr_pa_start" IsEnabled="False" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="14" Grid.ColumnSpan="3" >
             <DatePicker.Format>yyyy-MM-dd</DatePicker.Format>
             <DatePicker.MinimumDate>
                 <sys:DateTime x:FactoryMethod="Parse">
@@ -102,7 +107,7 @@
         </DatePicker>
 
         <Label x:Name="lbl_pa_end_date" Text="End Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="15"/>
-        <DatePicker x:Name="dpr_pa_end" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="15" Grid.ColumnSpan="3">
+        <DatePicker x:Name="dpr_pa_end" IsEnabled="False" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="15" Grid.ColumnSpan="3">
             <DatePicker.Format>yyyy-MM-dd</DatePicker.Format>
             <DatePicker.MinimumDate>
                 <sys:DateTime x:FactoryMethod="Parse">
