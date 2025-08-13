@@ -253,5 +253,82 @@ namespace TermPlanner
             // Let's the caller know the timeframe is valid.
             return false;
         }
+
+
+        /// <summary>
+        /// Checks the child's timeframe to make sure the start date is after the end date.  Then 
+        /// it makes sure the child's timeframe doesn’t extend beyond the edges of the parent’s 
+        /// timeframe.  If either of these error conditions occur, the user sees an error message, 
+        /// one of the child's DatePicker controls receives focus, and this function returns true.        
+        /// </summary>
+        /// <param name="str_parent">>A user friendly name for the parent timeframe.</param>
+        /// <param name="dt_parent_start">Stores the start date of the parent event.</param>
+        /// <param name="dt_parent_end">Stores the end date of the parent event.</param>
+        /// <param name="str_child">A user friendly name for the timeframe being evaluated.</param>
+        /// <param name="dpr_start">The starting date picker control for the child event.</param>
+        /// <param name="dpr_end">The ending date picker control for the child event.</param>
+        /// <param name="cp_input">The content page to display the messages over.</param>
+
+        public static async Task<bool> ChildTimeframeInvalid(string str_parent, 
+                                                            DateTime dt_parent_start,
+                                                            DateTime dt_parent_end, 
+                                                            string str_child,
+                                                            DatePicker dpr_start,
+                                                            DatePicker dpr_end,
+                                                            ContentPage cp_input)
+        {
+
+            // If the child's start date is after the child's end date then...
+            if (await App.StartAfterEnd(dpr_start, dpr_end, str_child, cp_input))
+            {
+                // Let's the caller know the child's timeframe is invalid.
+                return true;
+            }
+
+            // If the child's start date is before the parent's start date then...
+            if (dpr_start.Date < dt_parent_start)
+            {
+                // Let's the user know they need to correct their input.
+                await cp_input.DisplayAlert(
+                    title: $"{App.TitleCase(str_child)} Timeframe Invalid",
+                    message: $"The {str_child}'s timeframe is invalid.  Its start date " +
+                             $"({dpr_start.Date:d}) is before the {str_parent}'s start date " +
+                             $"({dt_parent_start:d}).  Would you please adjust the start date " +
+                             "and try again?",
+                    cancel: "OK"
+                );
+
+                // Places focus on the starting DateTimePicker so the user can easily correct the 
+                // date range.
+                dpr_start.Focus();
+
+                // Let's the caller know the child's timeframe is invalid.
+                return true;
+            }
+
+            // If the child's end date is after the parent's end date then...
+            if (dpr_end.Date > dt_parent_end)
+            {
+                // Let's the user know they need to correct their input.
+                await cp_input.DisplayAlert(
+                    title: $"{App.TitleCase(str_child)} Timeframe Invalid",
+                    message: $"The {str_child}'s timeframe is invalid.  Its end date " +
+                             $"({dpr_end.Date:d}) is after the {str_parent}'s end date " +
+                             $"({dt_parent_end:d}).  Would you please adjust the end date and " +
+                             "try again?",
+                    cancel: "OK"
+                );
+
+                // Places focus on the ending DateTimePicker so the user can easily correct the 
+                // date range.
+                dpr_end.Focus();
+
+                // Let's the caller know the child's timeframe is invalid.
+                return true;
+            }
+
+            // Let's the caller know the child's timeframe is valid.
+            return false;
+        }
     }
 }
