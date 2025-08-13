@@ -111,13 +111,13 @@ namespace TermPlanner.Services
             Preferences.Clear();
 
             // Removes all the rows from the terms table.
-            await conn.ExecuteAsync("delete from terms;");
+            await conn.ExecuteAsync("drop table terms;");
 
             // Removes all the rows from the courses table.
-            await conn.ExecuteAsync("delete from courses;");
+            await conn.ExecuteAsync("drop table courses;");
 
             // Removes all the rows from the notes table.
-            await conn.ExecuteAsync("delete from notes;");
+            await conn.ExecuteAsync("drop table notes;");
         }
 
 
@@ -176,9 +176,11 @@ namespace TermPlanner.Services
                 Teacher: "Anika Patel",
                 Phone: "555-123-4567",
                 Email: "anika.patel@strimeuniversity.edu",
+                OAEnabled: true,
                 OATitle: "12-page paper on the Civil War",
                 OAStartDate: new DateTime(2025, 7, 7),
                 OAEndDate: new DateTime(2025, 7, 15),
+                PAEnabled: true,
                 PATitle: "Final Exam",
                 PAStartDate: new DateTime(2025, 7, 27),
                 PAEndDate: new DateTime(2025, 7, 31)
@@ -310,10 +312,12 @@ namespace TermPlanner.Services
 	                Teacher: "Alex Brackett",
 	                Phone: "555-892-4307",
 	                Email: "alex.brackett@strimeuniversity.edu",
-	                OATitle: "Mid-term exam",
+                    OAEnabled: true,
+                    OATitle: "Mid-term exam",
 	                OAStartDate: new DateTime(2025, 8, 12),
 	                OAEndDate: new DateTime(2025, 8, 15),
-	                PATitle: "Final Exam",
+                    PAEnabled: true,
+                    PATitle: "Final Exam",
 	                PAStartDate: new DateTime(2025, 8, 28),
 	                PAEndDate: new DateTime(2025, 8, 31)
 	            );
@@ -327,10 +331,12 @@ namespace TermPlanner.Services
 	                Teacher: "Eduardo Montoya",
 	                Phone: "555-331-8912",
 	                Email: "eduardo.montoya@strimeuniversity.edu",
-	                OATitle: "Mid-term exam",
+                    OAEnabled: true,
+                    OATitle: "Mid-term exam",
 	                OAStartDate: new DateTime(2025, 9, 12),
 	                OAEndDate: new DateTime(2025, 9, 15),
-	                PATitle: "Final Exam",
+                    PAEnabled: true,
+                    PATitle: "Final Exam",
 	                PAStartDate: new DateTime(2025, 9, 25),
 	                PAEndDate: new DateTime(2025, 9, 30)
 	            );
@@ -344,10 +350,12 @@ namespace TermPlanner.Services
 	                Teacher: "Eduardo Montoya",
 	                Phone: "555-331-8912",
 	                Email: "eduardo.montoya@strimeuniversity.edu",
-	                OATitle: "2-page short story",
+                    OAEnabled: true,
+                    OATitle: "2-page short story",
 	                OAStartDate: new DateTime(2025, 10, 15),
 	                OAEndDate: new DateTime(2025, 10, 18),
-	                PATitle: "Final Exam",
+                    PAEnabled: true,
+                    PATitle: "Final Exam",
 	                PAStartDate: new DateTime(2025, 10, 28),
 	                PAEndDate: new DateTime(2025, 10, 31)
 	            );
@@ -361,10 +369,12 @@ namespace TermPlanner.Services
 	                Teacher: "Eduardo Montoya",
 	                Phone: "555-331-8912",
 	                Email: "eduardo.montoya@strimeuniversity.edu",
-	                OATitle: "4-page biography",
+                    OAEnabled: true,
+                    OATitle: "4-page biography",
 	                OAStartDate: new DateTime(2025, 11, 8),
 	                OAEndDate: new DateTime(2025, 11, 13),
-	                PATitle: "Final Exam",
+                    PAEnabled: true,
+                    PATitle: "Final Exam",
 	                PAStartDate: new DateTime(2025, 11, 28),
 	                PAEndDate: new DateTime(2025, 11, 30)
 	            );
@@ -378,10 +388,12 @@ namespace TermPlanner.Services
 	                Teacher: "Alex Brackett",
 	                Phone: "555-892-4307",
 	                Email: "alex.brackett@strimeuniversity.edu",
-	                OATitle: "Mid-term exam",
+                    OAEnabled: true,
+                    OATitle: "Mid-term exam",
 	                OAStartDate: new DateTime(2025, 12, 12),
 	                OAEndDate: new DateTime(2025, 12, 15),
-	                PATitle: "Final Exam",
+                    PAEnabled: true,
+                    PATitle: "Final Exam",
 	                PAStartDate: new DateTime(2025, 12, 28),
 	                PAEndDate: new DateTime(2025, 12, 31)
 	            );
@@ -638,7 +650,7 @@ namespace TermPlanner.Services
                     // date is displayed from the DateTime property).   
                     str_issue = "The term you're trying to save conflicts with one or more " +
                         $"pre-existing terms.  Please adjust your start ({term.StartDate:d}) " +
-                        $" or end dates ({term.EndDate:d}) and try again.";
+                        $"or end dates ({term.EndDate:d}) and try again.";
 
                     // Passes the issue down the exception handler below.  
                     throw new Exception(str_issue);
