@@ -20,49 +20,45 @@ namespace TermPlanner.Services
         public static async Task<bool> Open()
         {
 
-            // If the database isn't already open then...
-            if (db_open == false)
+            // Initiates error handling.
+            try
             {
-                // Initiates error handling.
-                try
-                {
-                    // Calculates the path to the database.
-                    string dbPath = Path.Combine(
-                        FileSystem.AppDataDirectory, "academic_calendar.db3"
-                    );
+                // Calculates the path to the database.
+                string dbPath = Path.Combine(
+                    FileSystem.AppDataDirectory, "academic_calendar.db3"
+                );
 
-                    // SQLite opens and or creates the database file.
-                    conn = new SQLiteAsyncConnection(dbPath);
+                // SQLite opens and or creates the database file.
+                conn = new SQLiteAsyncConnection(dbPath);
 
-                    // Opens and or creates the "terms" table (see Term.cs for definition).
-                    await conn.CreateTableAsync<Term>();
+                // Opens and or creates the "terms" table (see Term.cs for definition).
+                await conn.CreateTableAsync<Term>();
 
-                    // Opens and or creates the "courses" table (see Course.cs for definition).
-                    await conn.CreateTableAsync<Course>();
+                // Opens and or creates the "courses" table (see Course.cs for definition).
+                await conn.CreateTableAsync<Course>();
 
-                    // Opens and or creates the "notes" table (see Note.cs for definition).
-                    await conn.CreateTableAsync<Note>();
+                // Opens and or creates the "notes" table (see Note.cs for definition).
+                await conn.CreateTableAsync<Note>();
 
-                    // Let's the caller know the database opened successfully.
-                    db_open = true;
+                // Let's the caller know the database opened successfully.
+                db_open = true;
 
-                    // Causes the application to behave as though this is the first time the
-                    // program has ever ran.
-                    // await ResetFirstRun();
+                // Causes the application to behave as though this is the first time the
+                // program has ever ran.
+                // await ResetFirstRun();
 
-                    // Creates demo data if it's needed.  
-                    await ConsiderDemoData(ExtraData: false, CollisionTest: false);
+                // Creates demo data if it's needed.  
+                await ConsiderDemoData(ExtraData: false, CollisionTest: false);
 
-                }
+            }
 
-                // If there was an issue accesing or opening the database then...
-                catch (Exception ex)
-                {
-                    // Describes the issue in the debug console.  
-                    System.Diagnostics.Debug.WriteLine(
-                        $"Failed to create DB connection: {ex.Message}"
-                    );
-                }
+            // If there was an issue accesing or opening the database then...
+            catch (Exception ex)
+            {
+                // Describes the issue in the debug console.  
+                System.Diagnostics.Debug.WriteLine(
+                    $"Failed to create DB connection: {ex.Message}"
+                );
             }
 
             // Let's the caller know whether or not the database opened.
@@ -104,8 +100,6 @@ namespace TermPlanner.Services
         /// </summary>
         public static async Task ResetFirstRun()
         {
-            // Makes sure the database is open and the requisite tables exist.
-            await Open();
 
             // Clears the preference record that the application was run previously
             Preferences.Clear();
@@ -137,9 +131,6 @@ namespace TermPlanner.Services
 
             // Used to store the number of each fake 2 day term. 
             int int_fake;
-
-            // This is called from inside of Open() so there's no need to re-open.
-            // await Open();  
 
             // If this is the first time running the program then...
             if (Preferences.Get("first_run", true))
@@ -472,7 +463,7 @@ namespace TermPlanner.Services
         /// <summary>
         /// Returns a list of Term objects from the "terms" SQLite table.  
         /// </summary>
-        public static async Task<IEnumerable<Term>> TermFullList()
+        public static async Task<IEnumerable<Term>> TermList()
         {
             // Makes sure the database is open and the requisite tables exist.
             await Open();
@@ -496,9 +487,6 @@ namespace TermPlanner.Services
         {
         	// Stores the date furthest in the future in the terms table.  
         	DateTime dt_max;
-
-            // Makes sure the database is open and the requisite tables exist.
-            await Open();
             
             // If there aren't any terms currently in the terms table then...
             if (await TermCount() == 0)
@@ -532,9 +520,6 @@ namespace TermPlanner.Services
             // Initiates error handling.
             try
             {
-                // Makes sure the database is open and the requisite tables exist.
-                await Open();
-
                 // Populates the term object with the row data containing the correct ID.
                 term_find = await conn.Table<Term>().FirstAsync(x => x.ID == ID);
 			}
@@ -564,10 +549,7 @@ namespace TermPlanner.Services
 
             // Initiates error handling.
             try
-            {
-                // Makes sure the database is open and the requisite tables exist.
-                await Open();
-				
+            {				
 				// If a specific record needs to be returned then...
 				if (ID != 0)
 				{
@@ -606,9 +588,6 @@ namespace TermPlanner.Services
             // Initiates error handling.
             try
             {
-                // Makes sure the database is open and the requisite tables exist.
-                await Open();
-
                 // TODO delete all the courses and course notes associated with the term.
 
                 // Deletes the requested term
@@ -640,9 +619,6 @@ namespace TermPlanner.Services
             // Initiates error handling.
             try
             {
-                // Makes sure the database is open and the requisite tables exist.
-                await Open();
-
                 // If a conflicting record exists in the Terms table then...
                 if (await TermDatesAvailable(term) == false)
                 {
@@ -688,10 +664,7 @@ namespace TermPlanner.Services
             
 		///<summary>Returns the total number of term records in the terms table.</summary>
         public static async Task<int> TermCount()
-        {
-			// Makes sure the database is open and the requisite tables exist.
-			await Open();
-        	
+        {        	
         	// Calculates and stores the number of term rows in the table.  
             int int_terms = await conn.ExecuteScalarAsync<int>("Select count(*) from terms;");
 
@@ -709,9 +682,6 @@ namespace TermPlanner.Services
         ///<param name="int_term_id">Courses associated with this term ID are counted.</param>
         public static async Task<int> CoursesInTermCount(int int_term_id)
         {
-            // Makes sure the database is open and the requisite tables exist.
-            await Open();
-
             // Calculates and stores the number of course rows in the table.  
             int int_courses = await conn.ExecuteScalarAsync<int>(
             	"Select count(*) " +
@@ -737,9 +707,6 @@ namespace TermPlanner.Services
             // Stores all the courses in the table.
             List<Course> lst_courses;
 
-            // Makes sure the database is open and the requisite tables exist.
-            await Open();
-
             // Stores courses from the selected term sorted by the start date and title in a list.
             lst_courses = await conn.Table<Course>().Where(x => x.TermID == int_term_id)
                                                 .OrderBy(x => x.StartDate)
@@ -760,9 +727,6 @@ namespace TermPlanner.Services
             // Initiates error handling.
             try
             {
-                // Makes sure the database is open and the requisite tables exist.
-                await Open();
-
                 // TODO delete all the notes associated with the course.
 
                 // Deletes the requested course
@@ -794,10 +758,6 @@ namespace TermPlanner.Services
             // Initiates error handling.
             try
             {
-            	
-				// Makes sure the database is open and the requisite tables exist.
-                await Open();
-
                 // If this is a new record then...
                 if (course.ID == 0)
                 {
@@ -840,9 +800,6 @@ namespace TermPlanner.Services
             // Initiates error handling.
             try
             {
-                // Makes sure the database is open and the requisite tables exist.
-                await Open();
-
                 // Populates the course object with the row data containing the correct ID.
                 course_find = await conn.Table<Course>().FirstAsync(x => x.ID == ID);
             }
@@ -873,9 +830,6 @@ namespace TermPlanner.Services
             // Stores all the notes in the table.
             List<Note> lst_notes;
 
-            // Makes sure the database is open and the requisite tables exist.
-            await Open();
-
             // Stores notes from the selected note sorted by the start date and title in a list.
             lst_notes = await conn.Table<Note>().Where(x => x.CourseID == int_course_id)
                                                 .OrderBy(x => x.DateModified)
@@ -895,9 +849,6 @@ namespace TermPlanner.Services
         /// <param name="int_course_id">Notes associated with this course ID are counted.</param>
         public static async Task<int> NotesInCourseCount(int int_course_id)
         {
-            // Makes sure the database is open and the requisite tables exist.
-            await Open();
-
             // Calculates and stores the number of note rows in the table.  
             int int_notes = await conn.ExecuteScalarAsync<int>(
                 "Select count(*) " +
@@ -920,9 +871,6 @@ namespace TermPlanner.Services
             // Initiates error handling.
             try
             {
-                // Makes sure the database is open and the requisite tables exist.
-                await Open();
-
                 // Deletes the requested note
                 await conn.DeleteAsync<Note>(ID);
             }
@@ -952,9 +900,6 @@ namespace TermPlanner.Services
             // Initiates error handling.
             try
             {
-            	// Makes sure the database is open and the requisite tables exist.
-                await Open();
-
                 // Revises the date modified to the current date and time.
                 note.DateModified = DateTime.Now;
 
