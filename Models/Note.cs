@@ -18,15 +18,15 @@ namespace TermPlanner.Models
         // Identifies the course associated with this note.
         public int CourseID { get; set; }
 
-        // The DateModified column is unique, because a term can either start or end on that day.
+        // When the note was last saved.  
         public DateTime DateModified { get; set; }
 
         // Sets the maximum length of the Title column to 100 characters.
-        [MaxLength(100), Unique]
+        [MaxLength(100)]
         public string Title { get; set; }
 
         // Sets the maximum length of the Message column to 100 characters.
-        [MaxLength(8192), Unique]
+        [MaxLength(8192)]
         public string Message { get; set; }
 
         // This defines a Note record for use by SQLite when creating the notes table. 
