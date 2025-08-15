@@ -40,7 +40,7 @@ public partial class NoteEdit : ContentPage
             ent_title.Text = note.Title.ToString();
             edt_message.Text = note.Message.ToString();
 
-            // TODO display the note's current modification date in a label.
+            // TODO Display the note's current modification date in a label.
         }
 
         // If the user is creating a new record then...
