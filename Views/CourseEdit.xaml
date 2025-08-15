@@ -12,7 +12,7 @@
         <Label x:Name="lbl_page_title" Text="Add/Edit Course" FontSize="Large" HorizontalTextAlignment="Center"/>
     </NavigationPage.TitleView>
 
-    <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*">
+    <Grid ColumnDefinitions="1.25*,*,*,*" RowDefinitions="2*,1.75*,1.75*,1.75*,1.5*,2*,2*,2*,1.5*,2*,1.75*,1.75*,1.5*,2*,1.75*,1.75*,2.*">
         
         <Label x:Name="lbl_title" Text="Title:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="0"/>
         <Entry x:Name="ent_title" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="3"/>
@@ -55,7 +55,25 @@
         <Label x:Name="lbl_email" Text="Email:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="7"/>
         <Entry x:Name="ent_email" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="7" Grid.ColumnSpan="3"/>
 
-        <CheckBox x:Name="chk_oa" HorizontalOptions="End" VerticalOptions ="Center" Grid.Column="0" Grid.Row="8" CheckedChanged="chk_oa_checkedchanged"/>
+        <CheckBox x:Name="chk_oa" HorizontalOptions="End" VerticalOptions ="Center" Grid.Column="0" Grid.Row="8" CheckedChanged="chk_oa_checkedchanged">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="Color" Value="Gray" />
+                            </VisualState.Setters>
+                        </VisualState>
+
+                        <VisualState x:Name="IsChecked">
+                            <VisualState.Setters>
+                                <Setter Property="Color" Value="DodgerBlue" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </VisualStateManager.VisualStateGroups>
+        </CheckBox>
         <Label x:Name="lbl_oa" Text="Objective Assessment" VerticalOptions="Center" FontSize="Medium" FontAttributes="Bold" HorizontalTextAlignment="Start" Grid.Column="1" Grid.Row="8" Grid.ColumnSpan="3"/>
 
 
@@ -86,7 +104,25 @@
             </DatePicker.MinimumDate>
         </DatePicker>
 
-        <CheckBox x:Name="chk_pa" HorizontalOptions="End" VerticalOptions ="Center" Grid.Column="0" Grid.Row="12" CheckedChanged="chk_pa_checkedchanged"/>
+        <CheckBox x:Name="chk_pa" HorizontalOptions="End" VerticalOptions ="Center" Grid.Column="0" Grid.Row="12" CheckedChanged="chk_pa_checkedchanged">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="Color" Value="Gray" />
+                            </VisualState.Setters>
+                        </VisualState>
+
+                        <VisualState x:Name="IsChecked">
+                            <VisualState.Setters>
+                                <Setter Property="Color" Value="DodgerBlue" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </VisualStateManager.VisualStateGroups>
+        </CheckBox>
         <Label x:Name="lbl_pa" Text="Performance Assessment" VerticalOptions ="Center" FontSize="Medium" FontAttributes="Bold" HorizontalTextAlignment="Start" Grid.Column="1" Grid.Row="12" Grid.ColumnSpan="3"/>
 
         
