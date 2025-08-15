@@ -139,4 +139,13 @@ public partial class TermList : ContentPage
         // Stores the selected Term in a page-wide variable.
         SelectedTerm = (Term)cv_terms.SelectedItem;
     }
+
+    /*  This didn't work, because single taps stopped selecting a record.
+    private async void CollectionViewRow_DoubleTapped(object sender, TappedEventArgs e)
+    {
+        // Edits the selected term in a new page.
+        await Navigation.PushAsync(new TermEdit(SelectedTerm));   
+          
+    }
+    */
 }
