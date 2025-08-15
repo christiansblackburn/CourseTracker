@@ -286,7 +286,6 @@ public partial class CourseEdit : ContentPage
         // If save process was successful then...
         else
         {      
-        	// TODO queue notifications for the revised assessement.  
         	
             // Schedules a notification for the course's start date.  
             await PostNotification(
