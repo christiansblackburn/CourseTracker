@@ -48,7 +48,7 @@ namespace TermPlanner.Services
                 // await ResetFirstRun();
 
                 // Creates demo data if it's needed.  
-                await ConsiderDemoData(ExtraData: false, CollisionTest: false);
+                await ConsiderDemoData(ExtraData: true, CollisionTest: false, FakeTerms: false);
 
             }
 
@@ -123,8 +123,12 @@ namespace TermPlanner.Services
         /// </param>
         /// <param name="CollisionTest">(bool=false) Tests 6 possible types of term date 
         /// collisions.</param>
+        /// <param name="FakeTerms">(bool=false) Creates 15 additional terms each only 2 days long 
+        /// and back to back.</param>
         /// <returns>This only returns True if the demo data was utilized.</returns>
-        public static async Task<bool> ConsiderDemoData(bool ExtraData = false, bool CollisionTest = false)
+        public static async Task<bool> ConsiderDemoData(bool ExtraData = false, 
+                                                        bool CollisionTest = false, 
+                                                        bool FakeTerms = false)
         {
             // Used to make extra terms if needed.
             Term t_fake;
@@ -276,25 +280,31 @@ namespace TermPlanner.Services
                 // Creates a "Capstone" term.
                 await TermSaveIssue(t_cap);
 
-                // Loops through every other day in the month from 2 to 30.  
-                for (int int_day = 2; int_day < 31; int_day +=2)
-	            {
-                    // Converts int_day back to a number from 1-15.  
-                    int_fake = int_day / 2;
+                // If the user wants additional "fake" terms then...
+                if (FakeTerms)
+                { 
 
-                    // Creates a Term object with the title "Fake Term n" (where n is the count).  
-                    t_fake = new(
-                        Title: $"Fake Term {int_fake}",
-                        StartDate: new DateTime(2028, 7, int_day - 1),
-                        EndDate: new DateTime(2028, 7, int_day)
-                    );
+                    // Loops through every other day in the month from 2 to 30.  
+                    for (int int_day = 2; int_day < 31; int_day +=2)
+	                {
+                        // Converts int_day back to a number from 1-15.  
+                        int_fake = int_day / 2;
 
-                    // Saves the fake term.
-                    await TermSaveIssue(t_fake);
-            	}
-            	       	
-            	// Creates 5 additional classes for the given term.
-            	Course c_pcalc1 = new(
+                        // Creates a Term object with the title "Fake Term n" (where n is the count).  
+                        t_fake = new(
+                            Title: $"Fake Term {int_fake}",
+                            StartDate: new DateTime(2028, 7, int_day - 1),
+                            EndDate: new DateTime(2028, 7, int_day)
+                        );
+
+                        // Saves the fake term.
+                        await TermSaveIssue(t_fake);
+            	    }
+
+                }
+
+                // Creates 5 additional classes for the given term.
+                Course c_pcalc1 = new(
 	                TermID: t_gen.ID,
 	                StartDate: new DateTime(2025, 8, 1),
 	                EndDate: new DateTime(2025, 8, 31),
@@ -588,7 +598,8 @@ namespace TermPlanner.Services
             // Initiates error handling.
             try
             {
-                // TODO delete all the courses and course notes associated with the term.
+                // Deletes all the courses and notes associated with the input term ID.
+                await CoursesDeleteFromTerm(int_term_id: ID);
 
                 // Deletes the requested term
                 await conn.DeleteAsync<Term>(ID);
@@ -727,7 +738,8 @@ namespace TermPlanner.Services
             // Initiates error handling.
             try
             {
-                // TODO delete all the notes associated with the course.
+                // Deletes all the notes associated with the input course ID.
+                await NotesDeleteFromCourse(int_course_id: ID);
 
                 // Deletes the requested course
                 await conn.DeleteAsync<Course>(ID);
@@ -741,6 +753,31 @@ namespace TermPlanner.Services
                     $"Failed to delete the requested course: {ex.Message}"
                 );
             }
+        }
+
+
+        /// <summary>Deletes all the courses associated with the input term ID.  In addition, all 
+        /// the notes associated with each course are also deleted.
+        /// </summary>
+        /// <param name="int_term_id">Courses associated with this term ID deleted.</param>
+        public static async Task CoursesDeleteFromTerm(int int_term_id)
+        {
+            // Loops through each courses in the term and...
+            foreach (Course course in await CoursesInTerm(int_term_id))
+            {
+                // Deletes all the notes associated with the course.
+                await NotesDeleteFromCourse(int_course_id: course.ID);
+
+            }
+
+            // Deletes all the courses associated with the input term ID.
+            await conn.ExecuteAsync(
+                "delete " +
+                "from courses " +
+                "where TermID = ?;",
+                int_term_id
+            );
+
         }
 
 
@@ -859,6 +896,21 @@ namespace TermPlanner.Services
 
             // Returns the number of notes in the current course to the caller.
             return int_notes;
+        }
+
+
+        /// <summary>Deletes all the notes associated with the input course ID.</summary>
+        /// <param name="int_course_id">Notes associated with this course ID are deleted.</param>
+        public static async Task NotesDeleteFromCourse(int int_course_id)
+        {
+            // Deletes all the Notes for a given course ID.
+            await conn.ExecuteAsync(
+                "delete " +
+                "from notes " +
+                "where CourseID = ?;",
+                int_course_id
+            );
+
         }
 
 
