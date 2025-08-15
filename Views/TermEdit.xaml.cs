@@ -153,8 +153,6 @@ public partial class TermEdit : ContentPage
         // If the save operation completed successfully then...
         else
         {
-			// TODO Queue Notifications for the revised term.  
-
 			// Goes back to the Terms List page (main page).
 			await Navigation.PopAsync();
         }
