@@ -856,6 +856,19 @@ namespace TermPlanner.Services
 
 
         /// <summary>
+        /// Returns the ID of the last inserted row in whatever table was last modified. 
+        /// </summary>
+        public static async Task<int> LastInsertID()
+        {
+            // Stores the ID of the last inserted row in whatever table was last modified. 
+            int int_last_id = await conn.ExecuteScalarAsync<int>("Select last_insert_rowid();");
+
+            // Returns the ID of the last inserted row to the caller.
+            return int_last_id;
+        }
+
+
+        /// <summary>
         /// Returns all notes for the selected course sorted by the start date and title in a 
         /// list.
         /// </summary>
