@@ -78,7 +78,7 @@
 
 
         <Label x:Name="lbl_oa_title" Text="Title:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="9"/>
-        <Entry x:Name="ent_oa_title" IsEnabled="False" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="9" Grid.ColumnSpan="3"/>
+        <Entry x:Name="ent_oa_title" Text="" IsEnabled="False" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="9" Grid.ColumnSpan="3"/>
 
         <Label x:Name="lbl_oa_start_date" Text="Start Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="10"/>
         <DatePicker x:Name="dpr_oa_start" IsEnabled="False" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="10" Grid.ColumnSpan="3" >
@@ -128,7 +128,7 @@
         
 
         <Label x:Name="lbl_pa_title" Text="Title:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="13"/>
-        <Entry x:Name="ent_pa_title" IsEnabled="False" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="13" Grid.ColumnSpan="3"/>
+        <Entry x:Name="ent_pa_title" Text="" IsEnabled="False" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="13" Grid.ColumnSpan="3"/>
 
         <Label x:Name="lbl_pa_start_date" Text="Start Date:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="14"/>
         <DatePicker x:Name="dpr_pa_start" IsEnabled="False" VerticalOptions="Start" Date="{x:Static sys:DateTime.Now}" Grid.Column="1" Grid.Row="14" Grid.ColumnSpan="3" >
