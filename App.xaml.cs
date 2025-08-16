@@ -207,7 +207,7 @@ namespace TermPlanner
             // Asks the user if they want to discard their changes storing the answer as a boolean
             // (true = Yes).  
             bool discard = await cp_input.DisplayAlert(
-                title: "Discard note changes?",
+                title: $"Discard {str_item_type} changes?",
                 message: "Are you sure you want to discard any changes you made to the " +
                             $"{str_item_type}?",
                 accept: "Yes",
