@@ -195,7 +195,7 @@ public partial class CourseEdit : ContentPage
     /// the Edit Course page determine whether or not to prompt the user about unsaved changes 
     /// before leaving the page.  It's also used by save_course() to acquire the user’s input.
     /// </summary>
-    private async Task save_state()
+    private void save_state()
     {
         // Stores the updated course object's properties from all of the controls on the page. 
         crs_page.Title = ent_title.Text; 
@@ -263,7 +263,7 @@ public partial class CourseEdit : ContentPage
         }
 
         // Updates the page's course object with the values from each control on the page.
-        await save_state();
+        save_state();
 
         // OnAppearing() already made sure that trm_course is populated.  So there's no need for 
         // Visual Studio to warn that trm_course value might be null.  
