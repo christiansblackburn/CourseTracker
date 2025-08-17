@@ -28,23 +28,56 @@ namespace TermPlanner.Models
         public string Title { get; set; }
 
 
+        /// <summary>
+        /// This constructor is used an empty term with default values.
+        /// </summary>
         public Term()
         {
             ID = 0;
-            StartDate = DateTime.Now;
-            EndDate = DateTime.Now;
+            StartDate = DateTime.Today;
+            EndDate = DateTime.Today;
             Title = "";
 
         }
 
 
-        public Term(DateTime StartDate, DateTime EndDate, String Title)
+        /// <summary>
+        /// This constructor is used to create a deep copy of a term. This helps the [Cancel] 
+        /// button on the Edit Term page to know whether or not there are unsaved changes. 
+        /// </summary>
+        /// <param name="ID">(int) The term's ID.</param>
+        /// <param name="StartDate">(DateTime) The date the term starts.</param>
+        /// <param name="EndDate">(DateTime) The date the term ends.</param>
+        /// <param name="Title">The term's title.</param>
+        public Term(int ID, String Title, DateTime StartDate, DateTime EndDate)
         {
-            ID = 0;
+            this.ID = ID;
             this.StartDate = StartDate;
             this.EndDate = EndDate;
             this.Title = Title;
 
+        }
+
+
+        /// <summary>
+        /// Returns true if the current term is equal to another term, false otherwise.  This helps 
+        /// the [Cancel] button on the Edit Term page to know whether or not there are unsaved 
+        /// changes.
+        /// </summary>
+        public bool Equals(Term other)
+        {
+        	// Stores whether the terms are equal.  
+            bool bol_equal = false;
+
+			// If the other terms is null or any of its properties don't match false is stored, 
+			// otherwise it stores True.
+            bol_equal =  other != null & ID == other.ID &&
+                   StartDate == other.StartDate &&
+                   EndDate == other.EndDate &&
+                   Title == other.Title;
+			
+			// Let's the caller know whether or not the two terms match.	
+            return bol_equal;
         }
     }
 }
