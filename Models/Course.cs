@@ -178,7 +178,7 @@ namespace TermPlanner.Models
         /// helps the Edit Course page determine whether or not to prompt the user about unsaved 
         /// changes before leaving the page.
         ///</summary>
-        ///<param name="ID">(int) The ID of the course.  This is used to identify the course in the
+        ///<param name="ID">(int) The ID of the course.</param>
         ///<param name="TermID">(int) Specifies which Term this course will be a part of.
         ///</param>
         ///<param name="StartDate">(DateTime) The date the course starts.</param>
