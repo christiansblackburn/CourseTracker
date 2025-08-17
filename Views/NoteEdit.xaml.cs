@@ -9,7 +9,11 @@ public partial class NoteEdit : ContentPage
 #pragma warning disable IDE0044
 
     // Stores the course the page is interacting with.
-    private Note note;
+    private Note not_page;
+
+    // Stores the note's state before the user has a chance to make any changes using the on screen
+    // controls.  
+    private Note not_start;
 
 #pragma warning restore IDE0044
 
@@ -19,11 +23,18 @@ public partial class NoteEdit : ContentPage
         InitializeComponent();
 
         // Records the input note in a document-wide variable so other blocks can view it.  
-        this.note = note;
-	}
+        not_page = note;
+
+        // Stores the note's state before the user has a chance to make any changes using the on 
+        // screen controls.  
+        not_start = new Note(not_page.ID, not_page.CourseID, not_page.Title, not_page.Message, 
+                             not_page.DateModified);
+
+    }
+
 
 	/// <summary>This sets the default values for controls or loads in the current values if the 
-	/// user is editing a pre-existing note.
+	/// user is editing a pre-existing not_page.
 	/// </summary>
     protected override void OnAppearing()
     {
@@ -31,14 +42,14 @@ public partial class NoteEdit : ContentPage
         base.OnAppearing();
 
         // If the user is editing a record then...
-        if (note.ID != 0)
+        if (not_page.ID != 0)
         {
             // Sets the page's title.
             lbl_page_title.Text = "Edit Note";
 
         	// Updates the onscreen controls with the values for the note being edited.
-            ent_title.Text = note.Title.ToString();
-            edt_message.Text = note.Message.ToString();
+            ent_title.Text = not_page.Title.ToString();
+            edt_message.Text = not_page.Message.ToString();
 
             // TODO Display the note's current modification date in a label.
         }
@@ -64,16 +75,15 @@ public partial class NoteEdit : ContentPage
         if (await App.FieldEmpty(ent_title, ent_title.Text, "title", "note", this) 
             || await App.FieldEmpty(edt_message, edt_message.Text, "message", "note", this))
         {
-            // Avoids saving the invalid note.
+            // Avoids saving the invalid not_page.
             return;
         }
-
-        // Creates a new note object using the data the user entered.  
-        note.Title = ent_title.Text;
-        note.Message = edt_message.Text;
+		
+		// Updates the page's note object with any onscreen changes.
+        save_state();
 
         // Saves the note data and stores any error messages that might be returned.    
-        str_error = await DB.NoteSaveIssue(note);
+        str_error = await DB.NoteSaveIssue(not_page);
 
         // If something went wrong with the save process then...
         if (str_error != "")
@@ -97,9 +107,29 @@ public partial class NoteEdit : ContentPage
 
     private async void btn_cancel_clicked(object sender, EventArgs e)
     {
-        // Asks the user if they want to discard their changes in a Yes/ No dialog.  If they do
-        // then...
-        if (await App.DiscardChanges("note", this))
+        // Determines whether or not the user is allowed to leave this page.
+        bool bol_leave = false;
+
+        // Saves any onscreen changes the user has made to the note.
+        save_state();
+
+        // If there aren't any unsaved changes to the current note then...
+        if (not_page.Equals(not_start))
+        {
+            // Alows the user to leave the current page without any prompting.
+            bol_leave = true;
+        }
+
+        // If there are unsaved changes to the current note then...
+        else
+        { 
+            // Displays a dialog asking the user if they want to discard their changes saving true 
+            // if they click [Yes] or false if they click [No].
+            bol_leave = await App.DiscardChanges("note", this);
+        }
+
+        // If the user is allowed to leave the current page then...
+        if (bol_leave) 
         { 
             // Goes back to the Notes List page (main page), discarding any changes.
             await Navigation.PopAsync();
@@ -113,13 +143,23 @@ public partial class NoteEdit : ContentPage
         var shareRequest = new ShareTextRequest
         {
             Title = $"Share Note", 
-            Text =  $"Title: {note.Title}\n" +
-                    $"Message: {note.Message}\n" +
-                    $"Last Modified: {note.DateModified}",
+            Text =  $"Title: {not_page.Title}\n" +
+                    $"Message: {not_page.Message}\n" +
+                    $"Last Modified: {not_page.DateModified}",
         };
 
         // Shares the note text.
         await Microsoft.Maui.ApplicationModel.DataTransfer.Share.RequestAsync(shareRequest);
 
+    }
+
+    /// <summary>
+    /// Updates the page's note object with any onscreen changes.
+    /// </summary>
+    private void save_state()
+    {
+        // Updates the note object with the current values in the on screen controls.  
+        not_page.Title = ent_title.Text;
+        not_page.Message = edt_message.Text;
     }
 }
