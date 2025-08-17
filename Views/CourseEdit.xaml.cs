@@ -1,6 +1,7 @@
 using TermPlanner.Models;
 using TermPlanner.Services;
 using Plugin.LocalNotification;
+using System.Diagnostics;
 
 namespace TermPlanner.Views;
 
@@ -11,6 +12,9 @@ public partial class CourseEdit : ContentPage
 
     // Stores the course the page is interacting with.
     private Course crs_page;
+
+    // Stores the state of the course object when the page was first loaded. 
+    private Course crs_start;
 
 #pragma warning restore IDE0044
 
@@ -27,6 +31,11 @@ public partial class CourseEdit : ContentPage
         // Records the input course in a document-wide variable so other blocks can view it.  
         crs_page = course;
 
+        // Stores a deep copy of the state of the course object when the page was first loaded. 
+        crs_start = new Course(course.ID, course.TermID, course.StartDate, course.EndDate, 
+            course.Title, course.Status, course.Teacher, course.Phone, course.Email, 
+            course.OAEnabled, course.OATitle, course.OAStartDate, course.OAEndDate, 
+            course.PAEnabled, course.PATitle, course.PAStartDate, course.PAEndDate);
     }
 
 
@@ -37,6 +46,14 @@ public partial class CourseEdit : ContentPage
     {
         // Runs everything that would normally occur in OnAppearing
         base.OnAppearing();
+
+        // If the user is returning here after creating one or more notes then...
+        if (trm_course != null)
+        {
+            // Avoids a crash that only occurs if you're creating a new record and are forced to
+            // save it to make notes and then return back to this back after working with notes.
+            return;
+        }
 
         // Determines which term is associated with the course being added or edited.
         trm_course = await DB.TermByID(crs_page.TermID);
@@ -174,6 +191,42 @@ public partial class CourseEdit : ContentPage
 
 
     /// <summary>
+    /// Updates the page's course object with the values from each control on the page.  This helps 
+    /// the Edit Course page determine whether or not to prompt the user about unsaved changes 
+    /// before leaving the page.  It's also used by save_course() to acquire the user’s input.
+    /// </summary>
+    private async Task save_state()
+    {
+        // Stores the updated course object's properties from all of the controls on the page. 
+        crs_page.Title = ent_title.Text; 
+        crs_page.StartDate = dpr_start.Date;
+        crs_page.EndDate = dpr_end.Date;
+
+// There's no need for this warning, because I'm deliberately saving an empty string if no item is 
+// selected.
+#nullable disable
+
+        // If an item selected it stores the text of the selected item, otherwise it stores an 
+        // empty string.
+        crs_page.Status = pkr_status.SelectedItem != null ? pkr_status.SelectedItem.ToString() : "";
+        
+#nullable enable
+
+        crs_page.Teacher = ent_teacher.Text;
+        crs_page.Phone = ent_phone.Text;
+        crs_page.Email = ent_email.Text;
+        crs_page.OAEnabled = chk_oa.IsChecked;
+        crs_page.OATitle = ent_oa_title.Text;
+        crs_page.OAStartDate = dpr_oa_start.Date;
+        crs_page.OAEndDate = dpr_oa_end.Date;
+        crs_page.PAEnabled = chk_pa.IsChecked;
+        crs_page.PATitle = ent_pa_title.Text;
+        crs_page.PAStartDate = dpr_pa_start.Date;
+        crs_page.PAEndDate = dpr_pa_end.Date;
+    }
+
+
+    /// <summary>
     ///  This attempts to save the course. However, if there are any issues with the user's input 
     ///  the user is notified and the process ends prematurely.  If there are no observable issues
     ///  with the data then it tries to save the record. 
@@ -191,16 +244,16 @@ public partial class CourseEdit : ContentPage
         // Please note the Assessment titles are only verified if they've been enabled via their
         // checkboxes.
         if (await App.FieldEmpty(ent_title, ent_title.Text, "title", "course", this)
-            || await App.FieldEmpty(pkr_status, pkr_status.SelectedItem?.ToString(), "status", 
+            || await App.FieldEmpty(pkr_status, pkr_status.SelectedItem?.ToString(), "status",
                                     "course", this)
             || await App.FieldEmpty(ent_teacher, ent_teacher.Text, "name", "course", this)
             || await App.FieldEmpty(ent_phone, ent_phone.Text, "phone", "course", this)
             || await App.FieldEmpty(ent_email, ent_email.Text, "email", "course", this)
-            || (chk_oa.IsChecked 
-                && await App.FieldEmpty(ent_oa_title, ent_oa_title.Text, 
+            || (chk_oa.IsChecked
+                && await App.FieldEmpty(ent_oa_title, ent_oa_title.Text,
                                         "objective assessment title", "course", this))
-            || (chk_pa.IsChecked 
-                && await App.FieldEmpty(ent_pa_title, ent_pa_title.Text, 
+            || (chk_pa.IsChecked
+                && await App.FieldEmpty(ent_pa_title, ent_pa_title.Text,
                                         "performance assessment title", "course", this))
         )
         {
@@ -209,27 +262,8 @@ public partial class CourseEdit : ContentPage
             return false;
         }
 
-        // Stores the updated course object's properties from the controls.  
-        crs_page.StartDate = dpr_start.Date;
-        crs_page.EndDate = dpr_end.Date;
-        crs_page.Title = ent_title.Text;
-
-// The picker's value isn't read in unless it's already populated per the if clause above.  So 
-// there's no need for Visual Studio to warn that the picker's value might be null.  
-#nullable disable
-        crs_page.Status = pkr_status.SelectedItem.ToString();
-#nullable enable
-        crs_page.Teacher = ent_teacher.Text;
-        crs_page.Phone = ent_phone.Text;
-        crs_page.Email = ent_email.Text;
-        crs_page.OAEnabled = chk_oa.IsChecked;
-        crs_page.OATitle = ent_oa_title.Text;
-        crs_page.OAStartDate = dpr_oa_start.Date;
-        crs_page.OAEndDate = dpr_oa_end.Date;
-        crs_page.PAEnabled = chk_pa.IsChecked;
-        crs_page.PATitle = ent_pa_title.Text;
-        crs_page.PAStartDate = dpr_pa_start.Date;
-        crs_page.PAEndDate = dpr_pa_end.Date;
+        // Updates the page's course object with the values from each control on the page.
+        await save_state();
 
         // OnAppearing() already made sure that trm_course is populated.  So there's no need for 
         // Visual Studio to warn that trm_course value might be null.  
@@ -347,6 +381,13 @@ public partial class CourseEdit : ContentPage
                 );
             }
 
+            // Updates the ID of the course object.
+            crs_page.ID = await DB.LastInsertID();
+
+            // Updates the starting course object with the values from the last time it was saved
+            // (just now).
+            crs_start = await DB.CourseByID(crs_page.ID);
+            
             // Let's the caller know the save operation completed successfully.
             return true;
         }
@@ -355,11 +396,30 @@ public partial class CourseEdit : ContentPage
 
     private async void btn_cancel_clicked(object sender, EventArgs e)
     {
-        // Asks the user if they want to discard their changes in a Yes/ No dialog.  If they do
-        // then...
-        if (await App.DiscardChanges("course", this))
+        // Allows the user leave this page without saving any changes.
+        bool bol_leave = false;
+
+        // Updates the page's course object with the values from each control on the page.
+        save_state();
+
+        // If the course hasn't been modified since the last time it was saved then...
+        if (crs_page.Equals(crs_start))
         {
-            
+            // Allows the user to leave this page without being prompted.
+            bol_leave = true;
+        }
+
+        // If the course has unsaved changes then...
+        else
+        {
+            // Asks the user if they want to discard their changes in a Yes/ No dialog, only 
+            // storing true if they click [Yes].
+            bol_leave = await App.DiscardChanges("course", this);
+        }
+
+        // If the user is allowed to leave this page then...
+        if (bol_leave)
+        {
             // Goes back to the Terms List page (main page), discarding any changes.
             await Navigation.PopAsync();
         }
