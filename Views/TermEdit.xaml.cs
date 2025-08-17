@@ -7,7 +7,10 @@ namespace TermPlanner.Views;
 public partial class TermEdit : ContentPage
 {
 	// Stores the term the page is interacting with.
-	private Term? trm_page;
+	private Term trm_page;
+
+    // Stores the starting state of the term before its modified using on screen controls.
+    private Term trm_start;
 
 	public TermEdit(Term? _term)
 	{
@@ -16,11 +19,16 @@ public partial class TermEdit : ContentPage
 
 		// Records the input term in a document-wide variable so other blocks can view it.  
         trm_page = _term;
-	}
 
-	/// <summary>This sets the default values for controls or loads in the current values if the 
-	/// user is editing a pre-existing term.
-	/// </summary>
+        // If the user is creating a new term (the variable is null) make sure it's an empty term
+        // object.
+        trm_page ??= new Term();
+
+    }
+
+    /// <summary>This sets the default values for controls or loads in the current values if the 
+    /// user is editing a pre-existing term.
+    /// </summary>
     protected async override void OnAppearing()
     {
         // Runs everything that would normally occur in OnAppearing
@@ -32,10 +40,6 @@ public partial class TermEdit : ContentPage
             // Sets the page's title.
             lbl_page_title.Text = "Edit Term";
 
-        	// Updates the onscreen controls with the values for the term being edited.
-            ent_title.Text = trm_page.Title.ToString();
-            dpr_start.Date = trm_page.StartDate;
-            dpr_end.Date = trm_page.EndDate;
         }
 
         // If the user is creating a new record then...
@@ -57,7 +61,7 @@ public partial class TermEdit : ContentPage
             dt_start = dt_start.AddDays(1);
 
             // Sets the starting date for creating a new term to this unobstructed date.
-            dpr_start.Date = dt_start.Date;
+            trm_page.StartDate = dt_start.Date;
 
             // Sets the ending date roughly 6 months after the starting date.  
             dt_end = dt_start.AddDays(180);
@@ -69,9 +73,24 @@ public partial class TermEdit : ContentPage
             dt_end = new DateTime(dt_end.Year, dt_end.Month, int_last_day);
 
             // Sets the ending date for creating a new term to this unobstructed date.
-            dpr_end.Date = dt_end.Date;
+            trm_page.EndDate = dt_end.Date;
         }
-        
+
+        // Updates the onscreen controls with the values for the term being edited.
+        ent_title.Text = trm_page.Title.ToString();
+        dpr_start.Date = trm_page.StartDate;
+        dpr_end.Date = trm_page.EndDate;
+
+        // Makes a copy of the term's starting values for comparison when the user tries to leave
+        // the page.
+        trm_start = new Term
+        {
+            ID = trm_page.ID,
+            StartDate = trm_page.StartDate,
+            EndDate = trm_page.EndDate,
+            Title = trm_page.Title
+        };
+
         // Places focus on the top and left-most control.
         ent_title.Focus();
     }
@@ -97,26 +116,8 @@ public partial class TermEdit : ContentPage
             return;
         }
 
-        // If the user is adding a new term (the term will be null if the user has never saved 
-        // before otherwise it'll have an ID of zero) then...
-        if (trm_page == null || trm_page.ID == 0)
-        {
-            // Creates a new term object using the data the user entered.  
-            trm_page = new(
-                StartDate: dpr_start.Date,
-                EndDate: dpr_end.Date,
-                Title: ent_title.Text
-            );
-        }
-
-        // If the user is editing an old term then...
-        else
-        {
-            // Stores the updated term object's properties from the controls.  
-            trm_page.StartDate = dpr_start.Date;
-            trm_page.EndDate = dpr_end.Date;
-            trm_page.Title = ent_title.Text;
-        }
+        // Saves the current values in the onscreen controls to the page's term object.
+        save_state();
 
         // If the Term is 1 day long then...
         if (trm_page.StartDate == trm_page.EndDate)
@@ -161,13 +162,45 @@ public partial class TermEdit : ContentPage
 
     private async void btn_cancel_clicked(object sender, EventArgs e)
     {
-        // Asks the user if they want to discard their changes in a Yes/ No dialog.  If they do
-        // then...
-        if (await App.DiscardChanges("term", this))
+        // Determines whether not the user is allowed to leave the page without saving.
+        bool bol_leave = false;
+
+        // Saves the current values in the onscreen controls to the page's term object.
+        save_state();
+
+        // If there aren't any unsaved modifications to the term then...
+        if (trm_page.Equals(trm_start))
+        {
+            // Allows the user to leave the page without any prompts.  
+            bol_leave = true;
+        }
+
+        // If there are unsaved modifications to the term then...
+        else
+        {
+            // Asks the user if they want to leave without saving their changes and if they click
+            // [Yes] this stores true.
+            bol_leave = await App.DiscardChanges("term", this);
+        }
+
+        // If the user is allowed or opted to leave then...
+        if (bol_leave)
         {
             
             // Goes back to the Terms List page (main page), discarding any changes.
             await Navigation.PopAsync();
         }
+    }
+
+
+    /// <summary>
+    /// Saves the current values in the onscreen controls to the page's term object.
+    /// </summary>
+    private void save_state()
+    {
+        // Saves the current values in the onscreen controls to the term object.
+        trm_page.Title = ent_title.Text;
+        trm_page.StartDate = dpr_start.Date;
+        trm_page.EndDate = dpr_end.Date;
     }
 }
