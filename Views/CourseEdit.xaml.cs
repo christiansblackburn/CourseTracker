@@ -30,12 +30,6 @@ public partial class CourseEdit : ContentPage
 
         // Records the input course in a document-wide variable so other blocks can view it.  
         crs_page = course;
-
-        // Stores a deep copy of the state of the course object when the page was first loaded. 
-        crs_start = new Course(course.ID, course.TermID, course.StartDate, course.EndDate, 
-            course.Title, course.Status, course.Teacher, course.Phone, course.Email, 
-            course.OAEnabled, course.OATitle, course.OAStartDate, course.OAEndDate, 
-            course.PAEnabled, course.PATitle, course.PAStartDate, course.PAEndDate);
     }
 
 
@@ -72,8 +66,6 @@ public partial class CourseEdit : ContentPage
 
         	// Updates the onscreen controls with the values for the course being edited.
             ent_title.Text = crs_page.Title.ToString();
-            dpr_start.Date = crs_page.StartDate;
-            dpr_end.Date = crs_page.EndDate;
             pkr_status.SelectedItem = crs_page.Status.ToString();
             ent_teacher.Text = crs_page.Teacher.ToString();  
             ent_phone.Text = crs_page.Phone.ToString();
@@ -82,14 +74,11 @@ public partial class CourseEdit : ContentPage
 			// Populates the objective assessment related controls.
             chk_oa.IsChecked = crs_page.OAEnabled;
             ent_oa_title.Text = crs_page.OATitle.ToString();
-            dpr_oa_start.Date = crs_page.OAStartDate;
-            dpr_oa_end.Date = crs_page.OAEndDate;
-            
+         
             // Populates the performance assessment related controls.
             chk_pa.IsChecked = crs_page.PAEnabled;
             ent_pa_title.Text = crs_page.PATitle.ToString();
-            dpr_pa_start.Date = crs_page.PAStartDate;
-            dpr_pa_end.Date = crs_page.PAEndDate;
+            
         }
 
         // If the user is creating a new course then...
@@ -108,7 +97,7 @@ public partial class CourseEdit : ContentPage
             int int_last_day;
 
             // Sets the starting date for creating a new course.
-            dpr_start.Date = dt_start.Date;
+            crs_page.StartDate = dt_start.Date;
 
             // Sets the ending date roughly 2 months after the starting date.  
             dt_end = dt_start.AddDays(58);
@@ -120,20 +109,34 @@ public partial class CourseEdit : ContentPage
             dt_end = new DateTime(dt_end.Year, dt_end.Month, int_last_day);
 
             // Sets the ending date for creating a new course to this unobstructed date.
-            dpr_end.Date = dt_end.Date;
+            crs_page.EndDate = dt_end.Date;
 
             // Sets the default start and end dates for the objective assessment to the date the
             // class starts.  
-            dpr_oa_start.Date = dt_start.Date;
-            dpr_oa_end.Date = dt_start.Date;
+            crs_page.OAStartDate = dt_start.Date;
+            crs_page.OAEndDate = dt_start.Date;
 
             // Sets the default start and end dates for the performance assessment to the date the
             // class ends.  
-            dpr_pa_start.Date = dt_end.Date;
-            dpr_pa_end.Date = dt_end.Date;
+            crs_page.PAStartDate = dt_end.Date;
+            crs_page.PAEndDate = dt_end.Date;
 
         }
         
+        // Updates all the course's DatePicker controls with their current values.
+		dpr_start.Date = crs_page.StartDate;
+		dpr_end.Date = crs_page.EndDate;
+		dpr_oa_start.Date = crs_page.OAStartDate;
+		dpr_oa_end.Date = crs_page.OAEndDate;
+		dpr_pa_start.Date = crs_page.PAStartDate;
+		dpr_pa_end.Date = crs_page.PAEndDate;
+
+        // Stores a deep copy of the state of the course object when the page was first loaded. 
+        crs_start = new Course(crs_page.ID, crs_page.TermID, crs_page.StartDate, crs_page.EndDate,
+            crs_page.Title, crs_page.Status, crs_page.Teacher, crs_page.Phone, crs_page.Email,
+            crs_page.OAEnabled, crs_page.OATitle, crs_page.OAStartDate, crs_page.OAEndDate,
+            crs_page.PAEnabled, crs_page.PATitle, crs_page.PAStartDate, crs_page.PAEndDate);
+
         // Places focus on the top and left-most control.
         ent_title.Focus();
     }
