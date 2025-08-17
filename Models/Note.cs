@@ -39,7 +39,10 @@ namespace TermPlanner.Models
             DateModified = DateTime.Now;
         }
 
-        // This defines a new note that would get populated on the NoteEdit page.
+        /// <summary>
+        /// This defines a new note that would get populated on the NoteEdit page.
+        /// </summary>
+        /// <param name="CourseID">(int) The ID of the course this note is about.</param>
         public Note(int CourseID)
         {
             ID = 0;
@@ -49,7 +52,12 @@ namespace TermPlanner.Models
             DateModified = DateTime.Now;    
         }
 
-        // This is for synthetic note creation for testing purposes.  
+        /// <summary>
+        /// This constructor is for synthetic note creation. 
+        /// </summary>
+        /// <param name="CourseID">(int) The ID of the course this note is about.</param>
+        /// <param name="Title">(string) The note's title.</param>
+        /// <param name="Message">(string) The note's main message.</param>
         public Note(int CourseID, String Title, string Message)
         {
             ID = 0;
@@ -59,5 +67,49 @@ namespace TermPlanner.Models
             DateModified = DateTime.Now;
 
         }
+
+
+        /// <summary>
+        /// This contstructor is used to create a deep copy of a given note.  This helps the Note 
+        /// Edit page know whether or not there are unsaved changes when the user clicks the 
+        /// [Cancel] button.
+        /// </summary>
+        /// param name="ID">(int) The ID of the note.</param>
+        /// <param name="CourseID">(int) The ID of the course this note is about.</param>
+        /// <param name="Title">(string) The note's title.</param>
+        /// <param name="Message">(string) The note's main message.</param>
+        public Note(int ID, int CourseID, String Title, string Message, DateTime DateModified)
+        {
+            this.ID = ID;
+            this.CourseID = CourseID;
+            this.Title = Title;
+            this.Message = Message;
+            this.DateModified = DateModified;
+
+        }
+
+
+        /// <summary>
+        /// This function only returns true if the two Note objects are an exact match.
+        /// </summary>
+        /// <param name="other">(Note) The note to compare to this one.</param>
+        public bool Equals(Note other)
+        {
+            // Stores whether or not the two notes are equal.  
+            bool bol_equal = false;
+
+            // Records whether or not the two notes are equal.  The first check makes sure the
+            // other object isn't null, because it could be and trying to read properties from 
+            // nothing is going to crash. 
+            bol_equal = other != null
+                && other.ID == ID
+                && other.DateModified == DateModified 
+                && other.Title == Title 
+                && other.Message == Message;
+
+            // Let's the caller know whether or not the two notes are equal.
+            return bol_equal;
+        }
+
     }
 }
