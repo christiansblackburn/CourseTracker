@@ -274,24 +274,25 @@ namespace TermPlanner.Models
             bool bol_equal = false;
 
             // Returns true only if all the properties are equal between this course and the
-            // other.
-            bol_equal = ID == other.ID &&
-                   TermID == other.TermID &&
-                   StartDate == other.StartDate &&
-                   EndDate == other.EndDate &&
-                   Title == other.Title &&
-                   Status == other.Status &&
-                   Teacher == other.Teacher &&
-                   Phone == other.Phone &&
-                   Email == other.Email &&
-                   OAEnabled == other.OAEnabled &&
-                   OATitle == other.OATitle &&
-                   OAStartDate == other.OAStartDate &&
-                   OAEndDate == other.OAEndDate &&
-                   PAEnabled == other.PAEnabled &&
-                   PATitle == other.PATitle &&
-                   PAStartDate == other.PAStartDate &&
-                   PAEndDate == other.PAEndDate;
+            // other.  The first check is to make sure the other course isn't in fact null.  
+            bol_equal = other != null 
+                && ID == other.ID 
+                && TermID == other.TermID 
+                && StartDate == other.StartDate 
+                && EndDate == other.EndDate 
+                && Title == other.Title 
+                && Status == other.Status 
+                && Teacher == other.Teacher 
+                && Phone == other.Phone 
+                && Email == other.Email 
+                && OAEnabled == other.OAEnabled 
+                && OATitle == other.OATitle 
+                && OAStartDate == other.OAStartDate 
+                && OAEndDate == other.OAEndDate 
+                && PAEnabled == other.PAEnabled 
+                && PATitle == other.PATitle 
+                && PAStartDate == other.PAStartDate 
+                && PAEndDate == other.PAEndDate;
 
 			// Returns whether or not the two courses are equal to the caller.
             return bol_equal;
