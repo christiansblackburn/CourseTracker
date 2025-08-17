@@ -14,11 +14,11 @@
 
     <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="0.25*,*,50">
         <Label x:Name="lbl_title" Text="Title:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="0"/>
-        <Entry x:Name="ent_title" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="3"/>
+        <Entry x:Name="ent_title" Text="" FontSize="Medium" MaxLength="100" VerticalOptions="Start" Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="3"/>
 
         <Label x:Name="lbl_message" Text="Message:" FontSize="Medium" FontAttributes="Bold" Grid.Column="0" Grid.Row="1"/>
 
-        <Editor x:Name="edt_message" FontSize="Medium" MaxLength="8192" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="3"
+        <Editor x:Name="edt_message" Text="" FontSize="Medium" MaxLength="8192" Grid.Column="1" Grid.Row="1" Grid.ColumnSpan="3"
               
                 HorizontalTextAlignment="Start" VerticalTextAlignment="Start" 
                 VerticalOptions="Fill" HorizontalOptions="Fill" 
