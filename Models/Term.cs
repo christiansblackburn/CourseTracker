@@ -29,7 +29,7 @@ namespace TermPlanner.Models
 
 
         /// <summary>
-        /// This constructor is used an empty term with default values.
+        /// This constructor creates an empty term with default values.
         /// </summary>
         public Term()
         {
@@ -41,6 +41,21 @@ namespace TermPlanner.Models
         }
 
 
+		/// <summary>
+        /// This constructor is used to create synthetic terms in DB.ConsiderDemoData().
+        /// </summary>
+        /// <param name="StartDate">(DateTime) The date the term starts.</param>
+        /// <param name="EndDate">(DateTime) The date the term ends.</param>
+        /// <param name="Title">The term's title.</param>
+        public Term(String Title, DateTime StartDate, DateTime EndDate)
+        {
+            ID = 0;
+			this.Title = Title;
+            this.StartDate = StartDate;
+            this.EndDate = EndDate;
+
+        }
+        
         /// <summary>
         /// This constructor is used to create a deep copy of a term. This helps the [Cancel] 
         /// button on the Edit Term page to know whether or not there are unsaved changes. 
