@@ -58,10 +58,10 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-        <Button x:Name="btn_courses" Text="Courses" Grid.Column="0" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#615FFF" Clicked="btn_courses_Clicked"/>
-        <Button x:Name="btn_add" Text="Add" Grid.Column="1" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#37BC7D" Clicked="btn_add_Clicked"/>
-        <Button x:Name="btn_edit" Text="Edit" Grid.Column="2" Grid.Row="1" FontAttributes="Bold" FontSize="Medium" BackgroundColor="#FF692A" Clicked="btn_edit_Clicked"/>
-        <Button x:Name="btn_delete" Text="Delete" Grid.Column="3" Grid.Row="1" FontAttributes="Bold" FontSize="Medium"  BackgroundColor="#FF2056" Clicked="btn_delete_Clicked"/>
-    </Grid>
+        <Button x:Name="btn_courses" Text="Courses" TextColor="Black" ImageSource="courses_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="0" Grid.Row="1" FontAttributes="Bold" FontSize="Small" BorderColor="DodgerBlue" BorderWidth="0" BackgroundColor="LightBlue" Clicked="btn_courses_Clicked"/>
+        <Button x:Name="btn_add" Text="Add" TextColor="Black" ImageSource="add_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="1" Grid.Row="1" FontAttributes="Bold" FontSize="Small" BorderColor="LimeGreen" BorderWidth="0" BackgroundColor="LightGreen" Clicked="btn_add_Clicked"/>
+        <Button x:Name="btn_edit" Text="Edit" TextColor="Black" ImageSource="edit_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="2" Grid.Row="1" FontAttributes="Bold" FontSize="Small" BorderColor="Peru" BorderWidth="0" BackgroundColor="PeachPuff" Clicked="btn_edit_Clicked"/>
+        <Button x:Name="btn_delete" Text="Delete" TextColor="Black" ImageSource="delete_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="3" Grid.Row="1" FontAttributes="Bold" FontSize="Small" BorderColor="LightCoral" BorderWidth="0" BackgroundColor="LightPink" Clicked="btn_delete_Clicked"/>
+    </Grid> 
 
 </ContentPage>
