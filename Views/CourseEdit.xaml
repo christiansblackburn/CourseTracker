@@ -154,10 +154,11 @@
             </DatePicker.MinimumDate>
         </DatePicker>
 
-        <Button x:Name="btn_notes" Text="Notes" BackgroundColor="#1e90ff" Grid.Column="0" Grid.Row="16" Clicked="btn_notes_clicked"/>
+        <Button x:Name="btn_notes" Text="Notes" TextColor="Black" ImageSource="accessories_text_editor.png" ContentLayout="Left, 0" Padding="2" Grid.Column="0" Grid.Row="16" FontAttributes="Bold" FontSize="Small" BorderColor="DodgerBlue" BorderWidth="0" BackgroundColor="LightBlue" Clicked="btn_notes_clicked"/>
+		<!-- Empty column/button space --> 
+        <Button x:Name="btn_save" Text="Save" TextColor="Black" ImageSource="save_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="2" Grid.Row="16" FontAttributes="Bold" FontSize="Small" BorderColor="LimeGreen" BorderWidth="0" BackgroundColor="LightGreen" Clicked="btn_save_clicked"/>
+        <Button x:Name="btn_cancel" Text="Cancel" TextColor="Black" ImageSource="cancel_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="3" Grid.Row="16" FontAttributes="Bold" FontSize="Small" BorderColor="LightCoral" BorderWidth="0" BackgroundColor="LightPink" Clicked="btn_cancel_clicked"/>
 
-        <Button x:Name="btn_save" Text="Save" BackgroundColor="ForestGreen" Grid.Column="2" Grid.Row="16" Clicked="btn_save_clicked" />
-        <Button x:Name="btn_cancel" Text="Cancel" BackgroundColor="Red" Grid.Column="3" Grid.Row="16" Clicked="btn_cancel_clicked" />
-        
+
     </Grid>
 </ContentPage>
