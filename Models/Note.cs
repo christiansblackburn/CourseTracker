@@ -74,7 +74,7 @@ namespace TermPlanner.Models
         /// Edit page know whether or not there are unsaved changes when the user clicks the 
         /// [Cancel] button.
         /// </summary>
-        /// param name="ID">(int) The ID of the note.</param>
+        /// <param name="ID">(int) The ID of the note.</param>
         /// <param name="CourseID">(int) The ID of the course this note is about.</param>
         /// <param name="Title">(string) The note's title.</param>
         /// <param name="Message">(string) The note's main message.</param>
