@@ -5,7 +5,7 @@
              xmlns:sys="clr-namespace:System;assembly=mscorlib"
              Title="Add-Edit Note"
              HideSoftInputOnTapped="True">
-    
+
     <NavigationPage.HasBackButton>False</NavigationPage.HasBackButton>
 
     <NavigationPage.TitleView>
@@ -24,11 +24,11 @@
                 VerticalOptions="Fill" HorizontalOptions="Fill" 
                 IsSpellCheckEnabled="True"
         />
-        <!-- HeightRequest="250"-->
 
-        <Button x:Name="btn_share" Text="Share" BackgroundColor="#615FFF" Grid.Column="0" Grid.Row="3" Clicked="btn_share_clicked" />
-        <!-- Empty column/button space -->
-        <Button x:Name="btn_save" Text="Save" BackgroundColor="ForestGreen" Grid.Column="2" Grid.Row="3" Clicked="btn_save_clicked" />
-        <Button x:Name="btn_cancel" Text="Cancel" BackgroundColor="Red" Grid.Column="3" Grid.Row="3" Clicked="btn_cancel_clicked" />
+        <Button x:Name="btn_share" Text="Share" TextColor="Black" ImageSource="share_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="0" Grid.Row="3" FontAttributes="Bold" FontSize="Small" BorderColor="DodgerBlue" BorderWidth="0" BackgroundColor="LightBlue" Clicked="btn_share_clicked"/>
+		<!-- Empty column/button space -->
+        <Button x:Name="btn_save" Text="Save" TextColor="Black" ImageSource="save_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="2" Grid.Row="3" FontAttributes="Bold" FontSize="Small" BorderColor="LimeGreen" BorderWidth="0" BackgroundColor="LightGreen" Clicked="btn_save_clicked"/>
+        <Button x:Name="btn_cancel" Text="Cancel" TextColor="Black" ImageSource="cancel_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="3" Grid.Row="3" FontAttributes="Bold" FontSize="Small" BorderColor="LightCoral" BorderWidth="0" BackgroundColor="LightPink" Clicked="btn_cancel_clicked"/>
+
     </Grid>
 </ContentPage>
