@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:cc="http://creativecommons.org/ns#" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:svg="http://www.w3.org/2000/svg" xmlns:ns1="http://sozi.baierouge.fr" id="svg3000" sodipodi:docname="New document 1" viewBox="0 0 832.56 832.56" version="1.1" inkscape:version="0.47 r22583">
+  <defs id="defs3002">
+    <filter id="filter3960" color-interpolation-filters="sRGB" inkscape:collect="always">
+      <feGaussianBlur id="feGaussianBlur3962" stdDeviation="15.192694" inkscape:collect="always"/>
+    </filter>
+    <linearGradient id="linearGradient3972" y2="401.81" xlink:href="#linearGradient3966" gradientUnits="userSpaceOnUse" x2="-747.51" y1="1379.7" x1="-751.55" inkscape:collect="always"/>
+    <linearGradient id="linearGradient3966" inkscape:collect="always">
+      <stop id="stop3968" style="stop-color:#ffdd55" offset="0"/>
+      <stop id="stop3970" style="stop-color:#ffeeaa" offset="1"/>
+    </linearGradient>
+    <filter id="filter4008" color-interpolation-filters="sRGB" inkscape:collect="always">
+      <feGaussianBlur id="feGaussianBlur4010" stdDeviation="3.5770763" inkscape:collect="always"/>
+    </filter>
+    <filter id="filter4022" color-interpolation-filters="sRGB" inkscape:collect="always">
+      <feGaussianBlur id="feGaussianBlur4024" stdDeviation="1.7885381" inkscape:collect="always"/>
+    </filter>
+    <linearGradient id="linearGradient3053" y2="1213.5" gradientUnits="userSpaceOnUse" y1="1294.8" x2="-488.91" x1="-414.67" inkscape:collect="always">
+      <stop id="stop4028" style="stop-color:#ffdd55" offset="0"/>
+      <stop id="stop4034" style="stop-color:#ffeeaa" offset=".5"/>
+      <stop id="stop4030" style="stop-color:#ffdd55" offset="1"/>
+    </linearGradient>
+  </defs>
+  <sodipodi:namedview id="base" bordercolor="#666666" inkscape:pageshadow="2" inkscape:window-y="-8" pagecolor="#ffffff" inkscape:window-height="706" inkscape:window-maximized="1" inkscape:zoom="0.34794922" inkscape:window-x="-8" showgrid="false" borderopacity="1.0" inkscape:current-layer="layer1" inkscape:cx="592.08341" inkscape:cy="205.27135" inkscape:window-width="1280" inkscape:pageopacity="0.0" inkscape:document-units="px"/>
+  <g id="layer1" inkscape:label="Layer 1" inkscape:groupmode="layer" transform="translate(18.855 -18.928)">
+    <g id="g4036" transform="translate(1092.5 -570.59)">
+      <rect id="rect3958" style="filter:url(#filter3960);fill:#000000" height="759.63" width="759.63" y="625.98" x="-1074.9"/>
+      <rect id="rect3956" style="fill:url(#linearGradient3972)" height="759.63" width="759.63" y="615.98" x="-1082.9"/>
+      <rect id="rect3964" style="fill:#ffeeaa" height="125.26" width="759.63" y="615.98" x="-1082.9"/>
+      <path id="path3990" style="filter:url(#filter4008);fill:#000000" d="m-500.49 1197.6 0.0442 1.1932c17.96 57.277 21.099 118.21 9.3913 176.75l0.0442 0.9281 84.698-84.698 84.654-84.654c-59.071 11.942-120.6 8.7788-178.37-9.5018l-0.46401-0.022z"/>
+      <path id="rect3984" style="fill:url(#linearGradient3972)" d="m-1082.9 615.97v759.66h591.31l168.31-168.28v-591.38h-759.62z"/>
+      <path id="path4020" style="filter:url(#filter4022);fill:#000000" transform="matrix(.97306 0 0 .97306 -11.133 34.657)" d="m-502.63 1196.9 0.0442 1.1932c17.96 57.277 21.099 118.21 9.3913 176.75l0.0442 0.9281 84.698-84.698 84.654-84.654c-59.071 11.942-120.6 8.7788-178.37-9.5018l-0.46401-0.022z"/>
+      <path id="path3974" style="fill:url(#linearGradient3053)" d="m-502.63 1196.9 0.0442 1.1932c17.96 57.277 21.099 118.21 9.3913 176.75l0.0442 0.9281 84.698-84.698 84.654-84.654c-59.071 11.942-120.6 8.7788-178.37-9.5018l-0.46401-0.022z"/>
+    </g>
+  </g>
+  <metadata>
+    <rdf:RDF>
+      <cc:Work>
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+        <cc:license rdf:resource="http://creativecommons.org/licenses/publicdomain/"/>
+        <dc:publisher>
+          <cc:Agent rdf:about="http://openclipart.org/">
+            <dc:title>Openclipart</dc:title>
+          </cc:Agent>
+        </dc:publisher>
+        <dc:title>Sticky Note</dc:title>
+        <dc:date>2010-04-19T17:10:22</dc:date>
+        <dc:description>Sticky Note</dc:description>
+        <dc:source>https://openclipart.org/detail/48931/sticky-note-by-sheikh_tuhin</dc:source>
+        <dc:creator>
+          <cc:Agent>
+            <dc:title>sheikh_tuhin</dc:title>
+          </cc:Agent>
+        </dc:creator>
+        <dc:subject>
+          <rdf:Bag>
+            <rdf:li>note</rdf:li>
+            <rdf:li>office</rdf:li>
+            <rdf:li>post-it</rdf:li>
+            <rdf:li>sticky note</rdf:li>
+          </rdf:Bag>
+        </dc:subject>
+      </cc:Work>
+      <cc:License rdf:about="http://creativecommons.org/licenses/publicdomain/">
+        <cc:permits rdf:resource="http://creativecommons.org/ns#Reproduction"/>
+        <cc:permits rdf:resource="http://creativecommons.org/ns#Distribution"/>
+        <cc:permits rdf:resource="http://creativecommons.org/ns#DerivativeWorks"/>
+      </cc:License>
+    </rdf:RDF>
+  </metadata>
+</svg>

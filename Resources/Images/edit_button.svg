@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   id="svg2"
+   sodipodi:docname="edit pencil.svg"
+   viewBox="0 0 1200 1200"
+   version="1.1"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   width="1200"
+   height="1200"
+   inkscape:export-filename="edit pencil 22.png"
+   inkscape:export-xdpi="1.76"
+   inkscape:export-ydpi="1.76"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs
+     id="defs4">
+    <filter
+       id="filter3774"
+       height="1.2375509"
+       width="1.246487"
+       y="-0.11877543"
+       x="-0.12324352"
+       inkscape:collect="always">
+      <feGaussianBlur
+         id="feGaussianBlur3776"
+         stdDeviation="47.403534"
+         inkscape:collect="always" />
+    </filter>
+    <linearGradient
+       id="linearGradient3778"
+       y2="334.60999"
+       gradientUnits="userSpaceOnUse"
+       x2="920.79999"
+       gradientTransform="matrix(0.68396,0,0,0.68396,35.47,403.51)"
+       y1="-176.74001"
+       x1="413.57001"
+       inkscape:collect="always">
+      <stop
+         id="stop3731"
+         style="stop-color:#f1dbdb"
+         offset="0" />
+      <stop
+         id="stop3733"
+         style="stop-color:#8a8a8a;stop-opacity:0"
+         offset="1" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient3780"
+       y2="-203.97"
+       gradientUnits="userSpaceOnUse"
+       x2="567.12"
+       gradientTransform="matrix(0.68396,0,0,0.68396,35.47,403.51)"
+       y1="177.02"
+       x1="944.56"
+       inkscape:collect="always">
+      <stop
+         id="stop3741"
+         style="stop-color:#805050"
+         offset="0" />
+      <stop
+         id="stop3743"
+         style="stop-color:#fff3f3"
+         offset="1" />
+    </linearGradient>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     bordercolor="#666666"
+     inkscape:pageshadow="2"
+     inkscape:window-y="-11"
+     pagecolor="#ffffff"
+     inkscape:window-height="2066"
+     inkscape:window-maximized="1"
+     inkscape:zoom="1.7360319"
+     inkscape:window-x="-11"
+     showgrid="false"
+     borderopacity="1.0"
+     inkscape:current-layer="layer1"
+     inkscape:cx="371.82497"
+     inkscape:cy="434.03581"
+     inkscape:window-width="3840"
+     inkscape:pageopacity="0.0"
+     inkscape:document-units="px"
+     inkscape:showpageshadow="2"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1" />
+  <g
+     id="layer1"
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer">
+    <g
+       id="g1"
+       transform="matrix(1.5241754,0,0,1.481295,42.185866,-275.79944)">
+      <path
+         id="path3747"
+         style="fill:#040404;filter:url(#filter3774)"
+         d="M 675.33,54.63 C 629.897,54.5398 593.754,75.453 569.49,95.568 l -13.625,-13.719 -174.62,178.62 16.438,16.562 -404.16,408.53 -3,-0.3125 c 0,0 -0.015,0.78124 0,2.0938 l -1.4063,0.15625 v 166.47 131.28 h 144.84 131.47 c 12.05,1.6968 22.25,0 22.25,0 v -1.3438 l 409.81,-404.94 14.125,14.219 176.84,-176.34 -16.094,-16.219 c 39.066,-48.211 80.774,-143.2 -40.5,-265.91 -59.31,-60.004 -112.32,-80.002 -156.54,-80.09 z m -236.22,954.84 c -0.8284,0 -1.5,0.6715 -1.5,1.5 0,0.8284 0.6716,1.5 1.5,1.5 0.8285,0 1.5,-0.6716 1.5,-1.5 0,-0.8285 -0.6715,-1.5 -1.5,-1.5 z"
+         inkscape:export-ydpi="2.3311617"
+         inkscape:export-filename="/Users/andersbr/rails/coop/public/images/web_decorations/edit.png"
+         transform="matrix(0.68396,0,0,0.68396,57.579,226.64)"
+         inkscape:export-xdpi="2.3311617" />
+      <path
+         id="path3623"
+         style="fill:#805050"
+         d="m 423.36,316.96 c 0,0 82.432,-120.35 203.18,1.8212 121.93,123.38 2.9856,205.81 2.9856,205.81 l -206.17,-207.63 z"
+         inkscape:export-ydpi="2.3311617"
+         sodipodi:nodetypes="cscc"
+         inkscape:export-filename="/Users/andersbr/rails/coop/public/images/web_decorations/edit.png"
+         inkscape:export-xdpi="2.3311617" />
+      <path
+         id="path3737"
+         style="opacity:0.23361;fill:url(#linearGradient3780)"
+         d="m 423.36,316.96 c 0,0 82.432,-120.35 203.18,1.8212 121.93,123.38 2.9856,205.81 2.9856,205.81 l -206.17,-207.63 z"
+         inkscape:export-ydpi="2.3311617"
+         sodipodi:nodetypes="cscc"
+         inkscape:export-filename="/Users/andersbr/rails/coop/public/images/web_decorations/edit.png"
+         inkscape:export-xdpi="2.3311617" />
+      <path
+         id="path3625"
+         style="fill:#f2dcb8"
+         d="m 50.123,696.87 v 203.64 h 204.22 V 673.82 l -204.22,23.053 z"
+         inkscape:export-ydpi="2.3311617"
+         inkscape:export-filename="/Users/andersbr/rails/coop/public/images/web_decorations/edit.png"
+         inkscape:export-xdpi="2.3311617" />
+      <circle
+         id="path2818"
+         style="fill:#000000"
+         inkscape:export-ydpi="2.3311617"
+         inkscape:export-filename="/Users/andersbr/rails/coop/public/images/web_decorations/edit.png"
+         inkscape:export-xdpi="2.3311617"
+         transform="matrix(0.68396,0,0,0.68396,35.47,403.51)"
+         cx="471.42856"
+         cy="752.36218"
+         r="1.5" />
+      <circle
+         id="path2820"
+         style="fill:#000000"
+         inkscape:export-ydpi="2.3311617"
+         inkscape:export-filename="/Users/andersbr/rails/coop/public/images/web_decorations/edit.png"
+         inkscape:export-xdpi="2.3311617"
+         transform="matrix(0.68396,0,0,0.68396,35.47,403.51)"
+         cx="468.57144"
+         cy="129.50504"
+         r="1.5" />
+      <path
+         id="path2842"
+         style="fill:#ffba00"
+         d="M 338.38,407.21 53.15,695.54 51.094,695.32 c 0,0 -0.54464,28.088 10.766,42.009 12.702,15.633 41.022,9.78 41.022,9.78 0,0 -7.8014,35.166 26.397,70.341 34.1984,35.175 79.126,36.143 79.126,36.143 0,0 -0.97095,23.465 10.754,37.145 11.725,13.679 35.178,9.7709 35.178,9.7709 l -0.0424,-0.8764 289.98,-286.53 -205.89,-205.89 z"
+         inkscape:export-ydpi="2.3311617"
+         sodipodi:nodetypes="cccscscscccc"
+         inkscape:export-filename="/Users/andersbr/rails/coop/public/images/web_decorations/edit.png"
+         inkscape:export-xdpi="2.3311617" />
+      <path
+         id="path3633"
+         style="fill:#cb9605"
+         d="m 498.81,567.64 -291.2,285.92 c 0.4731,0.0243 0.79087,0.0427 0.79087,0.0427 0,0 -0.97403,23.468 10.751,37.148 11.725,13.679 35.181,9.7679 35.181,9.7679 l -0.0424,-0.8764 289.98,-286.54 -45.462,-45.462 z"
+         inkscape:export-ydpi="2.3311617"
+         inkscape:export-filename="/Users/andersbr/rails/coop/public/images/web_decorations/edit.png"
+         inkscape:export-xdpi="2.3311617" />
+      <path
+         id="path3638"
+         style="fill:#ffcf4b"
+         d="M 338.38,407.21 53.15,695.54 51.094,695.32 c 0,0 -0.53855,28.078 10.772,41.999 12.565,15.464 40.308,9.9328 40.909,9.8106 l 283.09,-292.43 -47.49,-47.49 z"
+         inkscape:export-ydpi="2.3311617"
+         inkscape:export-filename="/Users/andersbr/rails/coop/public/images/web_decorations/edit.png"
+         inkscape:export-xdpi="2.3311617" />
+      <path
+         id="path3727"
+         style="fill:#777777"
+         d="M 318.34,404.79 437.76,282.62 665.26,511.74 544.3,632.37 Z"
+         inkscape:export-ydpi="2.3311617"
+         inkscape:export-filename="/Users/andersbr/rails/coop/public/images/web_decorations/edit.png"
+         inkscape:export-xdpi="2.3311617" />
+      <path
+         id="path3621"
+         style="fill:url(#linearGradient3778)"
+         d="M 318.34,404.79 437.76,282.62 665.26,511.74 544.3,632.37 Z"
+         inkscape:export-ydpi="2.3311617"
+         inkscape:export-filename="/Users/andersbr/rails/coop/public/images/web_decorations/edit.png"
+         inkscape:export-xdpi="2.3311617" />
+      <path
+         id="path3627"
+         style="fill:#333333"
+         d="m 50.132,810.72 v 89.791 H 149.2 c -25.92,-38.25 -68.821,-74.79 -99.068,-89.79 z"
+         inkscape:export-ydpi="2.3311617"
+         sodipodi:nodetypes="cccc"
+         inkscape:export-filename="/Users/andersbr/rails/coop/public/images/web_decorations/edit.png"
+         inkscape:export-xdpi="2.3311617" />
+    </g>
+  </g>
+  <metadata
+     id="metadata1">
+    <rdf:RDF>
+      <cc:Work>
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <cc:license
+           rdf:resource="http://creativecommons.org/publicdomain/zero/1.0/" />
+        <dc:publisher>
+          <cc:Agent
+             rdf:about="http://openclipart.org/">
+            <dc:title>Openclipart</dc:title>
+          </cc:Agent>
+        </dc:publisher>
+        <dc:title>Edit pencil icon</dc:title>
+        <dc:date>2011-06-08T15:50:50</dc:date>
+        <dc:description>Stubby pencil.</dc:description>
+        <dc:source>https://openclipart.org/detail/143629/edit-pencil-icon-by-darth_schmoo</dc:source>
+        <dc:creator>
+          <cc:Agent>
+            <dc:title>darth_schmoo</dc:title>
+          </cc:Agent>
+        </dc:creator>
+        <dc:subject>
+          <rdf:Bag>
+            <rdf:li>edit</rdf:li>
+            <rdf:li>icons</rdf:li>
+            <rdf:li>pencil</rdf:li>
+            <rdf:li>web icon</rdf:li>
+          </rdf:Bag>
+        </dc:subject>
+      </cc:Work>
+      <cc:License
+         rdf:about="http://creativecommons.org/publicdomain/zero/1.0/">
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#Reproduction" />
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#Distribution" />
+        <cc:permits
+           rdf:resource="http://creativecommons.org/ns#DerivativeWorks" />
+      </cc:License>
+    </rdf:RDF>
+  </metadata>
+</svg>
