@@ -53,10 +53,10 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Button x:Name="btn_back" Text="Back" TextColor="Black" ImageSource="back_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="0" Grid.Row="2" FontAttributes="Bold" FontSize="Small" BorderColor="DodgerBlue" BorderWidth="0" BackgroundColor="LightBlue" Clicked="btn_back_Clicked"/>
-        <Button x:Name="btn_add" Text="Add" TextColor="Black" ImageSource="add_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="1" Grid.Row="2" FontAttributes="Bold" FontSize="Small" BorderColor="LimeGreen" BorderWidth="0" BackgroundColor="LightGreen" Clicked="btn_add_Clicked"/>
-        <Button x:Name="btn_edit" Text="Edit" TextColor="Black" ImageSource="edit_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="2" Grid.Row="2" FontAttributes="Bold" FontSize="Small" BorderColor="Peru" BorderWidth="0" BackgroundColor="PeachPuff" Clicked="btn_edit_Clicked"/>
-        <Button x:Name="btn_delete" Text="Delete" TextColor="Black" ImageSource="delete_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="3" Grid.Row="2" FontAttributes="Bold" FontSize="Small" BorderColor="LightCoral" BorderWidth="0" BackgroundColor="LightPink" Clicked="btn_delete_Clicked"/>
+        <Button x:Name="btn_back" Text="Back" TextColor="Black" ImageSource="back_button.png" ContentLayout="Left, 0" Padding="2" Grid.Column="0" Grid.Row="2" FontAttributes="Bold" FontSize="Small" BorderColor="DodgerBlue" BorderWidth="0" BackgroundColor="#b0aac4" Clicked="btn_back_Clicked"/>
+        <Button x:Name="btn_add" Text="Add" TextColor="Black" ImageSource="add_button.png" ContentLayout="Left, 4" Padding="2" Grid.Column="1" Grid.Row="2" FontAttributes="Bold" FontSize="Small" BorderColor="LimeGreen" BorderWidth="0" BackgroundColor="#a5cc8b" Clicked="btn_add_Clicked"/>
+        <Button x:Name="btn_edit" Text="Edit" TextColor="Black" ImageSource="edit_button.png" ContentLayout="Left, 4" Padding="2" Grid.Column="2" Grid.Row="2" FontAttributes="Bold" FontSize="Small" BorderColor="Peru" BorderWidth="0" BackgroundColor="#ffe789" Clicked="btn_edit_Clicked"/>
+        <Button x:Name="btn_delete" Text="Delete" TextColor="Black" ImageSource="delete_button.png" ContentLayout="Left, 3" Padding="2" Grid.Column="3" Grid.Row="2" FontAttributes="Bold" FontSize="Small" BorderColor="LightCoral" BorderWidth="0" BackgroundColor="#ff9c9c" Clicked="btn_delete_Clicked"/>
     </Grid>
 
 </ContentPage>
