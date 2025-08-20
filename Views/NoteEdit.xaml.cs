@@ -66,6 +66,16 @@ public partial class NoteEdit : ContentPage
     }
 
 
+    protected override bool OnBackButtonPressed()
+    {
+
+        // Prevents the user from leaving the page via keyboard shortcut or right-clicking.  This 
+        // is necessary to force them to either click [Save] or [Cancel]. 
+        return true;
+
+    }
+
+
     private async void btn_save_clicked(object sender, EventArgs e)
     {
         // Stores any error message returned by the save process.
