@@ -96,6 +96,17 @@ public partial class TermEdit : ContentPage
     }
 
 
+    protected override bool OnBackButtonPressed()
+    {
+
+        // Prevents the user from leaving the page via keyboard shortcut or right-clicking.  This 
+        // is necessary to force them to click either [Save] or [Cancel], both of which prevent 
+        // data loss.    
+        return true;
+
+    }
+
+
     private async void btn_save_clicked(object sender, EventArgs e)
     {
         // Stores any error message returned by the save process.
@@ -126,7 +137,7 @@ public partial class TermEdit : ContentPage
             await DisplayAlert(
                 title: "Invalid Timeframe",
                 message: "The term's start and end dates are the same.  Would you please confirm " +
-                         "the start and end dates and try again?",
+                            "the start and end dates and try again?",
                 cancel: "OK"
             );
 
@@ -154,8 +165,8 @@ public partial class TermEdit : ContentPage
         // If the save operation completed successfully then...
         else
         {
-			// Goes back to the Terms List page (main page).
-			await Navigation.PopAsync();
+            // Goes back to the Terms List page (main page).
+            await Navigation.PopAsync();
         }
     }
 
