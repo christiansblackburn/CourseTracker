@@ -142,6 +142,17 @@ public partial class CourseEdit : ContentPage
     }
 
 
+    protected override bool OnBackButtonPressed()
+    {
+
+        // Prevents the user from leaving the page via keyboard shortcut or right-clicking.  This 
+        // is necessary to force them to click [Save], [Cancel], or [Notes], all of which prevent 
+        // data loss.   
+        return true;
+
+    }
+
+
     private async void btn_notes_clicked(object sender, EventArgs e)
     {
         // If the active course has never been saved then...
