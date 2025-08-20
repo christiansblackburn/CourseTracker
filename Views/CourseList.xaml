@@ -19,13 +19,13 @@
 
             <CollectionView.Header>
                 <Grid ColumnDefinitions="0.23*,0.23*,0.54*">
-                    <Border Stroke="Gray" StrokeThickness="1" Grid.Column="0" BackgroundColor="Navy">
+                    <Border Stroke="Gray" StrokeThickness="1" Grid.Column="0" BackgroundColor="#507cab">
                         <Label Text="Start" FontAttributes="Bold" TextColor="White"  />
                     </Border>
-                    <Border Stroke="Gray" StrokeThickness="1" Grid.Column="1" BackgroundColor="Navy">
+                    <Border Stroke="Gray" StrokeThickness="1" Grid.Column="1" BackgroundColor="#507cab">
                         <Label Text="End" FontAttributes="Bold" TextColor="White" />
                     </Border>
-                    <Border Stroke="Gray" StrokeThickness="1" Grid.Column="2" BackgroundColor="Navy">
+                    <Border Stroke="Gray" StrokeThickness="1" Grid.Column="2" BackgroundColor="#507cab">
                         <Label Text="Title" FontAttributes="Bold" TextColor="White"/>
                     </Border>
                 </Grid>
