@@ -3,7 +3,7 @@
 // Needed to include the Plugin.LocalNotification package's code.  
 using Plugin.LocalNotification;
 
-namespace TermPlanner
+namespace CourseTracker
 {
     public static class MauiProgram
     {

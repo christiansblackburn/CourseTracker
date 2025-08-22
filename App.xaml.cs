@@ -1,5 +1,5 @@
-﻿using TermPlanner.Views;
-namespace TermPlanner
+﻿using CourseTracker.Views;
+namespace CourseTracker
 {
     public partial class App : Application
     {

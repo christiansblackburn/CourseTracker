@@ -1,9 +1,9 @@
-using TermPlanner.Models;
-using TermPlanner.Services;
+using CourseTracker.Models;
+using CourseTracker.Services;
 using Plugin.LocalNotification;
 using System.Diagnostics;
 
-namespace TermPlanner.Views;
+namespace CourseTracker.Views;
 
 public partial class CourseEdit : ContentPage
 {

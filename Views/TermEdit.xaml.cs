@@ -1,8 +1,8 @@
 using System.Runtime.CompilerServices;
-using TermPlanner.Models;
-using TermPlanner.Services;
+using CourseTracker.Models;
+using CourseTracker.Services;
 
-namespace TermPlanner.Views;
+namespace CourseTracker.Views;
 
 public partial class TermEdit : ContentPage
 {

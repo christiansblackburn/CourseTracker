@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 
-namespace TermPlanner
+namespace CourseTracker
 {
     [Application]
     public class MainApplication : MauiApplication

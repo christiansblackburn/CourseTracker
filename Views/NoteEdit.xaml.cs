@@ -1,6 +1,6 @@
-namespace TermPlanner.Views;
-using TermPlanner.Models;
-using TermPlanner.Services;
+namespace CourseTracker.Views;
+using CourseTracker.Models;
+using CourseTracker.Services;
 
 
 public partial class NoteEdit : ContentPage

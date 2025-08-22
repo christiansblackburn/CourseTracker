@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace TermPlanner
+namespace CourseTracker
 {
     public class Program
     {

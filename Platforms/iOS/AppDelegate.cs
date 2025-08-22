@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace TermPlanner
+namespace CourseTracker
 {
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate

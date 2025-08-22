@@ -1,6 +1,6 @@
 ﻿using SQLite;
 
-namespace TermPlanner.Models
+namespace CourseTracker.Models
 {
 
     /// <summary>

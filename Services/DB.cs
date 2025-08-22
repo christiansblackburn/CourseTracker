@@ -1,8 +1,8 @@
-﻿using TermPlanner.Models;
+﻿using CourseTracker.Models;
 using SQLite;
 using System.Threading.Tasks;
 
-namespace TermPlanner.Services
+namespace CourseTracker.Services
 {
 
     internal class DB
