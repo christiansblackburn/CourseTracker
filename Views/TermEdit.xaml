@@ -42,8 +42,8 @@
         
 		<!-- Empty Column/Button space -->
 		<!-- Empty Column/Button space -->
-        <Button x:Name="btn_save" Text="Save" TextColor="Black" ImageSource="save_button.png" ContentLayout="Left, 4" Padding="2" Grid.Column="2" Grid.Row="3" FontAttributes="Bold" FontSize="Small" BorderColor="LimeGreen" BorderWidth="0" BackgroundColor="#a5cc8b" Clicked="btn_save_clicked"/>
-        <Button x:Name="btn_cancel" Text="Cancel" TextColor="Black" ImageSource="cancel_button.png" ContentLayout="Left, -5" Padding="2" Grid.Column="3" Grid.Row="3" FontAttributes="Bold" FontSize="Small" BorderColor="LightCoral" BorderWidth="0" BackgroundColor="#ff9c9c" Clicked="btn_cancel_clicked"/>
+        <Button x:Name="btn_save" Text="Save" TextColor="Black" ImageSource="save_button.png" ContentLayout="Left, 4" Padding="2" Grid.Column="2" Grid.Row="3" FontAttributes="Bold" FontSize="Micro" BorderColor="LimeGreen" BorderWidth="0" BackgroundColor="#a5cc8b" Clicked="btn_save_clicked"/>
+        <Button x:Name="btn_cancel" Text="Cancel" TextColor="Black" ImageSource="cancel_button.png" ContentLayout="Left, -5" Padding="2" Grid.Column="3" Grid.Row="3" FontAttributes="Bold" FontSize="Micro" BorderColor="LightCoral" BorderWidth="0" BackgroundColor="#ff9c9c" Clicked="btn_cancel_clicked"/>
 
     </Grid>
 </ContentPage>
