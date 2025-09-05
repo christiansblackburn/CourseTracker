@@ -27,8 +27,7 @@ public partial class NoteEdit : ContentPage
 
         // Stores the note's state before the user has a chance to make any changes using the on 
         // screen controls.  
-        not_start = new Note(not_page.ID, not_page.CourseID, not_page.Title, not_page.Message, 
-                             not_page.DateModified);
+        not_start = new Note(not_page);
 
     }
 
