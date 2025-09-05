@@ -132,10 +132,7 @@ public partial class CourseEdit : ContentPage
 		dpr_pa_end.Date = crs_page.PAEndDate;
 
         // Stores a deep copy of the state of the course object when the page was first loaded. 
-        crs_start = new Course(crs_page.ID, crs_page.TermID, crs_page.StartDate, crs_page.EndDate,
-            crs_page.Title, crs_page.Status, crs_page.Teacher, crs_page.Phone, crs_page.Email,
-            crs_page.OAEnabled, crs_page.OATitle, crs_page.OAStartDate, crs_page.OAEndDate,
-            crs_page.PAEnabled, crs_page.PATitle, crs_page.PAStartDate, crs_page.PAEndDate);
+        crs_start = new Course(crs_page);
 
         // Places focus on the top and left-most control.
         ent_title.Focus();
