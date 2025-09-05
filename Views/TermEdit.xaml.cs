@@ -83,13 +83,7 @@ public partial class TermEdit : ContentPage
 
         // Makes a copy of the term's starting values for comparison when the user tries to leave
         // the page.
-        trm_start = new Term
-        {
-            ID = trm_page.ID,
-            StartDate = trm_page.StartDate,
-            EndDate = trm_page.EndDate,
-            Title = trm_page.Title
-        };
+        trm_start = new Term(trm_page);
 
         // Places focus on the top and left-most control.
         ent_title.Focus();
