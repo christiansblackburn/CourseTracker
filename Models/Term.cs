@@ -60,16 +60,13 @@ namespace CourseTracker.Models
         /// This constructor is used to create a deep copy of a term. This helps the [Cancel] 
         /// button on the Edit Term page to know whether or not there are unsaved changes. 
         /// </summary>
-        /// <param name="ID">(int) The term's ID.</param>
-        /// <param name="StartDate">(DateTime) The date the term starts.</param>
-        /// <param name="EndDate">(DateTime) The date the term ends.</param>
-        /// <param name="Title">The term's title.</param>
-        public Term(int ID, String Title, DateTime StartDate, DateTime EndDate)
+        /// <param name="term">(Term) The term to create a deep copy of.</param>
+        public Term(Term term)
         {
-            this.ID = ID;
-            this.StartDate = StartDate;
-            this.EndDate = EndDate;
-            this.Title = Title;
+            this.ID = term.ID;
+            this.StartDate = term.StartDate;
+            this.EndDate = term.EndDate;
+            this.Title = term.Title;
 
         }
 
