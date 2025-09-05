@@ -178,57 +178,35 @@ namespace CourseTracker.Models
         /// helps the Edit Course page determine whether or not to prompt the user about unsaved 
         /// changes before leaving the page.
         ///</summary>
-        ///<param name="ID">(int) The ID of the course.</param>
-        ///<param name="TermID">(int) Specifies which Term this course will be a part of.
-        ///</param>
-        ///<param name="StartDate">(DateTime) The date the course starts.</param>
-        ///<param name="EndDate">(DateTime) The date the course ends.</param>
-        ///<param name="Title">(String) The course's title.</param>
-        ///<param name="Status">(String) One of these values: "plan to take", "in progress", 
-        ///"completed", "dropped"
-        ///</param>
-        ///<param name="Teacher">(String) The name of the instructor.</param>
-        ///<param name="Phone">(String) The phone number of the instructor.</param>
-        ///<param name="Email">(String) The email address of the instructor.</param>
-        ///<param name="OAEnabled">(bool) True if this course has an objective assessment.</param>
-        ///<param name="OATitle">(String) The title of the course's objective assessment.</param>
-        ///<param name="OAStartDate">(DateTime) The date the objective assessment starts.</param>
-        ///<param name="OAEndDate">(DateTime) The date the objective assessment ends.</param>
-        ///<param name="PAEnabled">(bool) True if this course has a performance assessment.</param>
-        ///<param name="PATitle">(String) The title of the course's performance assessment.</param>
-        ///<param name="PAStartDate">(DateTime) The date the performance assessment starts.</param>
-        ///<param name="PAEndDate">(DateTime) The date the performance assessment ends.</param>
-        public Course(int ID, int TermID, DateTime StartDate, DateTime EndDate, String Title, string Status,
-                      string Teacher, string Phone, string Email, bool OAEnabled, string OATitle,
-                      DateTime OAStartDate, DateTime OAEndDate, bool PAEnabled, string PATitle,
-                      DateTime PAStartDate, DateTime PAEndDate)
+        ///<param name="course">(Course) The course object you'd like to clone.</param>
+        public Course(Course course)
         {
             // Course related properties:
-            this.ID = ID;
-            this.TermID = TermID;
-            this.StartDate = StartDate;
-            this.EndDate = EndDate;
-            this.Title = Title;
-            this.Status = Status;
-            this.Teacher = Teacher;
-            this.Phone = Phone;
-            this.Email = Email;
+            this.ID = course.ID;
+            this.TermID = course.TermID;
+            this.StartDate = course.StartDate;
+            this.EndDate = course.EndDate;
+            this.Title = course.Title;
+            this.Status = course.Status;
+            this.Teacher = course.Teacher;
+            this.Phone = course.Phone;
+            this.Email = course.Email;
 
             // Don't optimize this by only storing the assessment title and dates if the assessment 
             // is enabled.  That way if the user later decides to enable and had already filled 
             // things they won't have to enter any information over again.
 
             // Objective Assessment related properties:
-            this.OAEnabled = OAEnabled;
-            this.OATitle = OATitle;
-            this.OAStartDate = OAStartDate;
-            this.OAEndDate = OAEndDate;
+            this.OAEnabled = course.OAEnabled;
+            this.OATitle = course.OATitle;
+            this.OAStartDate = course.OAStartDate;
+            this.OAEndDate = course.OAEndDate;
 
             // Performance Assessment related properties:
-            this.PAEnabled = PAEnabled;
-            this.PATitle = PATitle;
-            this.PAStartDate = PAStartDate;
-            this.PAEndDate = PAEndDate;
+            this.PAEnabled = course.PAEnabled;
+            this.PATitle = course.PATitle;
+            this.PAStartDate = course.PAStartDate;
+            this.PAEndDate = course.PAEndDate;
         }
 
 
